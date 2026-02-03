@@ -10,10 +10,12 @@ public class Member : User
 
     public override bool CanBorrowMedia()
     {
-        if (BorrowedMedia.Count <= 0)
-            return true;
-        if (BorrowedMedia.Count >= 5)
-            return false;
-        return BorrowedMedia.Count >= 0;
+        // Switch statement for cleaner code
+        return BorrowedMedia.Count switch
+        {
+            <= 0 => true,
+            >= 5 => false,
+            _ => BorrowedMedia.Count >= 0
+        };
     }
 }
