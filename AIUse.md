@@ -4,20 +4,21 @@
 
 In this section I will be documenting AI usage for this project.
 
-AI will be used as a **learning tool** and not will not be the author of the code throughout this process.  
+How I will use AI in this project:  
+* learning tool
+* Explain terminology, methods and concepts
+* Turn code examples into learning lessons
+* Ask for readable, credible sources for whichever subject it assists me with
 
-Most commonly I will ask it to explain terminology and methods.   
-If it presents me with code suggestions I will ask it to explain every line if something is unclear.  
 I will not include any fancy AI code that I don't understand (and all code is written manually).
-I will ask it for sources where I can read about whichever subject I am wondering about.
 
 ---
 
 ## AI Assistance
-- Syntax help
+- Syntax help (chaotic if statements to switch, and such things)
 
 
-- Help with protected setters in abstract class Media  
+- Help with explaining protected setters in abstract class Media  
   (_Used public getters and protected setters  
   I.e., Class Book is allowed to modfy fields
   External code (i.e., Program.cs) is not allowed to to modify_)
@@ -31,11 +32,11 @@ I will ask it for sources where I can read about whichever subject I am wonderin
 ### AI Provided Sources
 Sources for any assistance received by AI:
 
-| Subject                       | Link to reading resources                                                                    |
-|-------------------------------|----------------------------------------------------------------------------------------------|
-| How to set auto generated ID  | https://learn.microsoft.com/en-us/dotnet/api/system.guid.newguid?view=net-10.0               |
+| Subject                       | Link to reading resources                                                                   |
+|-------------------------------|---------------------------------------------------------------------------------------------|
+| How to set auto generated ID  | https://learn.microsoft.com/en-us/dotnet/api/system.guid.newguid?view=net-10.0              |
 | Add to list in abstract class | https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=net-10.0 |
-| Keyword assistance            | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/protected        |
+| Keyword assistance            | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/protected       |
 
 
 ---
