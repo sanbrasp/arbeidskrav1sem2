@@ -40,7 +40,7 @@ class Program
 
         Console.WriteLine();
         Console.WriteLine("Are ALL users allowed to add media?");
-        employee1.AddMedia(book1, library);
+        Console.WriteLine(employee1.AddMedia(book1, library));
         // member.AddMedia(book2, library); / Is not allowed to use the method
     }
 }
