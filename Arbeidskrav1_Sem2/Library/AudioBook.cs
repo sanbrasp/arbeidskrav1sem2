@@ -17,6 +17,6 @@ public class AudioBook : Media
                $"Author: {Author}\n" +
                $"Published Year: {YearPublished}\n" +
                $"Duration: {Duration} minutes\n" +
-               $"Load period days: {LoanPeriodDays}";
+               $"Load period days: {LoanPeriodDays} days";
     }
 }

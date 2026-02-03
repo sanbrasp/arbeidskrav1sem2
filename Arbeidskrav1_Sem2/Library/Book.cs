@@ -21,6 +21,6 @@ public class Book : Media
                           $"Author: {Author}\n" +
                           $"Published Year: {YearPublished}\n" +
                           $"Number of Pages: {NumberOfPages}\n" +
-                          $"Loan Period Days: {LoanPeriodDays}";
+                          $"Loan Period Days: {LoanPeriodDays} days";
     }
 }
