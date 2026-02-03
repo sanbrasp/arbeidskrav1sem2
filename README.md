@@ -80,11 +80,25 @@ And so on
 ---
 
 ## Reflections
-How did it go?
-What went well?
-What could've gone better?
-Which challenges did you face?
-What did you learn?
+**How did it go?**  
+Describe overall experience
+
+
+**What went well?**  
+Note on what went exceptionally well
+
+
+**What could've gone better?**  
+Note what could have gone better
+
+
+**Which challenges did you face?**  
+Note challenges met and overcome / succumbed to
+
+
+**What did you learn?**  
+Note what you've learned
+
 
 ---
 
@@ -95,6 +109,12 @@ A brief summary
 
 ## Sources
 List sources used when solving tasks, creating readmes and documentations, finding info, etc
+
+[Auto generating IDs](https://learn.microsoft.com/en-us/dotnet/api/system.guid.newguid?view=net-10.0)  
+[Lists](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=net-10.0)  
+[Keywords](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/protected)  
+
+
 
 ---
 
