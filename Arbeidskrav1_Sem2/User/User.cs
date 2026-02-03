@@ -1,5 +1,6 @@
-﻿namespace Arbeidskrav1_Sem2.User;
-using Arbeidskrav1_Sem2.Library;
+﻿using Arbeidskrav1_Sem2.Library;
+
+namespace Arbeidskrav1_Sem2.User;
 
 public abstract class User
 {
