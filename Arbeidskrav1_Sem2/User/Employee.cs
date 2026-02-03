@@ -21,9 +21,9 @@ public class Employee : User, IMediaRegistrar
         };
     }
 
-    public void AddMedia(Media media, List<Media> library)
+    public string AddMedia(Media media, List<Media> library)
     {
-        Console.WriteLine($"Adding {media.Title} to library {library.Count} media");
         library.Add(media);
+        return $"Employee '{Name}' added {media.Title} by {media.Author} to library {library.Count} media";
     }
 }
