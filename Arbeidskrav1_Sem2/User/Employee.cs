@@ -24,6 +24,6 @@ public class Employee : User, IMediaRegistrar
     public string AddMedia(Media media, List<Media> library)
     {
         library.Add(media);
-        return $"Employee '{Name}' added {media.Title} by {media.Author} to library {library.Count} media";
+        return $"Employee '{Name}' added '{media.Title}' by '{media.Author}' to library";
     }
 }
