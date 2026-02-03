@@ -7,7 +7,7 @@ public abstract class User
     protected string UserID { get; private set; }
     protected string Name { get; private set; }
     protected string Email { get; private set; }
-    
+
     protected List<Media> BorrowedMedia { get; private set; }
     
     /// <summary>
