@@ -66,37 +66,189 @@ I like to keep a list of clickable links to the various task solutions
 # Task Notes
 Notes for the various tasks (AI could be documented here, or in its own file)
 ## Task 1
-Something about task 1
+[Media Class](Arbeidskrav1_Sem2/Library/Media.cs)  
+
+Base class for the concrete media classes.  
+Public properties:  
+```csharp
+public abstract class Media
+{
+    public string MediaID;
+    public string Title { get; protected set; }
+    public string Author { get; protected set; } // Added because media should have an author
+    public int YearPublished { get; protected set; }
+    public bool IsBorrowed { get; protected set; }
+    public int LoanPeriodDays { get; protected set; }
+}
+```
+Abstract method:
+```csharp
+public abstract string ShowInfo();
+```
+
+Concrete classes (inherits from base class Media):
+```csharp
+public class Book : Media
+public class AudioBook : Media
+public class EBook : Media
+public class Journal : Media
+```
+Each has their own implementation of the method ShowInfo().  
+Example, ```Journal```:
+```csharp
+public override string ShowInfo()
+    {
+        return $"Title: {Title}\n" +
+               $"Author: {Author}\n" +
+               $"Issue number: {IssueNumber}\n" +
+               $"Month: {Month}\n" +
+               $"Published Year: {YearPublished}\n" +
+               $"Load period days: {LoanPeriodDays} days";
+```
+
+---
 
 ## Task 2
-Something
+[User Class](Arbeidskrav1_Sem2/User/User.cs)
 
-## Task 3
-Something else
+Base class for concrete user classes.  
+Protected properties:
+```csharp
+public abstract class User
+{
+    protected string UserID { get; private set; }
+    protected string Name { get; private set; }
+    protected string Email { get; private set; }
+    
+    protected List<Media> BorrowedMedia { get; private set; }
+}
+```
 
-## Task 4
-And so on
+Abstract method:
+```csharp
+public abstract bool CanBorrowMedia();
+```
+
+Concrete classes that inherit from base class User:  
+(Employee also implements interface IMediaRegistrar to handle allowed methods)
+```csharp
+public class Employee : User, IMediaRegistrar
+public class Member : User
+```
+Each class have their own implementation of method CanBorrowMedia():
+```csharp
+// Member:
+public override bool CanBorrowMedia()
+    {
+        // Switch statement for cleaner code
+        return BorrowedMedia.Count switch
+        {
+            <= 0 => true,
+            >= 5 => false,
+            _ => BorrowedMedia.Count >= 0
+        };
+    }
+    
+// Employee
+public override bool CanBorrowMedia()
+    {
+        return BorrowedMedia.Count switch
+        {
+            <= 0 => true,
+            >= 10 => false,
+            _ => BorrowedMedia.Count >= 0
+        };
+    }
+```
+
+---
+
+## Task 3 - NOT FINISHED
+[Library Class](Arbeidskrav1_Sem2/Library/Library.cs)
+
+Class that handles media and users.
+
+```csharp
+public class Library
+{
+    protected List<Media> MediaRegistry = new List<Media>();
+    protected List<User> UserRegistry = new List<User>();
+    protected List<LoanRecord> LoanHistory = new List<LoanRecord>();
+}
+```
+
+Handles:  
+* ```MediaRegistry (List<Media>)``` -- All available media
+* ```UserRegistry (List<User>)``` -- All registered users
+* ```LoanHistory (List<LoanRecord>)``` -- Logs all loans
+
+Methods:  
+* ```AddMedia(Media media, User user)``` -- Only employees can add new media 
+* ```RegisterNewUser(User user)``` -- Register new user
+* ```BorrowMedia(string mediaID, string userID)``` -- Check if user can borrow, update status
+* ```ReturnMedia(string mediaID, string userID)``` -- Mark media as returned
+* ```ShowAvailableMedia()``` -- Show all available media (not loaned out)
+* ```ShowMyLoans(string userID)``` -- Show user's active loans with overdue date
+
+### System should:
+- Properly handle errors - user tries to borrow unavailable book, member tries to add media
+
+---
+
+## Task 4 - NOT FINISHED
+[LoanRecord Class](Arbeidskrav1_Sem2/Library/LoanRecord.cs)
+
+Class that handles loan logs.
+
+```csharp
+public class LoanRecord
+{
+    private string _loanRecordID;
+    
+    public string User { get; protected set; }
+    public DateTime LoanDate { get; }
+    public DateTime ReturnBy { get; }
+    public DateTime ReturnedDate { get; }
+    public Media Media { get; protected set; }
+    protected string _user { get; private set; }
+}
+```
+Method:
+```csharp
+public bool IsLate()
+    {
+        if (DateTime.Now > ReturnBy)
+        {
+            Console.WriteLine($"The media is late!");
+            return true;
+        }
+
+        Console.WriteLine("The media was returned on time.");
+        return false;
+    }
+```
 
 ---
 
 ## Reflections
-**How did it go?**  
+### How did it go?  
 Describe overall experience
 
 
-**What went well?**  
+### What went well?  
 Note on what went exceptionally well
 
 
-**What could've gone better?**  
+### What could've gone better?  
 Note what could have gone better
 
 
-**Which challenges did you face?**  
-Note challenges met and overcome / succumbed to
+### Which challenges did you face?
+* Making connections where needed with class LoanRecords
+* Some confusion with properties and constructors
 
 
-**What did you learn?**  
+### What did you learn?
 Note what you've learned
 
 
