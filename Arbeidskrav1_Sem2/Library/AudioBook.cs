@@ -4,9 +4,9 @@ public class AudioBook : Media
 {
     public double Duration { get; protected set; }
     
-    public AudioBook(string title, string author, int yearpublished, double duration) : base(title, author, yearpublished)
+    public AudioBook(string title, string author, int yearpublished, double duration) 
+        : base(title, author, yearpublished)
     {
-        Author = author;
         Duration = duration;
         LoanPeriodDays = 7;
     }
