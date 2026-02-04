@@ -4,10 +4,9 @@ public class EBook : Media
 {
     public double FileSize { get; protected set; }
     
-    public EBook(string title, string author, int yearpublished, double filesize) : base(title, author, yearpublished)
+    public EBook(string title, string author, int yearpublished, double filesize) 
+        : base(title, author, yearpublished)
     {
-        Author = author;
-        Title = title;
         FileSize = filesize;
         LoanPeriodDays = 21;
     }
