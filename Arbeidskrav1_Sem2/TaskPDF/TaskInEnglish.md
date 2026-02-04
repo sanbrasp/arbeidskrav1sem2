@@ -278,6 +278,27 @@ Basic structure:
 
 This is sufficient for the assignment.
 
+```csharp
+Console.WriteLine("Available operations:");
+Console.WriteLine(" 1. Show media");
+Console.WriteLine(" 2. Borrow media");
+Console.Write("Choose alternative (1-2): ");
+string input = Console.ReadLine();
+// For validation, loop:
+int GetAvailableOperation(int min, int max)
+{
+while (true)
+{
+if (int.TryParse(Console.ReadLine(), out int choice)
+&& choice >= min && choice <= max)
+{
+return choice;
+}
+Console.Write("Invalid choice. Try again: ");
+}
+}
+```
+
 ---
 
 Good luck with the assignment!
