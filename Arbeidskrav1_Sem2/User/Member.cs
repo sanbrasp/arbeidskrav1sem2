@@ -5,7 +5,7 @@ public class Member : User
     public Member(string name, string email) 
         : base(name, email)
     {
-        
+        // No need for body here
     }
 
     public override bool CanBorrowMedia()
