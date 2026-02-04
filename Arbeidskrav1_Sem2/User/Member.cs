@@ -2,10 +2,10 @@
 
 public class Member : User
 {
-    public Member(string name, string email) : base(name, email)
+    public Member(string name, string email) 
+        : base(name, email)
     {
-        name = string.Empty;
-        email = string.Empty;
+        
     }
 
     public override bool CanBorrowMedia()
