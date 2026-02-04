@@ -28,4 +28,13 @@ public abstract class User
     /// </summary>
     /// <returns></returns>
     public abstract bool CanBorrowMedia();
+
+    /// <summary>
+    /// Method to allow User to
+    /// add borrowed media to their list.
+    /// </summary>
+    public void Borrow(Media media)
+    {
+        _borrowedMedia.Add(media);
+    }
 }
