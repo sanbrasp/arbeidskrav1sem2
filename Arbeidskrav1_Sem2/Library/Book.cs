@@ -2,17 +2,13 @@
 
 public class Book : Media
 {
-    protected int NumberOfPages { get; private set; }
-    
+    public int NumberOfPages { get; private set; }
     
     public Book(string title, string author, int numberofpages, int yearpublished) 
         : base(title, author, yearpublished)
     {
-        Author = author;
-        Title = title;
         NumberOfPages = numberofpages;
         LoanPeriodDays = 14;
-        IsBorrowed = false;
     }
 
     public override string ShowInfo()
