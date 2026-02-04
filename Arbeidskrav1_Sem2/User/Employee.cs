@@ -5,10 +5,10 @@ namespace Arbeidskrav1_Sem2.User;
 
 public class Employee : User, IMediaRegistrar
 {
-    public Employee(string name, string email) : base(name, email)
+    public Employee(string name, string email) 
+        : base(name, email)
     {
-        name = name;
-        email = email;
+        // No need for body here
     }
 
     public override bool CanBorrowMedia()
