@@ -1,4 +1,7 @@
-﻿namespace Arbeidskrav1_Sem2.User;
+﻿using Arbeidskrav1_Sem2.LibraryAndMedia;
+using Arbeidskrav1_Sem2.Users;
+
+namespace Arbeidskrav1_Sem2.Users;
 
 public class Member : User
 {

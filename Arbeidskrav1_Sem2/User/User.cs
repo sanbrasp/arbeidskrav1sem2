@@ -1,6 +1,7 @@
-﻿using Arbeidskrav1_Sem2.Library;
+﻿using Arbeidskrav1_Sem2.LibraryAndMedia;
+using Arbeidskrav1_Sem2.Users;
 
-namespace Arbeidskrav1_Sem2.User;
+namespace Arbeidskrav1_Sem2.Users;
 
 /// <summary>
 /// Abstract base class User

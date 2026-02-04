@@ -1,7 +1,7 @@
 ﻿using Arbeidskrav1_Sem2.Interface;
-using Arbeidskrav1_Sem2.Library;
+using Arbeidskrav1_Sem2.LibraryAndMedia;
 
-namespace Arbeidskrav1_Sem2.User;
+namespace Arbeidskrav1_Sem2.Users;
 
 public class Employee : User, IMediaRegistrar
 {

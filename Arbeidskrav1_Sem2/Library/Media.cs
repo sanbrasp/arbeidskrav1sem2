@@ -1,4 +1,4 @@
-﻿namespace Arbeidskrav1_Sem2.Library;
+﻿namespace Arbeidskrav1_Sem2.LibraryAndMedia;
 
 /// <summary>
 /// Abstract base class for all media.

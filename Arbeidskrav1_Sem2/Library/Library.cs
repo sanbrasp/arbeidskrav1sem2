@@ -1,7 +1,7 @@
-﻿using Arbeidskrav1_Sem2.User;
-using Arbeidskrav1_Sem2.Library;
+﻿using Arbeidskrav1_Sem2.Users;
+using Arbeidskrav1_Sem2.LibraryAndMedia;
 
-namespace Arbeidskrav1_Sem2.Library;
+namespace Arbeidskrav1_Sem2.LibraryAndMedia;
 
 
 public class Library
