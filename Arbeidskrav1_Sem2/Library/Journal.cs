@@ -5,13 +5,11 @@ public class Journal : Media
     public int IssueNumber { get; protected set; }
     public string Month { get; protected set; }
     
-    public Journal(string title, string author, int issuenumber, string month, int yearpublished) : base(title, author, yearpublished)
+    public Journal(string title, string author, int issuenumber, string month, int yearpublished) 
+        : base(title, author, yearpublished)
     {
-        Title = title;
-        Author = author;
         IssueNumber = issuenumber;
         Month = month;
-        YearPublished = yearpublished;
         LoanPeriodDays = 3;
     }
 
