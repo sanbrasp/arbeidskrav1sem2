@@ -43,6 +43,9 @@ I will not include any fancy AI code that I don't understand (and all code is wr
   I was had redundant constructor bodies in the concrete classes
 
 
+- Ran into namespace collision - asked for how to change namespaces without breaking things.
+
+
 - 
 
 
