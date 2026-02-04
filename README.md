@@ -246,6 +246,7 @@ Note what could have gone better
 ### Which challenges did you face?
 * Making connections where needed with class LoanRecords
 * Some confusion with properties and constructors
+* Namespace collisions!
 
 
 ### What did you learn?
