@@ -43,10 +43,53 @@ public class Library
         Console.WriteLine($"{actor.Name} Added new user: '{name}' to the system.");
     }
 
-    public void BorrowMedia(string mediaid, string userid)
+    /// <summary>
+    /// A method that allows a user to
+    /// borrow media and set media status
+    /// IsBorrowed to true. 
+    /// </summary>
+    /// <param name="mediaid"></param>
+    /// <param name="userid"></param>
+    public void BorrowMedia(string mediaId, string userId)
     {
         // check if user can borrow
         // update status for book
+        // Find user:
+        User user = _userRegistry.FirstOrDefault(u => u.UserID == userId);
+        if (user == null)
+        {
+            Console.WriteLine("User not found.");
+            return;
+        }
+        // Find media:
+        Media media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaId);
+        if (media == null)
+        {
+            Console.WriteLine("Media not found.");
+            return;
+        }
+        // Check if borrowed:
+        if (media.IsBorrowed)
+        {
+            Console.WriteLine("Media is already borrowed.");
+            return;
+        }
+        // Borrowing rules:
+        if (user is Member && user.BorrowedMedia.Count >= 5)
+        {
+            Console.WriteLine("Member cannot borrow more than 5 items.");
+            return;
+        }
+
+        if (user is Employee && user.BorrowedMedia.Count >= 10)
+        {
+            Console.WriteLine("Employee cannot borrow more than 10 items.");
+            return;
+        }
+        // Borrow media:
+        media.MarkAsBorrowed();
+        user.Borrow(media);
+        Console.WriteLine($"{user.Name} borrowed '{media.Title}'");
     }
 
     public void ReturnMedia(string mediaid, string userid)
