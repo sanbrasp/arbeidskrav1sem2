@@ -6,10 +6,14 @@ namespace Arbeidskrav1_Sem2.Library;
 
 public class Library
 {
-    protected List<Media> MediaRegistry = new List<Media>();
-    protected List<User> UserRegistry = new List<User>();
-    protected List<LoanRecord> LoanHistory = new List<LoanRecord>();
+    private readonly List<Media> _mediaRegistry = new();
+    private readonly List<User> _userRegistry = new();
+    private readonly List<LoanRecord> _loanRegistry = new();
 
+    public IReadOnlyList<Media> MediaRegistry => _mediaRegistry;
+    public IReadOnlyList<User> UserRegistry => _userRegistry;
+    public IReadOnlyList<LoanRecord> LoanRegistry => _loanRegistry;
+    
     public void AddMedia(Media media, User user)
     {
         // Code logic
