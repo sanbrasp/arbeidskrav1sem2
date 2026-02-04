@@ -247,10 +247,11 @@ Note what could have gone better
 * Making connections where needed with class LoanRecords
 * Some confusion with properties and constructors
 * Namespace collisions!
+* Encapsulation - How to manipulate fields.
 
 
 ### What did you learn?
-Note what you've learned
+- Lambda in C#! ```var item = list.FirstOrDefault(x => x.Property == value);```
 
 
 ---
