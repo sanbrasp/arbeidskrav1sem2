@@ -17,6 +17,10 @@ public abstract class User
         Name = name;
         Email = email;
     }
-
+    
+    /// <summary>
+    /// Abstract method in abstract class 'User'
+    /// </summary>
+    /// <returns></returns>
     public abstract bool CanBorrowMedia();
 }
