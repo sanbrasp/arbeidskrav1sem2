@@ -2,6 +2,9 @@
 
 namespace Arbeidskrav1_Sem2.User;
 
+/// <summary>
+/// Abstract base class User
+/// </summary>
 public abstract class User
 {
     public string UserID { get; }
@@ -19,7 +22,8 @@ public abstract class User
     }
     
     /// <summary>
-    /// Abstract method in abstract class 'User'
+    /// Method that checks if user is allowed to
+    /// borrow media.
     /// </summary>
     /// <returns></returns>
     public abstract bool CanBorrowMedia();

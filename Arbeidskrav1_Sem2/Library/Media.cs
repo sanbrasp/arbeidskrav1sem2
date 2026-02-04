@@ -1,9 +1,12 @@
 ﻿namespace Arbeidskrav1_Sem2.Library;
 
+/// <summary>
+/// Abstract base class for all media.
+/// </summary>
 public abstract class Media
 {
     // Properties
-    public string MediaID;
+    public string MediaID { get; }
     public string Title { get; protected set; }
     public string Author { get; protected set; } // Added because media should have an author
     public int YearPublished { get; protected set; }
@@ -21,6 +24,10 @@ public abstract class Media
         LoanPeriodDays = 0;
     }
     
-    // Abstract method - must be implemented by all child classes
+    /// <summary>
+    /// Abstract method that shows info about
+    /// targeted media.
+    /// </summary>
+    /// <returns></returns>
     public abstract string ShowInfo();
 }
