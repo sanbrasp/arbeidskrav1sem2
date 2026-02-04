@@ -14,14 +14,33 @@ public class Library
     public IReadOnlyList<User> UserRegistry => _userRegistry;
     public IReadOnlyList<LoanRecord> LoanRegistry => _loanRegistry;
     
-    public void AddMedia(Media media, User user)
+    /// <summary>
+    /// Method that allows Employee to add new
+    /// media to the library.
+    /// </summary>
+    /// <param name="media">Type of media</param>
+    /// <param name="user">Who?</param>
+    public string AddMedia(Media media, User user)
     {
-        // Code logic
+        if (user is not Employee)
+            throw new Exception("Only employees can add new media to system.");
+        _mediaRegistry.Add(media);
+        return $"Employee '{user.Name}' added '{media.Title}' by '{media.Author}' to library";
     }
 
-    public void RegisterNewUser(User user)
+    /// <summary>
+    /// A method to add a new user to the system.
+    /// Not allowed by Member class, only Employee.
+    /// </summary>
+    /// <param name="actor">Who wants to do the action?</param>
+    /// <param name="name">Name of new user</param>
+    /// <param name="email">New user's email</param>
+    /// <exception cref="Exception"></exception>
+    private void AddNewUser(User actor, string name, string email)
     {
-        // Code logic
+        if (actor is not Employee)
+            throw new Exception("This user is not an employee and cannot add new users.");
+        Console.WriteLine($"{actor.Name} Added new user: '{name}' to the system.");
     }
 
     public void BorrowMedia(string mediaid, string userid)
@@ -45,6 +64,8 @@ public class Library
     {
         // Show user's active loans with return date
     }
+
+    
     
     // error handling => borrowing unavailable media, member attempts to add new media
 }
