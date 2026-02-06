@@ -28,5 +28,10 @@ class Program
         Console.WriteLine($"Overdue: {overdue}");
         
         loan.Media.MarkAsReturned();
+        
+        Library library = new Library();
+        library.AddNewMedia(sandra, duneBook);
+        library.AddNewUser(sandra, "Bob Bobbins", "bob@member.com", UserType.Member);
+        Console.WriteLine();
     }
 }
