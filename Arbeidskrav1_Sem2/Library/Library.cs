@@ -1,4 +1,5 @@
-﻿using Arbeidskrav1_Sem2.Users;
+﻿using Arbeidskrav1_Sem2.Enums;
+using Arbeidskrav1_Sem2.Users;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
 
 namespace Arbeidskrav1_Sem2.LibraryAndMedia;
@@ -20,36 +21,49 @@ public class Library
     /// </summary>
     /// <param name="media">Type of media</param>
     /// <param name="user">Who?</param>
-    public string AddMedia(Media media, User user)
+    public void AddNewMedia(Media media, User user)
     {
         if (user is not Employee)
             throw new Exception("Only employees can add new media to system.");
         _mediaRegistry.Add(media);
-        return $"Employee '{user.Name}' added '{media.Title}' by '{media.Author}' to library";
+        Console.WriteLine($"=== New Media Added ===\n" +
+                          $"Employee '{user.Name}' added '{media.Title}' by '{media.Author}' to library");
     }
 
     /// <summary>
-    /// A method to add a new user to the system.
-    /// Not allowed by Member class, only Employee.
+    /// Add new user to library system
     /// </summary>
-    /// <param name="actor">Who wants to do the action?</param>
+    /// <param name="actor">User doing the action</param>
     /// <param name="name">Name of new user</param>
-    /// <param name="email">New user's email</param>
+    /// <param name="email">New user email</param>
+    /// <param name="type">User type</param>
     /// <exception cref="Exception"></exception>
-    private void AddNewUser(User actor, string name, string email)
+    public void AddNewUser(User actor, string name, string email, UserType type)
     {
         if (actor is not Employee)
-            throw new Exception("This user is not an employee and cannot add new users.");
-        Console.WriteLine($"{actor.Name} Added new user: '{name}' to the system.");
+            throw new Exception("Warning: Only employees can add new users.");
+
+        User newUser = type switch
+        {
+            UserType.Member => new Member(name, email),
+            UserType.Employee => new Employee(name, email),
+            _ => throw new Exception("Invalid user type.")
+        };
+        _userRegistry.Add(newUser);
+
+        Console.WriteLine("=== New User Created ===");
+        Console.WriteLine($"{actor.Name} Added new user:\n" +
+                          $"User type: {type}\n" +
+                          $"Name: '{newUser.Name}'\n" +
+                          $"Email: '{newUser.Email}'");
     }
 
     /// <summary>
-    /// A method that allows a user to
-    /// borrow media and set media status
-    /// IsBorrowed to true. 
+    /// Checks if user can borrow more media
+    /// Sets status of media to borrowed if the above is true.
     /// </summary>
-    /// <param name="mediaid"></param>
-    /// <param name="userid"></param>
+    /// <param name="mediaId"></param>
+    /// <param name="userId"></param>
     public void BorrowMedia(string mediaId, string userId)
     {
         // check if user can borrow
@@ -89,26 +103,56 @@ public class Library
         // Borrow media:
         media.MarkAsBorrowed();
         user.Borrow(media);
+        Console.WriteLine("=== Media Successfully Borrowed ===");
         Console.WriteLine($"{user.Name} borrowed '{media.Title}'");
     }
 
+    /// <summary>
+    /// Returns media to the library.
+    /// Sets media status to returned/available.
+    /// </summary>
+    /// <param name="mediaid"></param>
+    /// <param name="userid"></param>
     public void ReturnMedia(string mediaid, string userid)
     {
         // mark media as returned
         // update status for member's loan list
     }
 
+    /// <summary>
+    /// Shows all available media registered
+    /// in the library system
+    /// </summary>
     public void ShowAvailableMedia()
     {
-        // Show all available (not loaned out) media in library
+        Console.WriteLine("=== Available Media ===");
+        foreach (var m in MediaRegistry.Where(m => !m.IsBorrowed))
+        {
+            Console.WriteLine($"Title: '{m.Title}'\n" +
+                              $"Author: {m.Author}\n" +
+                              $"Type: {m.GetType().Name}\n");
+        }
     }
-
-    public void ShowMyLoans(string userid)
+    
+    /// <summary>
+    /// Shows all registered users
+    /// </summary>
+    // Might not be needed, keeping for testing purposes
+    public void ShowUsers()
+    {
+        Console.WriteLine("=== Registered users ===");
+        foreach (var u in UserRegistry)
+        {
+            Console.WriteLine($"{u.Name} ({u.Email}) - {u.GetType().Name}");
+        }
+    }
+    
+    public void ShowUserLoans(string userid)
     {
         // Show user's active loans with return date
     }
 
-    
-    
+
+
     // error handling => borrowing unavailable media, member attempts to add new media
 }
