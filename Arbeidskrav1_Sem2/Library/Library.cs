@@ -68,24 +68,24 @@ public class Library
     {
         // check if user can borrow
         // update status for book
-        // Find user:
+        // Find the user:
         User user = _userRegistry.FirstOrDefault(u => u.UserID == userId);
         if (user == null)
         {
             Console.WriteLine("User not found.");
             return;
         }
-        // Find media:
+        // Find the media:
         Media media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaId);
         if (media == null)
         {
             Console.WriteLine("Media not found.");
             return;
         }
-        // Check if borrowed:
+        // Check if already borrowed:
         if (media.IsBorrowed)
         {
-            Console.WriteLine("Media is already borrowed.");
+            Console.WriteLine("Media is already borrowed and is unavailable.");
             return;
         }
         // Borrowing rules:
@@ -94,13 +94,12 @@ public class Library
             Console.WriteLine("Member cannot borrow more than 5 items.");
             return;
         }
-
         if (user is Employee && user.BorrowedMedia.Count >= 10)
         {
             Console.WriteLine("Employee cannot borrow more than 10 items.");
             return;
         }
-        // Borrow media:
+        // Borrow logic:
         media.MarkAsBorrowed();
         user.Borrow(media);
         Console.WriteLine("=== Media Successfully Borrowed ===");
@@ -117,7 +116,39 @@ public class Library
     {
         // mark media as returned
         // update status for member's loan list
-        // TODO: Implement logic here.
+        // Find the user:
+        User user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
+        if (user == null)
+        {
+            Console.WriteLine("User not found.");
+            return;
+        }
+        // Find the media:
+        Media media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaid);
+        if (media == null)
+        {
+            Console.WriteLine("Media not found.");
+            return;
+        }
+        // Check if media is NOT borrowed (!IsBorrowed):
+        if (!media.IsBorrowed)
+        {
+            Console.WriteLine("Media is not currently borrowed.");
+            return;
+        }
+        // Check if user has the media in their borrowed list:
+        if (!user.BorrowedMedia.Contains(media))
+        {
+            Console.WriteLine($"{user.Name} is not borrowing '{media.Title}'");
+            return;
+        }
+        // Return the media:
+        media.MarkAsReturned();
+        user.Return(media);
+
+        Console.WriteLine("=== Media Successfully Returned ===");
+        Console.WriteLine($"{user.Name} returned:\n" +
+                          $"{media.ShowInfo()}\n");
     }
 
     /// <summary>
@@ -138,7 +169,23 @@ public class Library
     public void ShowUserLoans(string userid)
     {
         // Show user's active loans with return date
-        // TODO: Implement logic
+        // Find user:
+        User user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
+        if (user == null)
+        {
+            Console.WriteLine("User not found.");
+        }
+
+        if (user.BorrowedMedia.Count <= 0)
+        {
+            Console.WriteLine($"{user.Name} is currently not borrowing any media.");
+        }
+
+        Console.WriteLine($"=== User's Borrowed Media ===");
+        foreach (var m in user.BorrowedMedia)
+        {
+            Console.WriteLine($"Title: '{m.Title}'");
+        }
     }
     
     /// <summary>
@@ -152,6 +199,11 @@ public class Library
         {
             Console.WriteLine($"{u.Name} ({u.Email}) - {u.GetType().Name}");
         }
+    }
+
+    public User GetUserByEmail(string email)
+    {
+        return  _userRegistry.FirstOrDefault(u => u.Email == email);
     }
     
     //TODO: Better error handling: borrow unavailable media, member attempt add new user or media
