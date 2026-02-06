@@ -270,6 +270,7 @@ TODO: Note what could have gone better
 * Some confusion with properties and constructors
 * Namespace collisions!
 * Encapsulation - How to manipulate fields.
+* Library and Loan classes - Learning how to reference existing objects, and using lists properly
 
 
 ### What did you learn?
