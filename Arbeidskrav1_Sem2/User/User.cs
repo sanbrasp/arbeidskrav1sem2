@@ -23,18 +23,28 @@ public abstract class User
     }
     
     /// <summary>
-    /// Method that checks if user is allowed to
+    /// Checks if user is allowed to
     /// borrow media.
     /// </summary>
     /// <returns></returns>
     public abstract bool CanBorrowMedia();
 
     /// <summary>
-    /// Method to allow User to
-    /// add borrowed media to their list.
+    /// Allows User to add
+    /// borrowed media to their list
     /// </summary>
     public void Borrow(Media media)
     {
         _borrowedMedia.Add(media);
+    }
+
+    /// <summary>
+    /// Allows User to
+    /// remove media from their list
+    /// </summary>
+    /// <param name="media"></param>
+    public void Return(Media media)
+    {
+        _borrowedMedia.Remove(media);
     }
 }
