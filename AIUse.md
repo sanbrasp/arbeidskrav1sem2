@@ -16,6 +16,7 @@ I will not include any fancy AI code that I don't understand (and all code is wr
 
 ## AI Assistance
 - Syntax help (chaotic if statements to switch, and such things)
+  - Converting some larger if blocks to ternaries (syntax help)
 
 
 - Help with explaining protected setters in abstract class Media  
@@ -46,7 +47,11 @@ I will not include any fancy AI code that I don't understand (and all code is wr
 - Ran into namespace collision - asked for how to change namespaces without breaking things.
 
 
-- 
+- Asked it to explain why we use "this." when Property and parameter have the same name.
+  Needed some help setting up the Loan class, but used it as a learning lesson. (No code is copies
+  and concepts have been thoroughly explained to me)
+
+
 
 
 
