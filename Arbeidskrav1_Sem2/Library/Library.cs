@@ -9,11 +9,11 @@ public class Library
 {
     private readonly List<Media> _mediaRegistry = new();
     private readonly List<User> _userRegistry = new();
-    private readonly List<LoanRecord> _loanRegistry = new();
+    private readonly List<Loan> _loanRegistry = new();
 
     public IReadOnlyList<Media> MediaRegistry => _mediaRegistry;
     public IReadOnlyList<User> UserRegistry => _userRegistry;
-    public IReadOnlyList<LoanRecord> LoanRegistry => _loanRegistry;
+    public IReadOnlyList<Loan> LoanRegistry => _loanRegistry;
     
     /// <summary>
     /// Method that allows Employee to add new
