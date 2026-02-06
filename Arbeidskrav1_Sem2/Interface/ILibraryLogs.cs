@@ -6,5 +6,5 @@
 // {
 //     IReadOnlyList<Media> Media { get; }
 //     IReadOnlyList<User> Users { get; }
-//     IReadOnlyList<LoanRecord> LoanRecords { get; }
+//     IReadOnlyList<Loan> LoanRecords { get; }
 // }
