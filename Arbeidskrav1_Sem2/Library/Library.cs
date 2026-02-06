@@ -21,7 +21,7 @@ public class Library
     /// </summary>
     /// <param name="media">Type of media</param>
     /// <param name="user">Who?</param>
-    public void AddNewMedia(Media media, User user)
+    public void AddNewMedia(User user, Media media)
     {
         if (user is not Employee)
             throw new Exception("Only employees can add new media to system.");
@@ -201,10 +201,14 @@ public class Library
         }
     }
 
-    public User GetUserByEmail(string email)
-    {
-        return  _userRegistry.FirstOrDefault(u => u.Email == email);
-    }
+    // public List<User> SearchUsersByName(string name)
+    // {
+    //     string search = name.ToLower();
+    //     
+    //     return UserRegistry
+    //         .Where(u => u.Name.ToLower().Contains(search))
+    //         .ToList();
+    // }
     
     //TODO: Better error handling: borrow unavailable media, member attempt add new user or media
 }
