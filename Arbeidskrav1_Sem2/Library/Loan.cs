@@ -29,6 +29,9 @@ public class Loan
     /// <returns></returns>
     public bool IsOverdue()
     {
+        if (ReturnDate != null)
+            return false;
+        
         bool overdue = DateTime.Now > ExpectedReturnDate;
 
         Console.WriteLine($"=== Overdue Status ===");
