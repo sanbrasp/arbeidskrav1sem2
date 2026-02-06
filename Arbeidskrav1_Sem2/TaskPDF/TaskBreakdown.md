@@ -23,7 +23,7 @@ Breaking down the task to find out exactly what it is asking for
 
 ## Steps
 1. Create the basic framework and classes, make sure they work.
-2. Implement more functionality (while loop - exit)
+2. Implement more functionality (while loop - exit, counters)
 3. Add features (menu system)
 4. Error handling
 4. Add final touches.
