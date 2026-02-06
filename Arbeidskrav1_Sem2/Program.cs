@@ -1,4 +1,5 @@
-﻿using Arbeidskrav1_Sem2.Users;
+﻿using Arbeidskrav1_Sem2.Enums;
+using Arbeidskrav1_Sem2.Users;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
 
 namespace Arbeidskrav1_Sem2;
@@ -8,12 +9,44 @@ class Program
     static void Main(string[] args)
     {
         Console.WriteLine("Testing classes and methods:");
+        // Library object:
         Library library = new Library();
-        Employee employee1 = new Employee("Petrus Petrunellus", "Petrus@Pewpew.com");
-        Member member1 = new Member("Member Memberson", "member@member.com");
+        
+        // User objects employee and member:
+        Employee employee1 = new Employee("Petrus Petrunellus", "petrusp@library.com");
+        Member member1 = new Member("Bob Hanks", "bobhanks@email.com");
+        
+        // Media objects:
         Book book1 = new Book("Hubububu", "Tarzan", 222, 2007);
+        AudioBook audiobook1 = new AudioBook("Cuphead", "Someone", 2021, 05.46);
 
-        Console.WriteLine(library.AddMedia(book1, employee1));
-        Console.WriteLine(library.AddMedia(book1, member1));
+        Console.WriteLine("=== Adding Media to Library ===");
+        library.AddNewMedia(book1, employee1);
+        library.AddNewMedia(audiobook1, employee1);
+        Console.WriteLine();
+
+        Console.WriteLine("=== Registering Employees ===");
+        library.AddNewUser(employee1, "Petrus Petrunellus", "petrusp@library.com", UserType.Employee);
+        library.AddNewUser(employee1, "Francesca Lowell", "franlow@library.com", UserType.Employee);
+        Console.WriteLine();
+        
+        Console.WriteLine("=== Registering Members ===");
+        library.AddNewUser(employee1, "Billy Jamesson", "billy@jamesson.com", UserType.Member);
+        library.AddNewUser(employee1, "Todd Neill Usher", "toddnush@email.com", UserType.Member);
+        library.AddNewUser(employee1, "Bob Hanks", "bobhanks@email.com", UserType.Member);
+        Console.WriteLine();
+        Console.WriteLine("=== Show list of registered users ===");
+        library.ShowUsers();
+        Console.WriteLine();
+        Console.WriteLine("=== Show list of available media ===");
+        library.ShowAvailableMedia();
+        Console.WriteLine();
+
+        Console.WriteLine("=== Getting user IDs ===");
+        string userId = member1.UserID;
+        string mediaId = book1.MediaID;
+        Console.WriteLine();
+        Console.WriteLine("=== Borrowing Media ===");
+        library.BorrowMedia(userId, mediaId);
     }
 }
