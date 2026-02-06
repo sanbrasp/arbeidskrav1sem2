@@ -125,11 +125,11 @@ Create a Loan class with:
 # Information Security Requirements
 The system must ensure:
 
-- Access control – only employees may add media
-- Data integrity – IDs must be unique and auto-generated (M001, U001, etc.)
-- Encapsulation – important fields private with controlled access via properties
-- Validation – emails must contain @, publication year must be between 1800–2026
-- Logging – all loan and return operations recorded in LoanHistory
+- [ ] Access control – only employees may add media
+- [ ] Data integrity – IDs must be unique and auto-generated (M001, U001, etc.)
+- [ ] Encapsulation – important fields private with controlled access via properties
+- [ ] Validation – emails must contain @, publication year must be between 1800–2026
+- [ ] Logging – all loan and return operations recorded in LoanHistory
 
 Use proper access modifiers (private, public, protected) and properties.
 
