@@ -15,6 +15,11 @@ C#, concepts
 ---
 
 ## Table of Contents
+
+<details>
+
+<br>
+
 - [About](#about)
 - [Acknowledgements](#acknowledgements)
 - [Setup](#setup)
@@ -22,11 +27,14 @@ C#, concepts
 - [Task Notes](#task-notes)
     - [Task 1](#task-1)
     - [Task 2](#task-2)
-    - [Task 3](#task-3)
+    - [Task 3](#task-3---not-finished)
+    - [Task 4](#task-4---not-finished)
 - [Reflections](#reflections)
 - [Summary](#summary)
 - [Sources](#sources)
 - [Resources / Tools](#resources--tools)
+
+</details>
 
 ---
 
@@ -73,13 +81,13 @@ Public properties:
 ```csharp
 public abstract class Media
 {
-    public string MediaID;
+    // Properties
+    public string MediaID { get; }
     public string Title { get; protected set; }
     public string Author { get; protected set; } // Added because media should have an author
     public int YearPublished { get; protected set; }
     public bool IsBorrowed { get; protected set; }
     public int LoanPeriodDays { get; protected set; }
-}
 ```
 Abstract method:
 ```csharp
@@ -232,15 +240,15 @@ public bool IsLate()
 
 ## Reflections
 ### How did it go?  
-Describe overall experience
+TODO: Describe overall experience
 
 
 ### What went well?  
-Note on what went exceptionally well
+TODO: Note on what went exceptionally well
 
 
 ### What could've gone better?  
-Note what could have gone better
+TODO: Note what could have gone better
 
 
 ### Which challenges did you face?
@@ -252,6 +260,7 @@ Note what could have gone better
 
 ### What did you learn?
 - Lambda in C#! ```var item = list.FirstOrDefault(x => x.Property == value);```
+- 
 
 
 ---
