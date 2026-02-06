@@ -12,9 +12,8 @@ class Program
         // Library object:
         Library library = new Library();
         
-        // User objects employee and member:
+        // User.Employee object employee1:
         Employee employee1 = new Employee("Petrus Petrunellus", "petrusp@library.com");
-        Member member1 = new Member("Bob Hanks", "bobhanks@email.com");
         
         // Media objects:
         Book book1 = new Book("Hubububu", "Tarzan", 222, 2007);
@@ -25,28 +24,38 @@ class Program
         library.AddNewMedia(audiobook1, employee1);
         Console.WriteLine();
 
-        Console.WriteLine("=== Registering Employees ===");
+        Console.WriteLine("=== Registering Users ===");
         library.AddNewUser(employee1, "Petrus Petrunellus", "petrusp@library.com", UserType.Employee);
         library.AddNewUser(employee1, "Francesca Lowell", "franlow@library.com", UserType.Employee);
-        Console.WriteLine();
-        
-        Console.WriteLine("=== Registering Members ===");
         library.AddNewUser(employee1, "Billy Jamesson", "billy@jamesson.com", UserType.Member);
         library.AddNewUser(employee1, "Todd Neill Usher", "toddnush@email.com", UserType.Member);
         library.AddNewUser(employee1, "Bob Hanks", "bobhanks@email.com", UserType.Member);
         Console.WriteLine();
+        
         Console.WriteLine("=== Show list of registered users ===");
         library.ShowUsers();
         Console.WriteLine();
+        
         Console.WriteLine("=== Show list of available media ===");
         library.ShowAvailableMedia();
         Console.WriteLine();
 
         Console.WriteLine("=== Getting user IDs ===");
+        User member1 = library.GetUserByEmail("bobhanks@email.com");
+        
         string userId = member1.UserID;
         string mediaId = book1.MediaID;
         Console.WriteLine();
-        Console.WriteLine("=== Borrowing Media ===");
-        library.BorrowMedia(userId, mediaId);
+        Console.WriteLine("=== User Borrowing Media ===");
+        library.BorrowMedia(mediaId, userId);
+        Console.WriteLine();
+
+        Console.WriteLine("=== User Returns Media ===");
+        library.ReturnMedia(mediaId, userId);
+        Console.WriteLine();
+        
+        Console.WriteLine("=== Showing User's Current Loans ===");
+        library.ShowUserLoans(userId);
+
     }
 }
