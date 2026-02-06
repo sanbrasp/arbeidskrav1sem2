@@ -32,8 +32,8 @@ public abstract class Media
     public abstract string ShowInfo();
     
     /// <summary>
-    /// Method to allow changing the status of
-    /// media to borrowed.
+    /// Allows changing the status of
+    /// media to borrowed / unavailable.
     /// </summary>
     public void MarkAsBorrowed()
     {
@@ -41,8 +41,8 @@ public abstract class Media
     }
     
     /// <summary>
-    /// Method to allow changing the status of
-    /// media to returned.
+    /// Allows changing the status of
+    /// media to returned / available.
     /// </summary>
     public void MarkAsReturned()
     {
