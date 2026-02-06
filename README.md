@@ -120,15 +120,23 @@ public override string ShowInfo()
 [User Class](Arbeidskrav1_Sem2/User/User.cs)
 
 Base class for concrete user classes.  
-Protected properties:
+Protected constructor, readonly public list:
 ```csharp
 public abstract class User
 {
-    protected string UserID { get; private set; }
-    protected string Name { get; private set; }
-    protected string Email { get; private set; }
+    public string UserID { get; }
+    public string Name { get; private set; }
+    public string Email { get; private set; }
+
+    private readonly List<Media> _borrowedMedia = new();
+    public IReadOnlyList<Media> BorrowedMedia => _borrowedMedia;
     
-    protected List<Media> BorrowedMedia { get; private set; }
+    protected User(string name, string email)
+    {
+        UserID = Guid.NewGuid().ToString();
+        Name = name;
+        Email = email;
+    }
 }
 ```
 
@@ -138,9 +146,10 @@ public abstract bool CanBorrowMedia();
 ```
 
 Concrete classes that inherit from base class User:  
-(Employee also implements interface IMediaRegistrar to handle allowed methods)
+(```Employee``` originally impleneted interface IMediaRegistrar,  
+removed to stay within task spec)
 ```csharp
-public class Employee : User, IMediaRegistrar
+public class Employee : User
 public class Member : User
 ```
 Each class have their own implementation of method CanBorrowMedia():
@@ -179,9 +188,13 @@ Class that handles media and users.
 ```csharp
 public class Library
 {
-    protected List<Media> MediaRegistry = new List<Media>();
-    protected List<User> UserRegistry = new List<User>();
-    protected List<LoanRecord> LoanHistory = new List<LoanRecord>();
+    private readonly List<Media> _mediaRegistry = new();
+    private readonly List<User> _userRegistry = new();
+    private readonly List<LoanRecord> _loanRegistry = new();
+
+    public IReadOnlyList<Media> MediaRegistry => _mediaRegistry;
+    public IReadOnlyList<User> UserRegistry => _userRegistry;
+    public IReadOnlyList<LoanRecord> LoanRegistry => _loanRegistry;
 }
 ```
 
@@ -192,11 +205,12 @@ Handles:
 
 Methods:  
 * ```AddMedia(Media media, User user)``` -- Only employees can add new media 
-* ```RegisterNewUser(User user)``` -- Register new user
+* ```AddNewUser(User actor, string name, string email, UserType type)``` -- Register new user
 * ```BorrowMedia(string mediaID, string userID)``` -- Check if user can borrow, update status
 * ```ReturnMedia(string mediaID, string userID)``` -- Mark media as returned
 * ```ShowAvailableMedia()``` -- Show all available media (not loaned out)
 * ```ShowMyLoans(string userID)``` -- Show user's active loans with overdue date
+* (added) ```ShowUsers``` -- Shows all registered users
 
 ### System should:
 - Properly handle errors - user tries to borrow unavailable book, member tries to add media
