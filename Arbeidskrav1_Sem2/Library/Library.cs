@@ -117,6 +117,7 @@ public class Library
     {
         // mark media as returned
         // update status for member's loan list
+        // TODO: Implement logic here.
     }
 
     /// <summary>
@@ -134,6 +135,12 @@ public class Library
         }
     }
     
+    public void ShowUserLoans(string userid)
+    {
+        // Show user's active loans with return date
+        // TODO: Implement logic
+    }
+    
     /// <summary>
     /// Shows all registered users
     /// </summary>
@@ -147,12 +154,5 @@ public class Library
         }
     }
     
-    public void ShowUserLoans(string userid)
-    {
-        // Show user's active loans with return date
-    }
-
-
-
-    // error handling => borrowing unavailable media, member attempts to add new media
+    //TODO: Better error handling: borrow unavailable media, member attempt add new user or media
 }
