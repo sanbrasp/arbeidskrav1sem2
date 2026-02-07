@@ -190,6 +190,8 @@ public class TaskSpecificHelpers
         
         Pause();
     }
+    
+    // Helpers for the helpers to implement menu in the menu
 
     /// <summary>
     /// Internal helper mehod:
