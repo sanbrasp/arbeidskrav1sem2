@@ -16,7 +16,7 @@ Breaking down the task to find out exactly what it is asking for
 * Allow user to exit the program
 
 **Testing:**
-* All functions work as intended
+* [ x ] All functions work as intended
 * [ ] Validation where needed
 * [ ] Error handling
 
