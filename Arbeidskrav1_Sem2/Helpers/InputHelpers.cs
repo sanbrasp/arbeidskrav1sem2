@@ -41,4 +41,24 @@ public class InputHelpers
             Console.WriteLine("Invalid input. Please enter a number (e.g., -2.5, 0, 3,14).");
         }
     }
+
+    /// <summary>
+    /// Reads and validates string
+    /// input - error message if null or whitespace.
+    /// </summary>
+    /// <param name="prompt"></param>
+    /// <returns></returns>
+    public static string ReadRequiredString(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+            string? input = Console.ReadLine();
+            
+            if (!string.IsNullOrWhiteSpace(input))
+                return input.Trim();
+
+            Console.WriteLine("Required field - Cannot be empty.");
+        }
+    }
 }
