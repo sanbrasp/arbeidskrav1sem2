@@ -138,41 +138,41 @@ Use proper access modifiers (private, public, protected) and properties.
 # Object‑Oriented Programming Requirements
 
 ## 1. Encapsulation
-- Private fields with public properties
-- Validate data where needed
-- Use auto-properties where appropriate
+- [ ] Private fields with public properties
+- [ ] Validate data where needed
+- [ ] Use auto-properties where appropriate
 
 ## 2. Inheritance
-- Abstract base classes (Media, User)
-- Concrete subclasses
-- Use abstract keyword for abstract methods
-- Use override keyword in subclasses
+- [ ] Abstract base classes (Media, User)
+- [ ] Concrete subclasses
+- [ ] Use abstract keyword for abstract methods
+- [ ] Use override keyword in subclasses
 
 ## 3. Abstraction
-- Abstract methods (ShowInfo(), CanLoan()) in base classes
-- Concrete classes implement their own versions
-- Hide implementation details
+- [ ] Abstract methods (ShowInfo(), CanLoan()) in base classes
+- [ ] Concrete classes implement their own versions
+- [ ] Hide implementation details
 
 ## 4. Polymorphism (Optional Bonus)
-- Use base-class references (List, List)
-- Demonstrate handling multiple object types through shared interfaces
+- [ ] Use base-class references (List, List)
+- [ ] Demonstrate handling multiple object types through shared interfaces
 
 ---
 
 # Code Quality Guidelines
 
 ## Code Complexity
-- Keep methods simple
-- Avoid overly nested logic
-- Use collections effectively
-- Validate user input
-- Avoid hardcoding—use constants/config values
+- [ ] Keep methods simple
+- [ ] Avoid overly nested logic
+- [ ] Use collections effectively
+- [ ] Validate user input
+- [ ] Avoid hardcoding—use constants/config values
 
 ## Code Conventions
-- PascalCase for classes/methods
-- camelCase for private fields
-- Comment all public methods and properties
-- One class per file
+- [ ] PascalCase for classes/methods
+- [ ] camelCase for private fields
+- [ ] Comment all public methods and properties
+- [ ] One class per file
 
 ---
 
