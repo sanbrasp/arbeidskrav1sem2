@@ -1,0 +1,12 @@
+[
+  {
+    "$type": "book",
+    "NumberOfPages": 234,
+    "MediaID": "8bd98dde-d4ad-4e1a-8136-b5bcadfcc1ca",
+    "Title": "Long Book",
+    "Author": "Various authors",
+    "YearPublished": 2011,
+    "IsBorrowed": true,
+    "LoanPeriodDays": 14
+  }
+]

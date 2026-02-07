@@ -1,0 +1,37 @@
+[
+  {
+    "$type": "member",
+    "UserID": "de027d20-3954-4e30-86c5-c4a1172c4b93",
+    "Name": "Bob Bobbinson",
+    "Email": "bob@bobbinson.com",
+    "BorrowedMedia": []
+  },
+  {
+    "$type": "member",
+    "UserID": "09ceef6f-d4f7-4d88-97cd-efddf29fea05",
+    "Name": "Petra Plopp",
+    "Email": "petra@plopp.com",
+    "BorrowedMedia": []
+  },
+  {
+    "$type": "employee",
+    "UserID": "fa2a6f0d-373f-4b44-a13c-adad5f455d9c",
+    "Name": "William Shakespeare",
+    "Email": "william@shakes.com",
+    "BorrowedMedia": []
+  },
+  {
+    "$type": "member",
+    "UserID": "cc4c1358-3819-4d3f-90e5-11cb98dbde34",
+    "Name": "",
+    "Email": "",
+    "BorrowedMedia": []
+  },
+  {
+    "$type": "member",
+    "UserID": "13cbfbd4-2be7-4c2a-8f28-1d82bfc45740",
+    "Name": "Askepott",
+    "Email": "aske@pott.com",
+    "BorrowedMedia": []
+  }
+]
