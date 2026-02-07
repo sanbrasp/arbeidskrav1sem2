@@ -1,5 +1,6 @@
 ﻿using Arbeidskrav1_Sem2.Enums;
 using Arbeidskrav1_Sem2.Users;
+using Arbeidskrav1_Sem2.Helpers;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
 using System.Globalization;
 
@@ -12,26 +13,54 @@ class Program
         CultureInfo.CurrentCulture = new CultureInfo("nb-NO");
         CultureInfo.CurrentUICulture = new CultureInfo("nb-NO");
         
-        Media duneBook = new Book("Dune", "Frank Herbert", 456, 1965);
-
-        User sandra = new Employee("Sandra", "sandra@library.com");
-
-        Loan loan = new Loan(sandra, duneBook);
-        
-        loan.Media.MarkAsBorrowed();
-
-        Console.WriteLine($"Loan created: {loan.Media.Title}\n" +
-                          $"Borrower: {loan.User.Name}\n" +
-                          $"Return by: {loan.ExpectedReturnDate}");
-
-        bool overdue = loan.IsOverdue();
-        Console.WriteLine($"Overdue: {overdue}");
-        
-        loan.Media.MarkAsReturned();
-        
         Library library = new Library();
-        library.AddNewMedia(sandra, duneBook);
-        library.AddNewUser(sandra, "Bob Bobbins", "bob@member.com", UserType.Member);
-        Console.WriteLine();
+        User admin = new Employee("Sandra", "sandra@library.com");
+
+        bool running = true;
+        while (running)
+        {
+            Console.WriteLine("=== Library System ===");
+            Console.WriteLine("1. Show available media");
+            Console.WriteLine("2. Loan media");
+            Console.WriteLine("3. Return media");
+            Console.WriteLine("4. Show loans for user");
+            Console.WriteLine("5. Add new media (employees only)");
+            Console.WriteLine("6. Register new user");
+            Console.WriteLine("7. Show all registered users");
+            Console.WriteLine("0. Exit program");
+            
+            string? choice = Console.ReadLine();
+            switch (choice)
+            {
+                case "1":
+                    library.ShowAvailableMedia();
+                    break;
+                case "2":
+                    TaskSpecificHelpers.BorrowMediaMenu(library);
+                    break;
+                case "3":
+                    TaskSpecificHelpers.ReturnMediaMenu(library);
+                    break;
+                case "4":
+                    TaskSpecificHelpers.ShowUserLoansMenu(library);
+                    break;
+                case "5":
+                    TaskSpecificHelpers.AddNewMediaMenu(library, admin);
+                    break;
+                case "6":
+                    TaskSpecificHelpers.AddNewUserMenu(library, admin);
+                    break;
+                case "7":
+                    library.ShowUsers();
+                    break;
+                case "0":
+                    running = false;
+                    Console.WriteLine("Exiting program.");
+                    break;
+                default:
+                    Console.WriteLine("Invalid choice. Try again.");
+                    break;
+            }
+        }
     }
 }
