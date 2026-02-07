@@ -20,11 +20,32 @@ public class TaskSpecificHelpers
     /// <param name="library"></param>
     public static void BorrowMediaMenu(Library library)
     {
-        Console.WriteLine("Enter media ID: ");
-        string? mediaId = Console.ReadLine() ?? "";
+        var users = library.UserRegistry;
+        Console.WriteLine("== Available Users ==");
+        for (int i = 0; i < users.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {users[i].Name} ({users[i].GetType().Name})");
+        }
+        int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
+        User selectedUser = users[choice];
 
-        Console.WriteLine("Enter userID: ");
-        string? userId = Console.ReadLine() ?? "";
+        var media = library.MediaRegistry;
+        Console.WriteLine("== Available Media ==");
+        for (int i = 0; i < media.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {media[i].Title} ({media[i].GetType().Name})");
+        }
+        int mediaChoice = InputHelpers.ReadInt("== Choose media: ==\n") - 1;
+        Media selectedMedia = media[mediaChoice];
+
+        string mediaId = selectedMedia.MediaID;
+        string userId = selectedUser.UserID;
+        
+        // Console.WriteLine("Enter media ID: ");
+        // string? mediaId = Console.ReadLine() ?? "";
+        //
+        // Console.WriteLine("Enter userID: ");
+        // string? userId = Console.ReadLine() ?? "";
         
         library.BorrowMedia(mediaId, userId);
 
@@ -39,8 +60,19 @@ public class TaskSpecificHelpers
     /// <param name="library"></param>
     public static void ShowUserLoansMenu(Library library)
     {
-        Console.WriteLine("Enter user ID: ");
-        string? userId = Console.ReadLine() ?? "";
+        var users = library.UserRegistry;
+        Console.WriteLine("== Available Users ==");
+        for (int i = 0; i < users.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {users[i].Name} ({users[i].GetType().Name})");
+        }
+        int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
+        User selectedUser = users[choice];
+        
+        string userId = selectedUser.UserID;
+        
+        // Console.WriteLine("Enter user ID: ");
+        // string? userId = Console.ReadLine() ?? "";
         
         library.ShowUserLoans(userId);
         
@@ -55,11 +87,26 @@ public class TaskSpecificHelpers
     /// <param name="library"></param>
     public static void ReturnMediaMenu(Library library)
     {
-        Console.WriteLine("Enter user ID: ");
-        string? userId = Console.ReadLine() ?? "";
+        var users = library.UserRegistry;
+        Console.WriteLine("== Available Users ==");
+        for (int i = 0; i < users.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {users[i].Name} ({users[i].GetType().Name})");
+        }
+        int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
+        User selectedUser = users[choice];
 
-        Console.WriteLine("Enter media ID: ");
-        string? mediaId = Console.ReadLine() ?? "";
+        var media = library.MediaRegistry;
+        Console.WriteLine("== Available Media ==");
+        for (int i = 0; i < media.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {media[i].Title} ({media[i].GetType().Name})");
+        }
+        int mediaChoice = InputHelpers.ReadInt("== Choose media: ==\n") - 1;
+        Media selectedMedia = media[mediaChoice];
+
+        string mediaId = selectedMedia.MediaID;
+        string userId = selectedUser.UserID;
         
         library.ReturnMedia(mediaId, userId);
         
