@@ -31,10 +31,14 @@ public class InputHelpers
         {
             Console.Write(prompt);
             string? s = Console.ReadLine();
+            
+            // Normalized decimal separator
+            s = s?.Replace('.', ',');
+            
             if (double.TryParse(s, out var value))
                 return value;
 
-            Console.WriteLine("Invalid input. Please enter a number (e.g., -2,5, 0, 3,14).");
+            Console.WriteLine("Invalid input. Please enter a number (e.g., -2.5, 0, 3,14).");
         }
     }
 }
