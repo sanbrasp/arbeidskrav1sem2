@@ -71,9 +71,6 @@ public class TaskSpecificHelpers
         
         string userId = selectedUser.UserID;
         
-        // Console.WriteLine("Enter user ID: ");
-        // string? userId = Console.ReadLine() ?? "";
-        
         library.ShowUserLoans(userId);
         
         Pause();
@@ -96,14 +93,20 @@ public class TaskSpecificHelpers
         int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
         User selectedUser = users[choice];
 
-        var media = library.MediaRegistry;
-        Console.WriteLine("== Available Media ==");
-        for (int i = 0; i < media.Count; i++)
+        var borrowedMedia = selectedUser.BorrowedMedia;
+        
+        if (borrowedMedia.Count == 0)
         {
-            Console.WriteLine($"{i + 1}. {media[i].Title} ({media[i].GetType().Name})");
+            Console.WriteLine($"{selectedUser.Name} is currently not borrowing any media.");
+            return;
         }
-        int mediaChoice = InputHelpers.ReadInt("== Choose media: ==\n") - 1;
-        Media selectedMedia = media[mediaChoice];
+        Console.WriteLine($"== {selectedUser.Name}'s Borrowed Media ==");
+        for (int i = 0; i < borrowedMedia.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {borrowedMedia[i].Title} ({borrowedMedia[i].GetType().Name})");
+        }
+        int mediaChoice = InputHelpers.ReadInt("== Choose media to return: ==\n") - 1;
+        Media selectedMedia = borrowedMedia[mediaChoice];
 
         string mediaId = selectedMedia.MediaID;
         string userId = selectedUser.UserID;
@@ -175,18 +178,17 @@ public class TaskSpecificHelpers
     /// <param name="actor"></param>
     public static void AddNewUserMenu(Library library, User actor)
     {
-        Console.WriteLine("Enter new user's full name: ");
-        string? name = Console.ReadLine() ?? "";
-
-        Console.WriteLine("Enter new user's email: ");
-        string? email = Console.ReadLine() ?? "";
-
-        Console.WriteLine("Enter new user's type (1 = Member, 2 = Employee): ");
-        string? typeInput = Console.ReadLine() ?? "";
+        string name = InputHelpers.ReadRequiredString("Enter user's full name: ");
+        
+        string email = InputHelpers.ReadRequiredString("Enter user's email: ");
+        
+        string typeInput = InputHelpers.ReadRequiredString("Enter user's type (1 = Member, 2 = Employee): ");
 
         UserType type = typeInput == "2" ? UserType.Employee : UserType.Member;
         
         library.AddNewUser(actor, name, email, type);
+        
+        Pause();
     }
 
     /// <summary>
