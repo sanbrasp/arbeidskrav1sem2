@@ -33,7 +33,7 @@ public class InputHelpers
             string? s = Console.ReadLine();
             
             // Normalized decimal separator
-            s = s?.Replace('.', ',');
+            s = s?.Trim().Replace('.', ',');
             
             if (double.TryParse(s, out var value))
                 return value;
