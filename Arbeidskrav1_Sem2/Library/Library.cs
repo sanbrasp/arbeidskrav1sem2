@@ -1,5 +1,6 @@
 ﻿using Arbeidskrav1_Sem2.Enums;
 using Arbeidskrav1_Sem2.Users;
+using Arbeidskrav1_Sem2.Helpers;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
 
 namespace Arbeidskrav1_Sem2.LibraryAndMedia;
@@ -166,6 +167,10 @@ public class Library
         }
     }
     
+    /// <summary>
+    /// Show active loans for user
+    /// </summary>
+    /// <param name="userid"></param>
     public void ShowUserLoans(string userid)
     {
         // Show user's active loans with return date
@@ -197,8 +202,13 @@ public class Library
         Console.WriteLine("=== Registered users ===");
         foreach (var u in UserRegistry)
         {
-            Console.WriteLine($"{u.Name} ({u.Email}) - {u.GetType().Name}");
+            Console.WriteLine($"Name: {u.Name}\n" +
+                              $"Email: ({u.Email})\n" +
+                              $"User type: {u.GetType().Name}\n" +
+                              $"User ID: {u.UserID}");
         }
+
+        TaskSpecificHelpers.Pause();
     }
 
     // public List<User> SearchUsersByName(string name)
@@ -209,6 +219,4 @@ public class Library
     //         .Where(u => u.Name.ToLower().Contains(search))
     //         .ToList();
     // }
-    
-    //TODO: Better error handling: borrow unavailable media, member attempt add new user or media
 }
