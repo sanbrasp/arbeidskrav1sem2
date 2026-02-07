@@ -29,8 +29,6 @@ public class Library
         _mediaRegistry.Add(media);
         Console.WriteLine($"=== New Media Added ===\n" +
                           $"Employee '{user.Name}' added '{media.Title}' by '{media.Author}' to library");
-        
-        TaskSpecificHelpers.Pause();
     }
 
     /// <summary>
@@ -109,8 +107,6 @@ public class Library
         user.Borrow(media);
         Console.WriteLine("=== Media Successfully Borrowed ===");
         Console.WriteLine($"{user.Name} borrowed '{media.Title}'");
-        
-        TaskSpecificHelpers.Pause();
     }
 
     /// <summary>
@@ -156,8 +152,6 @@ public class Library
         Console.WriteLine("=== Media Successfully Returned ===");
         Console.WriteLine($"{user.Name} returned:\n" +
                           $"{media.ShowInfo()}\n");
-        
-        TaskSpecificHelpers.Pause();
     }
 
     /// <summary>
@@ -171,7 +165,8 @@ public class Library
         {
             Console.WriteLine($"Title: '{m.Title}'\n" +
                               $"Author: {m.Author}\n" +
-                              $"Type: {m.GetType().Name}\n");
+                              $"Type: {m.GetType().Name}\n" +
+                              $"Media ID: {m.MediaID}");
         }
 
         TaskSpecificHelpers.Pause();
@@ -201,7 +196,6 @@ public class Library
         {
             Console.WriteLine($"Title: '{m.Title}'");
         }
-        TaskSpecificHelpers.Pause();
     }
     
     /// <summary>
