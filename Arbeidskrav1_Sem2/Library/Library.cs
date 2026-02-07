@@ -8,13 +8,21 @@ namespace Arbeidskrav1_Sem2.LibraryAndMedia;
 
 public class Library
 {
-    private readonly List<Media> _mediaRegistry = new();
-    private readonly List<User> _userRegistry = new();
-    private readonly List<Loan> _loanRegistry = new();
+    private readonly List<Media> _mediaRegistry;
+    private readonly List<User> _userRegistry;
+    private readonly List<Loan> _loanRegistry;
 
     public IReadOnlyList<Media> MediaRegistry => _mediaRegistry;
     public IReadOnlyList<User> UserRegistry => _userRegistry;
     public IReadOnlyList<Loan> LoanRegistry => _loanRegistry;
+
+    // Added constructor for implementation of file I/O:
+    public Library()
+    {
+        _mediaRegistry = Storage.Storage.LoadMedia();
+        _userRegistry = Storage.Storage.LoadUsers();
+        _loanRegistry = Storage.Storage.LoadLoans();
+    }
     
     /// <summary>
     /// Method that allows Employee to add new
@@ -27,6 +35,8 @@ public class Library
         if (user is not Employee)
             throw new Exception("Only employees can add new media to system.");
         _mediaRegistry.Add(media);
+        // Save updated state for file I/O:
+        Storage.Storage.SaveMedia(_mediaRegistry);
         Console.WriteLine($"=== New Media Added ===\n" +
                           $"Employee '{user.Name}' added '{media.Title}' by '{media.Author}' to library");
     }
@@ -43,7 +53,7 @@ public class Library
     {
         if (actor is not Employee)
             throw new Exception("Warning: Only employees can add new users.");
-
+        
         User newUser = type switch
         {
             UserType.Member => new Member(name, email),
@@ -51,14 +61,15 @@ public class Library
             _ => throw new Exception("Invalid user type.")
         };
         _userRegistry.Add(newUser);
+        // Save updated state for file I/O:
+        Storage.Storage.SaveUsers(_userRegistry);
 
         Console.WriteLine("=== New User Created ===");
-        Console.WriteLine($"{actor.Name} Added new user:\n" +
+        Console.WriteLine($"{actor.Name} added a new user:\n" +
                           $"User type: {type}\n" +
                           $"Name: '{newUser.Name}'\n" +
-                          $"Email: '{newUser.Email}'");
-        
-        TaskSpecificHelpers.Pause();
+                          $"Email: '{newUser.Email}'\n" +
+                          $"User ID: {newUser.UserID}");
     }
 
     /// <summary>
@@ -105,6 +116,10 @@ public class Library
         // Borrow logic:
         media.MarkAsBorrowed();
         user.Borrow(media);
+        // Save updated state for file I/O:
+        Storage.Storage.SaveUsers(_userRegistry);
+        Storage.Storage.SaveMedia(_mediaRegistry);
+        Storage.Storage.SaveLoans(_loanRegistry);
         Console.WriteLine("=== Media Successfully Borrowed ===");
         Console.WriteLine($"{user.Name} borrowed '{media.Title}'");
     }
@@ -145,9 +160,17 @@ public class Library
             Console.WriteLine($"{user.Name} is not borrowing '{media.Title}'");
             return;
         }
+
+        // Console.WriteLine("== User's Current Loans ==");
+        // ShowUserLoans(userid);
+        
         // Return the media:
         media.MarkAsReturned();
         user.Return(media);
+        // Save updated state for file I/O:
+        Storage.Storage.SaveUsers(_userRegistry);
+        Storage.Storage.SaveMedia(_mediaRegistry);
+        Storage.Storage.SaveLoans(_loanRegistry);
 
         Console.WriteLine("=== Media Successfully Returned ===");
         Console.WriteLine($"{user.Name} returned:\n" +
@@ -185,13 +208,12 @@ public class Library
         {
             Console.WriteLine("User not found.");
         }
-
+        Console.WriteLine($"=== User's Borrowed Media ===");
         if (user.BorrowedMedia.Count <= 0)
         {
             Console.WriteLine($"{user.Name} is currently not borrowing any media.");
         }
-
-        Console.WriteLine($"=== User's Borrowed Media ===");
+        
         foreach (var m in user.BorrowedMedia)
         {
             Console.WriteLine($"Title: '{m.Title}'");
@@ -210,18 +232,9 @@ public class Library
             Console.WriteLine($"Name: {u.Name}\n" +
                               $"Email: ({u.Email})\n" +
                               $"User type: {u.GetType().Name}\n" +
-                              $"User ID: {u.UserID}");
+                              $"User ID: {u.UserID}\n");
         }
 
         TaskSpecificHelpers.Pause();
     }
-
-    // public List<User> SearchUsersByName(string name)
-    // {
-    //     string search = name.ToLower();
-    //     
-    //     return UserRegistry
-    //         .Where(u => u.Name.ToLower().Contains(search))
-    //         .ToList();
-    // }
 }
