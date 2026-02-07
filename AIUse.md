@@ -52,7 +52,8 @@ I will not include any fancy AI code that I don't understand (and all code is wr
   and concepts have been thoroughly explained to me)
 
 
-
+- Needed help when implementing the menu system - creation of many helper methods with explanation of
+  the whys and hows.
 
 
 ---
