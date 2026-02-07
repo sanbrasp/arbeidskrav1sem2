@@ -63,6 +63,18 @@ I will not include any fancy AI code that I don't understand (and all code is wr
   (Logic in Library, input in the helpers)
 
 
+- Helped set up a Pause() helper to avoid reverting back to menu until user explicitly 
+  wants to.
+
+
+- Received an explanation of why media creation needed their own helpers due to unique fields 
+  and the required parameters (main logic handles data, not inputs)
+
+
+- Quick lesson in how tuples could be used in this assignment to reduce the amount
+  of boilerplate (GetCommonMediaFields)
+
+
 - 
 
 
