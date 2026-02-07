@@ -1,8 +1,12 @@
-﻿namespace Arbeidskrav1_Sem2.LibraryAndMedia;
+﻿using System.Text.Json.Serialization;
 
-/// <summary>
-/// Abstract base class for all media.
-/// </summary>
+namespace Arbeidskrav1_Sem2.LibraryAndMedia;
+
+[JsonDerivedType(typeof(Book), typeDiscriminator: "book")]
+[JsonDerivedType(typeof(AudioBook), typeDiscriminator: "audiobook")]
+[JsonDerivedType(typeof(EBook), typeDiscriminator: "ebook")]
+[JsonDerivedType(typeof(Journal), typeDiscriminator: "journal")]
+
 public abstract class Media
 {
     // Properties

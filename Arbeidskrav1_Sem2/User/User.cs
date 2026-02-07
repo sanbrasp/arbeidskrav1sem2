@@ -1,11 +1,12 @@
-﻿using Arbeidskrav1_Sem2.LibraryAndMedia;
+﻿using System.Text.Json.Serialization;
+using Arbeidskrav1_Sem2.LibraryAndMedia;
 using Arbeidskrav1_Sem2.Users;
 
 namespace Arbeidskrav1_Sem2.Users;
 
-/// <summary>
-/// Abstract base class User
-/// </summary>
+[JsonDerivedType(typeof(Member), typeDiscriminator: "member")]
+[JsonDerivedType(typeof(Employee), typeDiscriminator: "employee")]
+
 public abstract class User
 {
     public string UserID { get; }
