@@ -25,10 +25,10 @@ C#, concepts
 - [Setup](#setup)
 - [Task Solutions](#task-solutions)
 - [Task Notes](#task-notes)
-    - [Task 1](#task-1)
-    - [Task 2](#task-2)
-    - [Task 3](#task-3---not-finished)
-    - [Task 4](#task-4---not-finished)
+    - [Task 1](#task-1-media-class)
+    - [Task 2](#task-2-user-class)
+    - [Task 3](#task-3---library-class)
+    - [Task 4](#task-4---loan-class)
 - [Reflections](#reflections)
 - [Summary](#summary)
 - [Sources](#sources)
@@ -73,7 +73,7 @@ I like to keep a list of clickable links to the various task solutions
 
 # Task Notes
 Notes for the various tasks (AI could be documented here, or in its own file)
-## Task 1
+## Task 1 Media Class
 [Media Class](Arbeidskrav1_Sem2/Library/Media.cs)  
 
 Base class for the concrete media classes.  
@@ -116,7 +116,7 @@ public override string ShowInfo()
 
 ---
 
-## Task 2
+## Task 2 User Class
 [User Class](Arbeidskrav1_Sem2/User/User.cs)
 
 Base class for concrete user classes.  
@@ -180,7 +180,7 @@ public override bool CanBorrowMedia()
 
 ---
 
-## Task 3 - NOT FINISHED
+## Task 3 - Library Class
 [Library Class](Arbeidskrav1_Sem2/Library/Library.cs)
 
 Class that handles media and users.
@@ -217,7 +217,7 @@ Methods:
 
 ---
 
-## Task 4 - NOT FINISHED
+## Task 4 - Loan Class
 [LoanRecord Class](Arbeidskrav1_Sem2/Library/LoanRecord.cs)
 
 Class that handles loan logs.
