@@ -266,11 +266,13 @@ TODO: Note what could have gone better
 
 
 ### Which challenges did you face?
-* Making connections where needed with class LoanRecords
+* Library and Loan classes - Learning how to reference existing objects, and using lists properly
 * Some confusion with properties and constructors
 * Namespace collisions!
-* Encapsulation - How to manipulate fields.
-* Library and Loan classes - Learning how to reference existing objects, and using lists properly
+* Encapsulation - forgetting about encapsulation and wondering why I'm not able to manipulate the data.
+* Creating helper functions in order to use my methods in the menu system
+* Implementing file I/O for saving states
+* Syntax errors, missing ;s, and stray }s.
 
 
 ### What did you learn?
