@@ -105,7 +105,7 @@ public class TaskSpecificHelpers
     /// shared fields for media
     /// </summary>
     /// <returns></returns>
-    private static (string title, string author, int year) GetCommonMediaFields()
+    private static (string title, string author, int yearpublished) GetCommonMediaFields()
     {
         Console.WriteLine("Enter title: ");
         string? title = Console.ReadLine() ?? "";
@@ -113,10 +113,9 @@ public class TaskSpecificHelpers
         Console.WriteLine("Enter author: ");
         string? author = Console.ReadLine() ?? "";
         
-        Console.WriteLine("Enter year published: ");
-        int year = int.Parse(Console.ReadLine() ?? "0");
+        int yearpublished = InputHelpers.ReadInt("Enter year published: ");
         
-        return (title, author, year);
+        return (title, author, yearpublished);
     }
 
     /// <summary>
@@ -140,8 +139,6 @@ public class TaskSpecificHelpers
         UserType type = typeInput == "2" ? UserType.Employee : UserType.Member;
         
         library.AddNewUser(actor, name, email, type);
-        
-        Pause();
     }
 
     /// <summary>
@@ -151,12 +148,11 @@ public class TaskSpecificHelpers
     /// <returns></returns>
     private static Book CreateBook()
     {
-        var (title, author, year) = GetCommonMediaFields();
-
-        Console.WriteLine("Enter number of pages: ");
-        int pages = int.Parse(Console.ReadLine() ?? "0");
+        var (title, author, yearpublished) = GetCommonMediaFields();
         
-        return new Book(title, author, pages, year);
+        int pages = InputHelpers.ReadInt("Enter number of pages: ");
+        
+        return new Book(title, author, pages, yearpublished);
     }
 
     /// <summary>
@@ -166,12 +162,11 @@ public class TaskSpecificHelpers
     /// <returns></returns>
     private static AudioBook CreateAudioBook()
     {
-        var (title, author, year) = GetCommonMediaFields();
+        var (title, author, yearpublished) = GetCommonMediaFields();
 
-        Console.WriteLine("Enter duration time: ");
-        double duration = double.Parse(Console.ReadLine() ?? "0.0");
+        double duration = InputHelpers.ReadDouble("Enter duration time: ");
         
-        return new AudioBook(title, author, year, duration);
+        return new AudioBook(title, author, yearpublished, duration);
     }
 
     /// <summary>
@@ -181,12 +176,11 @@ public class TaskSpecificHelpers
     /// <returns></returns>
     private static EBook CreateEbook()
     {
-        var (title, author, year) = GetCommonMediaFields();
-
-        Console.WriteLine("Enter filesize in MB: ");
-        double filesize = double.Parse(Console.ReadLine() ?? "0.0");
+        var (title, author, yearpublished) = GetCommonMediaFields();
         
-        return new EBook(title, author, year, filesize);
+        double filesize = InputHelpers.ReadDouble("Enter filesize in MB: ");
+        
+        return new EBook(title, author, yearpublished, filesize);
     }
 
     /// <summary>
@@ -196,14 +190,13 @@ public class TaskSpecificHelpers
     /// <returns></returns>
     private static Journal CreateJournal()
     {
-        var (title, author, year) = GetCommonMediaFields();
-
-        Console.WriteLine("Enter issue number: ");
-        int issue = int.Parse(Console.ReadLine() ?? "0");
+        var (title, author, yearpublished) = GetCommonMediaFields();
+        
+        int issue = InputHelpers.ReadInt("Enter issue number: ");
 
         Console.WriteLine("Enter month: ");
         string month = Console.ReadLine() ?? "";
         
-        return new Journal(title, author, issue, month, year);
+        return new Journal(title, author, issue, month, yearpublished);
     }
 }
