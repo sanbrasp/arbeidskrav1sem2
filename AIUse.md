@@ -54,6 +54,16 @@ I will not include any fancy AI code that I don't understand (and all code is wr
 
 - Needed help when implementing the menu system - creation of many helper methods with explanation of
   the whys and hows.
+  I had also written the logic wrong in the AddNewUserMenu helper where I passed strings where the method
+  expected a User object. Also went from using an enum for media types to a simple  
+  switch instead. I had also forgotten to call the logic method, so it did not work.
+
+
+- Had a lesson in where logic belongs and where user input belongs
+  (Logic in Library, input in the helpers)
+
+
+- 
 
 
 ---
