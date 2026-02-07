@@ -79,23 +79,24 @@ public class TaskSpecificHelpers
         Console.WriteLine("2. Audio Book");
         Console.WriteLine("3. Ebook");
         Console.WriteLine("4. Journal");
-        Console.WriteLine("Choice: ");
-        string? choice = Console.ReadLine() ?? "";
+        Console.Write("Choice: ");
+        string? choice = Console.ReadLine() ?? string.Empty;
+
+        if (choice is not ("1" or "2" or "3" or "4"))
+        {
+            Console.WriteLine("Invalid media type.");
+            Pause();
+            return;
+        }
 
         Media media = choice switch
         {
             "1" => CreateBook(),
             "2" => CreateAudioBook(),
             "3" => CreateEbook(),
-            "4" => CreateJournal(),
-            _ => null
+            "4" => CreateJournal()
         };
-        if (media == null)
-        {
-            Console.WriteLine("Invalid media type.");
-            Pause();
-            return;
-        }
+        
         library.AddNewMedia(actor, media);
         Pause();
     }
