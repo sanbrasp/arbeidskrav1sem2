@@ -122,7 +122,8 @@ public class Library
         Storage.Storage.SaveMedia(_mediaRegistry);
         Storage.Storage.SaveLoans(_loanRegistry);
         Console.WriteLine("=== Media Successfully Borrowed ===");
-        Console.WriteLine($"{user.Name} borrowed '{media.Title}'");
+        Console.WriteLine($"{user.Name} borrowed:\n" +
+                          $"{media.ShowInfo()}");
     }
 
     /// <summary>
@@ -161,9 +162,6 @@ public class Library
             Console.WriteLine($"{user.Name} is not borrowing '{media.Title}'");
             return;
         }
-
-        // Console.WriteLine("== User's Current Loans ==");
-        // ShowUserLoans(userid);
         
         // Return the media:
         media.MarkAsReturned();
