@@ -2,7 +2,7 @@
 
 public class EBook : Media
 {
-    public double FileSize { get; protected set; }
+    public double FileSize { get; }
     
     public EBook(string title, string author, int yearpublished, double filesize) 
         : base(title, author, yearpublished)

@@ -2,7 +2,7 @@
 
 public class Book : Media
 {
-    public int NumberOfPages { get; private set; }
+    public int NumberOfPages { get; }
     
     public Book(string title, string author, int numberofpages, int yearpublished) 
         : base(title, author, yearpublished)
@@ -14,9 +14,9 @@ public class Book : Media
     public override string ShowInfo()
     {
         return $"Title: {Title}\n" +
-                          $"Author: {Author}\n" +
-                          $"Published Year: {YearPublished}\n" +
-                          $"Number of Pages: {NumberOfPages}\n" +
-                          $"Loan Period Days: {LoanPeriodDays} days";
+              $"Author: {Author}\n" +
+              $"Published Year: {YearPublished}\n" +
+              $"Number of Pages: {NumberOfPages}\n" +
+              $"Loan Period Days: {LoanPeriodDays} days";
     }
 }

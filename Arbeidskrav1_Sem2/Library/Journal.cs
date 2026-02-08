@@ -2,8 +2,8 @@
 
 public class Journal : Media
 {
-    public int IssueNumber { get; protected set; }
-    public string Month { get; protected set; }
+    public int IssueNumber { get; }
+    public string Month { get; }
     
     public Journal(string title, string author, int issuenumber, string month, int yearpublished) 
         : base(title, author, yearpublished)

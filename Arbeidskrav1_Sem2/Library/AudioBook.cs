@@ -2,7 +2,7 @@
 
 public class AudioBook : Media
 {
-    public double Duration { get; protected set; }
+    public double Duration { get; }
     
     public AudioBook(string title, string author, int yearpublished, double duration) 
         : base(title, author, yearpublished)

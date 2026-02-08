@@ -9,9 +9,9 @@ public class Loan
     public Media Media { get; private set; }
     public User User { get; private set; }
     
-    public DateTime LoanDate { get; private set; }
-    public DateTime ExpectedReturnDate { get; private set; }
-    public DateTime? ReturnDate { get; private set; }
+    public DateTime LoanDate { get; }
+    public DateTime ExpectedReturnDate { get; }
+    public DateTime? ReturnDate { get; }
     
     public Loan(User user, Media media)
     { 
@@ -23,7 +23,7 @@ public class Loan
     }
 
     /// <summary>
-    /// Show overdue status
+    /// Checks overdue status
     /// True or False
     /// </summary>
     /// <returns></returns>
@@ -33,9 +33,7 @@ public class Loan
             return false;
         
         bool overdue = DateTime.Now > ExpectedReturnDate;
-
-        Console.WriteLine($"=== Overdue Status ===");
-        Console.WriteLine(overdue ? "The media is overdue." : "The media is not overdue.");
+        
         return overdue;
     }
 }
