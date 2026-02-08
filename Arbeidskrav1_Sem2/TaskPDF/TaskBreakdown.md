@@ -18,17 +18,19 @@ Breaking down the task to find out exactly what it is asking for
 ---
 
 ## To do
-**Test**  
+**Testing Phase**  
 * [ ] ~~All functions work as intended~~
 * [ ] Validation where needed
 * [ ] Error handling
 * [ ] ~~Employee can add new media and new users (choose from menu)~~
 * [ ] ~~mediaId and userId - autogen and unique (using Guid)~~
 * [ ] Clean up warnings
+* [ ] Clean up business logic and remove any prints and such that only belong in MenuActions
 
 **Steps**  
 1. [ ] ~~Create the basic framework and classes, make sure they work.~~
 2. [ ] ~~Implement more functionality (while loop - exit, counters)~~
 3. [ ] ~~Add features (menu system)~~
 4. [ ] Add final touches (remove unused directives, refine prints, etc)
+5. [ ] Finalize documentation (Readme, AIUse)
 5. [ ] Final check
