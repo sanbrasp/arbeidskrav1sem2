@@ -22,13 +22,6 @@
   },
   {
     "$type": "member",
-    "UserID": "75a528d8-1d99-42d9-941f-d39b56b395ea",
-    "Name": "",
-    "Email": "",
-    "BorrowedMedia": []
-  },
-  {
-    "$type": "member",
     "UserID": "beb66bd3-922f-4eb2-8ec8-581e239b2ef4",
     "Name": "Askepott",
     "Email": "aske@pott.com",
