@@ -11,11 +11,11 @@ public abstract class Media
 {
     // Properties
     public string MediaID { get; }
-    public string Title { get; protected set; }
-    public string Author { get; protected set; } // Added because media should have an author
-    public int YearPublished { get; protected set; }
+    public string Title { get; }
+    public string Author { get; } // Added because media should have an author
+    public int YearPublished { get; }
     public bool IsBorrowed { get; private set; }
-    public int LoanPeriodDays { get; protected set; }
+    public int LoanPeriodDays { get; protected init; }
     
     // Constructor
     protected Media(string title, string author, int yearpublished)
