@@ -20,10 +20,12 @@ Breaking down the task to find out exactly what it is asking for
 * [ ] Validation where needed
 * [ ] Error handling
 * [ x ] Employee can add new media and new users (choose from menu)
+* [ x ] mediaId and userId - autogen and unique (using Guid)
+* [ ] Clean up warnings
 
 ## Steps
 1. [ x ] Create the basic framework and classes, make sure they work.
 2. [ x ] Implement more functionality (while loop - exit, counters)
 3. [ x ] Add features (menu system)
-4. [ ] Error handling
 4. [ ] Add final touches.
+5. [ ] Final check
