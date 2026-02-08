@@ -178,18 +178,64 @@ public class TaskSpecificHelpers
     /// <param name="actor"></param>
     public static void AddNewUserMenu(Library library, User actor)
     {
+        // Confirm which user is attempting to use the method
+        Console.WriteLine("== Confirm Your User Type ==");
+        Console.WriteLine("1. Member");
+        Console.WriteLine("2. Employee");
+        Console.Write("Choice: ");
+        string? actorChoice = Console.ReadLine() ?? string.Empty;
+
+        if (actorChoice is not ("1" or "2"))
+        {
+            Console.WriteLine("Invalid user type.");
+            Pause();
+            return;
+        }
+
+        // If the actor is Member, do not allow to progress
+        if (actorChoice == "1")
+        {
+            Console.WriteLine("Only employees are allowed to add new users.");
+            Pause();
+            return;
+        }
+
+        // Sanity check: Is actor an Employee?
+        if (actor is not Employee)
+        {
+            Console.WriteLine("Permission mismatch: Only employees can add new users.");
+            Pause();
+            return;
+        }
+
+        Console.WriteLine("== Register New User ==");
+
+        Console.WriteLine("== Type of User to Register: ==");
+        Console.WriteLine("1. Member");
+        Console.WriteLine("2. Employee");
+        Console.Write("Choice: ");
+        string newUserChoice = Console.ReadLine() ?? string.Empty;
+
+        if (newUserChoice is not ("1" or "2"))
+        {
+            Console.WriteLine("Invalid user type.");
+            Pause();
+            return;
+        }
+        
         string name = InputHelpers.ReadRequiredString("Enter user's full name: ");
         
         string email = InputHelpers.ReadRequiredString("Enter user's email: ");
         
-        string typeInput = InputHelpers.ReadRequiredString("Enter user's type (1 = Member, 2 = Employee): ");
+        // string typeInput = InputHelpers.ReadRequiredString("Enter user's type (1 = Member, 2 = Employee): ");
 
-        UserType type = typeInput == "2" ? UserType.Employee : UserType.Member;
+        UserType type = newUserChoice == "2" ? UserType.Employee : UserType.Member;
         
         library.AddNewUser(actor, name, email, type);
         
         Pause();
     }
+    
     
     // Helpers for the helpers to implement menu in the menu
 
