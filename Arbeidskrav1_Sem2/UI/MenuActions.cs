@@ -1,10 +1,11 @@
 ﻿using Arbeidskrav1_Sem2.Enums;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
 using Arbeidskrav1_Sem2.Users;
+using Arbeidskrav1_Sem2.Helpers;
 
-namespace Arbeidskrav1_Sem2.Helpers;
+namespace Arbeidskrav1_Sem2.UI;
 
-public class TaskSpecificHelpers
+public static class MenuActions
 {
     public static void Pause()
     {
@@ -20,6 +21,8 @@ public class TaskSpecificHelpers
     /// <param name="library"></param>
     public static void BorrowMediaMenu(Library library)
     {
+        Console.Clear();
+
         var users = library.UserRegistry;
         Console.WriteLine("== Available Users ==");
         for (int i = 0; i < users.Count; i++)
@@ -60,6 +63,8 @@ public class TaskSpecificHelpers
     /// <param name="library"></param>
     public static void ShowUserLoansMenu(Library library)
     {
+        Console.Clear();
+
         var users = library.UserRegistry;
         Console.WriteLine("== Available Users ==");
         for (int i = 0; i < users.Count; i++)
@@ -84,6 +89,8 @@ public class TaskSpecificHelpers
     /// <param name="library"></param>
     public static void ReturnMediaMenu(Library library)
     {
+        Console.Clear();
+
         var users = library.UserRegistry;
         Console.WriteLine("== Available Users ==");
         for (int i = 0; i < users.Count; i++)
@@ -124,6 +131,36 @@ public class TaskSpecificHelpers
     /// <param name="library"></param>
     public static void AddNewMediaMenu(Library library, User actor)
     {
+        Console.Clear();
+        
+        // Confirm which user is attempting to use the method
+        Console.WriteLine("== Are you a Member or an Employee? ==");
+        Console.WriteLine("1. Member");
+        Console.WriteLine("2. Employee");
+        Console.Write("Choice: ");
+        string? actorChoice = Console.ReadLine() ?? string.Empty;
+
+        if (actorChoice is not ("1" or "2"))
+        {
+            Console.WriteLine("Invalid user type.");
+            Pause();
+            return;
+        }
+        // If the actor is Member, do not allow to progress
+        if (actorChoice == "1")
+        {
+            Console.WriteLine("Only employees are allowed to add new media.");
+            Pause();
+            return;
+        }
+        // Sanity check: Is actor an Employee?
+        if (actor is not Employee)
+        {
+            Console.WriteLine("Permission mismatch: Only employees can add new media.");
+            Pause();
+            return;
+        }
+
         Console.WriteLine("== Choose Media Type ==");
         Console.WriteLine("1. Book");
         Console.WriteLine("2. Audio Book");
@@ -152,7 +189,7 @@ public class TaskSpecificHelpers
     }
 
     /// <summary>
-    /// Helper tuple for getting
+    /// Tuple for getting
     /// shared fields for media
     /// </summary>
     /// <returns></returns>
@@ -178,6 +215,8 @@ public class TaskSpecificHelpers
     /// <param name="actor"></param>
     public static void AddNewUserMenu(Library library, User actor)
     {
+        Console.Clear();
+
         // Confirm which user is attempting to use the method
         Console.WriteLine("== Are you a Member or an Employee? ==");
         Console.WriteLine("1. Member");
