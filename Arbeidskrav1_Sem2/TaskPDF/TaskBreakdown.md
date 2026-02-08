@@ -24,6 +24,7 @@ Breaking down the task to find out exactly what it is asking for
 * [ ] Error handling
 * [ ] ~~Employee can add new media and new users (choose from menu)~~
 * [ ] ~~mediaId and userId - autogen and unique (using Guid)~~
+* [ ] Check if IDs are supposed to renew at every runtime
 * [ ] Clean up warnings
 * [ ] Clean up business logic and remove any prints and such that only belong in MenuActions
 
