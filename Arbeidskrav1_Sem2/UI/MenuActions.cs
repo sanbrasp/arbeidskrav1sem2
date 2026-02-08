@@ -105,6 +105,7 @@ public static class MenuActions
         if (borrowedMedia.Count == 0)
         {
             Console.WriteLine($"{selectedUser.Name} is currently not borrowing any media.");
+            Pause();
             return;
         }
         Console.WriteLine($"== {selectedUser.Name}'s Borrowed Media ==");
@@ -273,9 +274,10 @@ public static class MenuActions
         Pause();
     }
     
-    
+    // =====================================================
     // Helpers for the helpers to implement menu in the menu
-
+    // =====================================================
+    
     /// <summary>
     /// Internal helper mehod:
     /// Facilitates the creation of a Book object.
