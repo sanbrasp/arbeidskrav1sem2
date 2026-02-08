@@ -288,15 +288,22 @@ public override bool CanBorrowMedia()
 ## Task 3 - Library Class
 [Library Class](Arbeidskrav1_Sem2/Library/Library.cs)
 
-- Private readonly lists _mediaRegistry, _userRegistry and _loanRegistry.
+```private readonly List<Media> _mediaRegistry``` - cannot be uncontrollably manipulated  
+```private readonly List<User> _userRegistry```  - cannot be uncontrollably manipulated
+```private readonly List<Loan> _loanRegistry``` - cannot be uncontrollably manipulated
+
+```public IReadOnlyList<Media> MediaRegistry => _mediaRegistry```  
+```public IReadOnlyList<User> UserRegistry => _userRegistry```  
+```public IReadOnlyList<Loan> LoanRegistry => _loanRegistry```
+
+Lists are private and readonly. Exposed through public IReadOnlyList.  
+Cannot be manipulated outside of designated methods.  
 
 
-- Public expose through IReadOnlyList MediaRegistry, UserRegistry and LoanRegistry.
-
-
-- Constructor added for implementation of file I/O.  
-  Initializes _mediaRegistry, _userRegistry and _loanRegistry and loads any existing data  
-  from the Json files.
+**Constructor**  
+Added during implementation of file I/O.  
+Initializes _mediaRegistry, _userRegistry and _loanRegistry  
+Loads any existing data from JSON files
 
 **Methods**
 
@@ -402,7 +409,8 @@ The system handles the above.
 ```public DateTime ExpectedReturnDate``` - public get  
 ```public DateTime? ReturnDate``` - public get, ? because there might not be a return date yet
 
-Constructor:  
+**Constructor**:  
+
 Paramteres User user, Media media  
 Initializes LoanId (Guid),  
 this.User (to avoid ambiguos names)  
@@ -412,6 +420,7 @@ ExpectedReturnDate = LoanDate.AddDays(media.LoanPeriodDays)
 
 
 **Methods**  
+
 - ```public bool IsOverdue()```  
   Checks if return date != null, if so, return false (already returned)  
   Uses a variable 'overdue' that stores DateTime.Now > ExpectedReturnDate (which qualifies as overdue)  
