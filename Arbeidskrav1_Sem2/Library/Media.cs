@@ -14,7 +14,7 @@ public abstract class Media
     public string Title { get; protected set; }
     public string Author { get; protected set; } // Added because media should have an author
     public int YearPublished { get; protected set; }
-    public bool IsBorrowed { get; protected set; }
+    public bool IsBorrowed { get; private set; }
     public int LoanPeriodDays { get; protected set; }
     
     // Constructor
