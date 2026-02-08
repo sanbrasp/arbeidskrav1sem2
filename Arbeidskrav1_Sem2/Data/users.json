@@ -1,51 +1,62 @@
 [
   {
     "$type": "member",
-    "UserID": "e4cc8d3e-fe9b-423b-ae06-4d9ad71344c1",
+    "UserID": "cc76c72a-b34d-4da6-84c7-68b1c2176cb1",
     "Name": "Bob Bobbinson",
     "Email": "bob@bobbinson.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "3a0953ca-b410-46b7-ba58-98e5262e323c",
+    "UserID": "c26924c7-7822-46a1-b065-dad821f1f9e2",
     "Name": "Petra Plopp",
     "Email": "petra@plopp.com",
     "BorrowedMedia": []
   },
   {
     "$type": "employee",
-    "UserID": "ee552d6a-b32a-46dd-8a73-5db73b6f1010",
+    "UserID": "67d35b6f-4bab-44a9-a84d-1c5a49f5255f",
     "Name": "William Shakespeare",
     "Email": "william@shakes.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "34a04522-6bc8-4d06-a595-7233c2041a14",
+    "UserID": "050d9aae-7230-490c-9cbc-c7020effb597",
     "Name": "",
     "Email": "",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "aa8851d8-ba19-4b66-807a-1b224b7c8d8b",
+    "UserID": "c7cf4674-df7a-43e2-8b3e-6d4756e62514",
     "Name": "Askepott",
     "Email": "aske@pott.com",
     "BorrowedMedia": []
   },
   {
     "$type": "employee",
-    "UserID": "e891d784-411a-465a-a205-ae2c908ce7c9",
+    "UserID": "a157d155-d1ea-4594-983a-4b6e16302c64",
     "Name": "Herbert Hunkamatron",
     "Email": "herbert@snailmail.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "1ba41d50-6a56-4f07-9bbc-1e30ffb8f71b",
+    "UserID": "b7b95585-7550-4d53-8383-55b5091a2ef5",
     "Name": "Timon Pumbasson",
     "Email": "timon@pumba.com",
-    "BorrowedMedia": []
+    "BorrowedMedia": [
+      {
+        "$type": "book",
+        "NumberOfPages": 234,
+        "MediaID": "a13f0cd9-0a14-4416-a531-3382bd2ddf06",
+        "Title": "Long Book",
+        "Author": "Various authors",
+        "YearPublished": 2011,
+        "IsBorrowed": true,
+        "LoanPeriodDays": 14
+      }
+    ]
   }
 ]
