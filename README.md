@@ -30,6 +30,14 @@ C#, concepts
     - [Task 3](#task-3---library-class)
     - [Task 4](#task-4---loan-class)
       - [Sub Classes](#sub-classes)
+        - [Media Sub Classes](#media-sub-classes)
+          - [Book](#book)
+          - [AudioBook](#audiobook)
+          - [EBook](#ebook)
+          - [Journal](#journal)
+        - [User Sub Classes](#user-sub-classes)
+          - [Member](#member)
+          - [Employee](#employee)
 - [Reflections](#reflections)
 - [Summary](#summary)
 - [Sources](#sources)
@@ -605,6 +613,41 @@ Does not have a body
   if greater than (should also probably not be possible) or equal to 5 => false  
   Default: BorrowedMedia.Count >= 0
 
+
+```csharp
+public class Member : User
+{
+    public Member(string name, string email) 
+        : base(name, email)
+    {
+        // No need for body here
+    }
+```
+
+
+#### Employee
+Represents a User of type Employee
+
+**Constructor**  
+Parameters: name, email  
+Does not have a body  
+
+
+**Methods**  
+
+- ```public override bool CanBorrowMedia()```  
+  Does the same as CanBorrowMedia for Member, except the confinements are  
+  \>=0 && BorrowedMedia.Count < 10;
+
+```csharp
+public class Employee : User
+{
+    public Employee(string name, string email)
+        : base(name, email)
+    {
+        // No need for body here
+    }
+```
 
 
 ---
