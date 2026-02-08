@@ -179,7 +179,7 @@ public class TaskSpecificHelpers
     public static void AddNewUserMenu(Library library, User actor)
     {
         // Confirm which user is attempting to use the method
-        Console.WriteLine("== Confirm Your User Type ==");
+        Console.WriteLine("== Are you a Member or an Employee? ==");
         Console.WriteLine("1. Member");
         Console.WriteLine("2. Employee");
         Console.Write("Choice: ");
@@ -191,7 +191,6 @@ public class TaskSpecificHelpers
             Pause();
             return;
         }
-
         // If the actor is Member, do not allow to progress
         if (actorChoice == "1")
         {
@@ -199,7 +198,6 @@ public class TaskSpecificHelpers
             Pause();
             return;
         }
-
         // Sanity check: Is actor an Employee?
         if (actor is not Employee)
         {
@@ -210,7 +208,7 @@ public class TaskSpecificHelpers
 
         Console.WriteLine("== Register New User ==");
 
-        Console.WriteLine("== Type of User to Register: ==");
+        Console.WriteLine("== Choose New User Type: ==");
         Console.WriteLine("1. Member");
         Console.WriteLine("2. Employee");
         Console.Write("Choice: ");

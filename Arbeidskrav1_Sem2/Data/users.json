@@ -1,37 +1,51 @@
 [
   {
     "$type": "member",
-    "UserID": "de027d20-3954-4e30-86c5-c4a1172c4b93",
+    "UserID": "e4cc8d3e-fe9b-423b-ae06-4d9ad71344c1",
     "Name": "Bob Bobbinson",
     "Email": "bob@bobbinson.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "09ceef6f-d4f7-4d88-97cd-efddf29fea05",
+    "UserID": "3a0953ca-b410-46b7-ba58-98e5262e323c",
     "Name": "Petra Plopp",
     "Email": "petra@plopp.com",
     "BorrowedMedia": []
   },
   {
     "$type": "employee",
-    "UserID": "fa2a6f0d-373f-4b44-a13c-adad5f455d9c",
+    "UserID": "ee552d6a-b32a-46dd-8a73-5db73b6f1010",
     "Name": "William Shakespeare",
     "Email": "william@shakes.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "cc4c1358-3819-4d3f-90e5-11cb98dbde34",
+    "UserID": "34a04522-6bc8-4d06-a595-7233c2041a14",
     "Name": "",
     "Email": "",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "13cbfbd4-2be7-4c2a-8f28-1d82bfc45740",
+    "UserID": "aa8851d8-ba19-4b66-807a-1b224b7c8d8b",
     "Name": "Askepott",
     "Email": "aske@pott.com",
+    "BorrowedMedia": []
+  },
+  {
+    "$type": "employee",
+    "UserID": "e891d784-411a-465a-a205-ae2c908ce7c9",
+    "Name": "Herbert Hunkamatron",
+    "Email": "herbert@snailmail.com",
+    "BorrowedMedia": []
+  },
+  {
+    "$type": "member",
+    "UserID": "1ba41d50-6a56-4f07-9bbc-1e30ffb8f71b",
+    "Name": "Timon Pumbasson",
+    "Email": "timon@pumba.com",
     "BorrowedMedia": []
   }
 ]
