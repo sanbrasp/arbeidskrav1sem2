@@ -19,6 +19,7 @@ Breaking down the task to find out exactly what it is asking for
 * [ x ] All functions work as intended
 * [ ] Validation where needed
 * [ ] Error handling
+* [ x ] Employee can add new media and new users (choose from menu)
 
 ## Steps
 1. [ x ] Create the basic framework and classes, make sure they work.
