@@ -197,6 +197,10 @@ public override string ShowInfo()
 
 ---
 
+[🏚️ Back to top](#table-of-contents)
+
+---
+
 ## Task 2 User Class
 [User Class](Arbeidskrav1_Sem2/User/User.cs)
 
@@ -282,6 +286,10 @@ public override bool CanBorrowMedia()
         };
     }
 ```
+
+---
+
+[🏚️ Back to top](#table-of-contents)
 
 ---
 
@@ -399,6 +407,10 @@ The system handles the above.
 
 ---
 
+[🏚️ Back to top](#table-of-contents)
+
+---
+
 ## Task 4 - Loan Class
 [LoanRecord Class](Arbeidskrav1_Sem2/Library/LoanRecord.cs)
 
@@ -505,6 +517,12 @@ public class Book : Media
     }
 ```
 
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
+
 
 #### AudioBook
 Represents a media of type AudioBook
@@ -534,6 +552,11 @@ public class AudioBook : Media
     }
 ```
 
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+----
 
 #### EBook
 Represents a media of type EBook  
@@ -564,6 +587,11 @@ public class EBook : Media
     }
 ```
 
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
 
 #### Journal
 Represents a media of the type Journal  
@@ -633,6 +661,11 @@ public class Member : User
     }
 ```
 
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
 
 #### Employee
 Represents a User of type Employee
@@ -658,7 +691,6 @@ public class Employee : User
     }
 ```
 
-
 ---
 
 [🏚️ Back to top](#table-of-contents)
@@ -667,16 +699,40 @@ public class Employee : User
 
 ## Reflections
 ### How did it go?  
-TODO: Describe overall experience
+Generally I feel like it went surprisingly well.  
+I was worried I'd forget everything I've read and practiced, but it seems that two  
+things are true:  
+1. I'm haing an easier time learning C# than I did with learning Python, and  
+2. The weekly tasks for this semester are really good and well designed to teach us the subjects of the week
 
+All in all I am pleased.  
+
+I wish I didn't have to ask AI for any help, but I experienced that during this 'Arbeidskrav' I had to ask it  
+for a lot less. The conceptual conversations > "how do I even set up this method??".
+
+---
 
 ### What went well?  
-TODO: Note on what went exceptionally well
+The creation of the base classes and sub classes went very smoothly. I needed some help with Library and Loan  
+simply because I wasn't familiar with how to reference objects and properly create lists.  
+I created most of the "skeleton" of this project before I really ran into any challenges.  
 
+I remembered a lot of what I have learned about concepts - encapsulation, fields, methods, abstraction, inheritance,  
+interfaces, polymorphism (although this I had to refresh). It felt like a lot of things were going very well.
+
+---
 
 ### What could've gone better?  
-TODO: Note what could have gone better
+I am still having some issues when it comes to breaking down the assignments properly.  
+Often I can find myself overwhelmed by the text, to which my response is often to just get started and read up as I go.  
+Fortunately, it seemed that my default workmode fits quite well with what the task instructed:  
+- Split it up into parts  
+- Create the "skeleton" first  
+- Make sure everything works before adding features and menus
 
+I will keep practicing how to break the assignments down into nice, bite-sized parts.
+
+---
 
 ### Which challenges did you face?
 * Library and Loan classes - Learning how to reference existing objects, and using lists properly
@@ -686,11 +742,75 @@ TODO: Note what could have gone better
 * Creating helper functions in order to use my methods in the menu system
 * Implementing file I/O for saving states
 * Syntax errors, missing ;s, and stray }s.
+* Language confusion!
 
+I was not sure how to reference existing objects from the Loan class, nor how to set up the lists in the Library class.
+However this was just a matter of seeing some examples and having the logic explained. 
+
+As I have been spending most of my waking hours working on this assignment, I tend to see things that aren't there 
+and miss things that _are_. This led to some confusion about the fields and properties I had already created, so I ended
+up doing some things over until I decided to take a break and come back to it the next day, only to find that I had done
+things correctly from the beginning. This was a valuable refresher when it comes to fields and properties and how 
+they work together.
+
+I had some namespace collisions where the directory, namespace AND class had the same names. This led to some issue 
+when I tried to call a class and instead got an error about it being a namespace and therefore not usable.  
+This gave me the chance to learn how to properly rename namespaces without breaking the entire code.
+
+Due to the same reason as the fields/properties confusion, I also forgot about my encapsulation a few times and 
+was left to wonder why I wasn't able to make the changes I was trying to do - encapsulation was correct, I just forgot
+that it was even there. Again, good lesson.
+
+I was very confused about how to wire my menu system to the various methods - at that point I only had the methods in the
+first main classes, like Library: I had to have a few conceptual conversations with AI to have this explained to me in 
+a way that I would be able to comprehend. I realized I had to do _something_ as I wouldn't be able to just send a method 
+with parameters User user or userId right into the menu. It was absolutely a very useful learning experience when 
+I finally connected the dots and saw how I could achieve what I wanted without breaking my encapsulation or changing anything
+in my classes.
+
+The implementation of file saving was a hard nut to crack, and I had to ask for quite a lot of help to understand it.  
+It was a thorough process of "Why is this not working?", to reading up on the whys and hows, to then implementing it, and 
+then testing, and getting different errors every time, leading me to loop back to "why is this not working?" again.  
+I had a lot of fun while learning how to do this.
+
+Of course, I ran into some of the most common problems: the stray }s and missing ;s.
+
+And then it was the language confusion.  
+We learn terminology in English, and are told to code in English, but then we recieve assigments in Norwegian, using
+Norwegian terminology that only sometimes faintly resembles the actual terminology. This has led to several 
+misunderstandings during this assignment where I've realized I have misinterpreted a Norwegian word for something else, 
+which of course has led to the code not acting entirely as expected.  
+I usually feed the entire set of assignments (weekly and arbeidskrav) to Copilot and say "Translate this into proper
+English", and usually use that to reference what needs to be done next - but I unfortunately glanced over at the 
+Norwegian assignment a few times while working - and that caused problems.  
+I realize that this is probably intentional, as we most likely will encounter this when we go out to work. However, 
+it is my personal opinion that we should be allowed to learn and get comfortable with the programming language first, 
+and when we are somewhat steady there we could graduate into "decode this Norwenglish assignment" territory.  
+This is not an enormous problem, but still something I thought I should mention as it did affect my workflow.
+
+---
 
 ### What did you learn?
-- Lambda in C#! ```var item = list.FirstOrDefault(x => x.Property == value);```
-- 
+- Lambda in C# ```var item = list.FirstOrDefault(x => x.Property == value);```
+- Json in C#, setting up local data storage, loading and persistence
+- Referencing existing objects where I'd normally place properties or fields in a class
+- Polymorphism
+- Abstraction
+- Inheritance when it comes to Constructors
+- Wiring a menu system
+- Changing namespace name without breaking project
+- Changing file name and locations without breaking project
+- Gained more confidence about rebuilding entire blocks of code to improve them without fear of irreparable damage
+- The usefulness of base classes
+- Helper functions - static classes that are never intended to be instantiated (and cannot)
+- More practice with interfaces (while not used in this project's end result)
+- More practice with enums (one of which is used in this project's end result)
+- A lot of practice with encapsulation and finding ways to expose data and manipulate it through access control
+- Setting up rules that prohibit unauthorized operations (Employee can add users and media, not Member)
+- Practice setting up switch statements
+- Practice using ternary operators
+- Learning how to keep business logic separated from presentation logic (Rules of system - Library, Loan, Media, etc.  
+  Things that interacts with users - Console.WriteLine, input validation, prompts, etc)
 
 
 ---
