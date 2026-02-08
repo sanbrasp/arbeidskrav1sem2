@@ -105,6 +105,11 @@ Sources for any assistance received (conceptual and otherwise) by AI:
 | Abstract Classes                       | https://www.programiz.com/csharp-programming/abstract-class                                                       |
 | .NET Dependency Injection              | https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview                            |
 | CLI Menu in C#                         | https://engineerhammer.com/posts/csharp-cli-menu/                                                                 |
+| AppContext.BaseDirectory (working dir) | https://learn.microsoft.com/dotnet/api/system.appcontext.basedirectory                                            |
+| Path.Combine Method (safe paths)       | https://learn.microsoft.com/dotnet/api/system.io.path.combine                                                     |
+| Directory.CreateDirectory Method       | https://learn.microsoft.com/dotnet/api/system.io.directory.createdirectory                                        |
+| File.WriteAllText Method               | https://learn.microsoft.com/dotnet/api/system.io.file.writealltext                                                |
+| Best Practices for Exceptions          | https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions                        |
 
 
 ---
