@@ -23,6 +23,7 @@ C#, concepts
 - [About](#about)
 - [Acknowledgements](#acknowledgements)
 - [Setup](#setup)
+- [Project Structure](#project-structure)
 - [Task Solutions](#task-solutions)
 - [Task Notes](#task-notes)
     - [Task 1](#task-1-media-class)
@@ -97,10 +98,67 @@ Build the project:
 
 ---
 
-# Task Solutions
-[Task 1 -  Media abstract base class](Arbeidskrav1_Sem2/Library/Media.cs)
+# Project Structure
 
-[Task 2 - User abstract base class](Arbeidskrav1_Sem2/User/User.cs)
+```text
+Arbeidskrav1_Sem2/
+│
+├── Data/
+│   ├── loans.json
+│   ├── media.json
+│   └── users.json 
+│
+├── Enums/
+│   └── UserType.cs
+│
+├── Helpers/
+│   └── InputHelpers.cs
+│
+├── Library/
+│   ├── AudioBook.cs
+│   ├── Book.cs
+│   ├── EBook.cs
+│   ├── Journal.cs
+│   ├── Library.cs
+│   ├── Loan.cs
+│   └── Media.cs
+│   
+├── Storage/
+│   └── Storage.cs
+│
+├── TaskPDF/
+│   ├── Arbeidskrav1_BibliotekSystem.pdf
+│   ├── TaskBreakdown.md
+│   └── TaskInEnglish.md
+│   
+├──  UI/
+│   └── MenuActions.cs
+│   
+├──  User/
+│   ├── Employee.cs
+│   ├── Member.cs
+│   └── User.cs
+│
+└── Program.cs
+
+```
+
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
+
+# Task Solutions
+[Task 1 -  Media abstract base class](Arbeidskrav1_Sem2/Library/Media.cs)  
+[Book](Arbeidskrav1_Sem2/Library/Book.cs)  
+[AudioBook](Arbeidskrav1_Sem2/Library/AudioBook.cs)  
+[EBook](Arbeidskrav1_Sem2/Library/EBook.cs)  
+[Journal](Arbeidskrav1_Sem2/Library/Journal.cs)  
+
+[Task 2 - User abstract base class](Arbeidskrav1_Sem2/User/User.cs)  
+[Member](Arbeidskrav1_Sem2/User/Member.cs)  
+[Employee](Arbeidskrav1_Sem2/User/Employee.cs)  
 
 [Task 3 - Library class](Arbeidskrav1_Sem2/Library/Library.cs)
 
@@ -816,18 +874,18 @@ This is not an enormous problem, but still something I thought I should mention 
 ---
 
 ## Summary
-A brief summary
+All in all I liked this assignment. I learned so much and was able to use what I had already learned while solving it.  
+Since I used to work at a library, I have tried to hold back on all the changes I'd like to add, so the only two off-spec
+changes I decided to keep are "All media HAS an author" and "ShowUsers()" as I think all media deserves to have an 
+author, and it's handy to be able to pull up the list of registered users both during testing but also in general (
+for instance if you need a user's Guid or look up their email address and such).
+
+I have worked tirelessly on this assignment, and all in all I am pleased with the outcome.
 
 ---
 
 ## Sources
-List sources used when solving tasks, creating readmes and documentations, finding info, etc
-
-[Auto generating IDs](https://learn.microsoft.com/en-us/dotnet/api/system.guid.newguid?view=net-10.0)  
-[Lists](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=net-10.0)  
-[Keywords](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/protected)  
-
-
+Sources can be found in the document [AIUse.md](AIUse.md)
 
 ---
 
