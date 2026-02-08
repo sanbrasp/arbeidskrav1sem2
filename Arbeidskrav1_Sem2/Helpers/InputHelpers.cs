@@ -1,6 +1,6 @@
 ﻿namespace Arbeidskrav1_Sem2.Helpers;
 
-public class InputHelpers
+public static class InputHelpers
 {
     /// <summary>
     /// Reads and TryParses int inputs
