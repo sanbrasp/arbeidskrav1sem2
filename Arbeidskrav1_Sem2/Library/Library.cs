@@ -184,13 +184,18 @@ public class Library
     /// </summary>
     public void ShowAvailableMedia()
     {
+        Console.Clear();
+        
         Console.WriteLine("=== Available Media ===");
         foreach (var m in MediaRegistry.Where(m => !m.IsBorrowed))
         {
-            Console.WriteLine($"Title: '{m.Title}'\n" +
+            Console.WriteLine($"--------------------\n" +
+                              $"Title: '{m.Title}'\n" +
                               $"Author: {m.Author}\n" +
                               $"Type: {m.GetType().Name}\n" +
-                              $"Media ID: {m.MediaID}");
+                              $"Media ID: {m.MediaID}\n" +
+                              $"Loan Days: {m.LoanPeriodDays}\n" +
+                              $"--------------------\n");
         }
 
         MenuActions.Pause();
@@ -202,6 +207,8 @@ public class Library
     /// <param name="userid"></param>
     public void ShowUserLoans(string userid)
     {
+        Console.Clear();
+
         // Show user's active loans with return date
         // Find user:
         User user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
@@ -227,13 +234,17 @@ public class Library
     // Might not be needed, keeping for testing purposes
     public void ShowUsers()
     {
+        Console.Clear();
+
         Console.WriteLine("=== Registered users ===");
         foreach (var u in UserRegistry)
         {
             Console.WriteLine($"Name: {u.Name}\n" +
                               $"Email: ({u.Email})\n" +
                               $"User type: {u.GetType().Name}\n" +
-                              $"User ID: {u.UserID}\n");
+                              $"User ID: {u.UserID}\n" +
+                              $"\n" +
+                              $"-----------------------\n");
         }
 
         MenuActions.Pause();
