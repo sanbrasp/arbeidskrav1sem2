@@ -1,6 +1,7 @@
 ﻿using Arbeidskrav1_Sem2.Enums;
 using Arbeidskrav1_Sem2.Users;
 using Arbeidskrav1_Sem2.Helpers;
+using Arbeidskrav1_Sem2.UI;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
 using System.Globalization;
 
@@ -25,7 +26,7 @@ class Program
             Console.WriteLine("3. Return media");
             Console.WriteLine("4. Show loans for user");
             Console.WriteLine("5. Add new media (employees only)");
-            Console.WriteLine("6. Register new user");
+            Console.WriteLine("6. Register new user (employees only)");
             Console.WriteLine("7. Show all registered users");
             Console.WriteLine("0. Exit program");
             
@@ -36,19 +37,19 @@ class Program
                     library.ShowAvailableMedia();
                     break;
                 case "2":
-                    TaskSpecificHelpers.BorrowMediaMenu(library);
+                    MenuActions.BorrowMediaMenu(library);
                     break;
                 case "3":
-                    TaskSpecificHelpers.ReturnMediaMenu(library);
+                    MenuActions.ReturnMediaMenu(library);
                     break;
                 case "4":
-                    TaskSpecificHelpers.ShowUserLoansMenu(library);
+                    MenuActions.ShowUserLoansMenu(library);
                     break;
                 case "5":
-                    TaskSpecificHelpers.AddNewMediaMenu(library, admin);
+                    MenuActions.AddNewMediaMenu(library, admin);
                     break;
                 case "6":
-                    TaskSpecificHelpers.AddNewUserMenu(library, admin);
+                    MenuActions.AddNewUserMenu(library, admin);
                     break;
                 case "7":
                     library.ShowUsers();
