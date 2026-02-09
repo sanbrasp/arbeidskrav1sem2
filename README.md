@@ -108,6 +108,11 @@ Arbeidskrav1_Sem2/
 │   ├── media.json
 │   └── users.json 
 │
+├── Docs/
+│   ├── Arbeidskrav1_BibliotekSystem.pdf
+│   ├── TaskBreakdown.md
+│   └── TaskInEnglish.md
+│
 ├── Enums/
 │   └── UserType.cs
 │
@@ -125,11 +130,6 @@ Arbeidskrav1_Sem2/
 │   
 ├── Storage/
 │   └── Storage.cs
-│
-├── TaskPDF/
-│   ├── Arbeidskrav1_BibliotekSystem.pdf
-│   ├── TaskBreakdown.md
-│   └── TaskInEnglish.md
 │   
 ├──  UI/
 │   └── MenuActions.cs
