@@ -81,17 +81,15 @@ public class Library
     /// <param name="userId"></param>
     public void BorrowMedia(string mediaId, string userId)
     {
-        // check if user can borrow
-        // update status for book
         // Find the user:
-        User user = _userRegistry.FirstOrDefault(u => u.UserID == userId);
+        User? user = _userRegistry.FirstOrDefault(u => u.UserID == userId);
         if (user == null)
         {
             Console.WriteLine("User not found.");
             return;
         }
         // Find the media:
-        Media media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaId);
+        Media? media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaId);
         if (media == null)
         {
             Console.WriteLine("Media not found.");
@@ -137,14 +135,14 @@ public class Library
         // mark media as returned
         // update status for member's loan list
         // Find the user:
-        User user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
+        User? user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
         if (user == null)
         {
             Console.WriteLine("User not found.");
             return;
         }
         // Find the media:
-        Media media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaid);
+        Media? media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaid);
         if (media == null)
         {
             Console.WriteLine("Media not found.");
@@ -185,17 +183,26 @@ public class Library
         Console.Clear();
         
         Console.WriteLine("=== Available Media ===");
-        foreach (var m in MediaRegistry.Where(m => !m.IsBorrowed))
+        var available = MediaRegistry.Where(m => !m.IsBorrowed).ToList();
+        
+        if (available.Count == 0)
         {
-            Console.WriteLine($"--------------------\n" +
-                              $"Title: '{m.Title}'\n" +
-                              $"Author: {m.Author}\n" +
-                              $"Type: {m.GetType().Name}\n" +
-                              $"Media ID: {m.MediaID}\n" +
-                              $"Loan Days: {m.LoanPeriodDays}\n" +
-                              $"--------------------\n");
+            Console.WriteLine("No media available at this time.");
+            return;
         }
-
+        else
+        {
+            foreach (var m in available)
+            {
+                Console.WriteLine($"--------------------\n" +
+                                  $"Title: '{m.Title}'\n" +
+                                  $"Author: {m.Author}\n" +
+                                  $"Type: {m.GetType().Name}\n" +
+                                  $"Media ID: {m.MediaID}\n" +
+                                  $"Loan Days: {m.LoanPeriodDays}\n" +
+                                  $"--------------------\n");
+            }
+        }
         MenuActions.Pause();
     }
     
@@ -209,7 +216,7 @@ public class Library
 
         // Show user's active loans with return date
         // Find user:
-        User user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
+        User? user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
         if (user == null)
         {
             Console.WriteLine("User not found.");
