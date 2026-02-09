@@ -903,12 +903,7 @@ Sources can be found in the document [AIUse.md](AIUse.md)
 
 ---
 
-## Resources / Tools
-Any extras that should be documented
-
----
-
 ## Lisence
-If applicable
+MIT
 
 ---
