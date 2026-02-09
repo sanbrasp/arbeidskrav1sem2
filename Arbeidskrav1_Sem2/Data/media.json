@@ -2,7 +2,7 @@
   {
     "$type": "book",
     "NumberOfPages": 234,
-    "MediaID": "5c16c985-39ac-4452-94d6-5e770e473bc2",
+    "MediaID": "0d7faca1-b711-465f-a0f8-723d0346be82",
     "Title": "Long Book",
     "Author": "Various authors",
     "YearPublished": 2011,
@@ -12,21 +12,21 @@
   {
     "$type": "ebook",
     "FileSize": 128.47,
-    "MediaID": "17de5dc8-1b34-4e47-86b6-9e20cabb1de0",
+    "MediaID": "142a4639-a8bf-448a-a471-2c2aef5efc06",
     "Title": "How To Ebook",
     "Author": "Kermit T.F",
     "YearPublished": 2011,
-    "IsBorrowed": false,
+    "IsBorrowed": true,
     "LoanPeriodDays": 21
   },
   {
     "$type": "audiobook",
     "Duration": 4.38,
-    "MediaID": "5ffbafc3-f6ea-4c51-a46b-6a842bf02ce2",
+    "MediaID": "c686d7f3-66fb-4602-8cc1-60070a721b99",
     "Title": "The Sound of My Braincells Dying - A C# Learning Journey Autobiography",
     "Author": "Sandra N. B-AM",
     "YearPublished": 2026,
-    "IsBorrowed": false,
+    "IsBorrowed": true,
     "LoanPeriodDays": 7
   }
 ]

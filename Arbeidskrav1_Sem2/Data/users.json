@@ -1,49 +1,70 @@
 [
   {
     "$type": "member",
-    "UserID": "736eb185-0cd6-4053-8b5a-192f2769b872",
+    "UserID": "3c6d3e07-b2f5-4f8c-83ab-ae9d5b110129",
     "Name": "Bob Bobbinson",
     "Email": "bob@bobbinson.com",
-    "BorrowedMedia": []
+    "BorrowedMedia": [
+      {
+        "$type": "ebook",
+        "FileSize": 128.47,
+        "MediaID": "142a4639-a8bf-448a-a471-2c2aef5efc06",
+        "Title": "How To Ebook",
+        "Author": "Kermit T.F",
+        "YearPublished": 2011,
+        "IsBorrowed": true,
+        "LoanPeriodDays": 21
+      },
+      {
+        "$type": "audiobook",
+        "Duration": 4.38,
+        "MediaID": "c686d7f3-66fb-4602-8cc1-60070a721b99",
+        "Title": "The Sound of My Braincells Dying - A C# Learning Journey Autobiography",
+        "Author": "Sandra N. B-AM",
+        "YearPublished": 2026,
+        "IsBorrowed": true,
+        "LoanPeriodDays": 7
+      }
+    ]
   },
   {
     "$type": "member",
-    "UserID": "70233f5f-9bd5-498b-9ab3-c46327975e53",
+    "UserID": "211831d2-a041-4f27-9f16-efa4d3b0a3d9",
     "Name": "Petra Plopp",
     "Email": "petra@plopp.com",
     "BorrowedMedia": []
   },
   {
     "$type": "employee",
-    "UserID": "322dfa6c-8fb1-43ff-a8ae-4f20d5a60405",
+    "UserID": "53c3e578-f4b4-4d47-9de1-13f961812fb2",
     "Name": "William Shakespeare",
     "Email": "william@shakes.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "1e30bac0-c418-4b43-8f35-f72788d41bf4",
+    "UserID": "b5bd516a-2493-466f-91fc-f24c7148a976",
     "Name": "Askepott",
     "Email": "aske@pott.com",
     "BorrowedMedia": []
   },
   {
     "$type": "employee",
-    "UserID": "217d2c3b-98a3-4ee0-a3ec-cd096c196390",
+    "UserID": "040d3c11-375b-40cc-9cd5-ed9563eef598",
     "Name": "Herbert Hunkamatron",
     "Email": "herbert@snailmail.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "238fbf97-b02a-42a2-8760-c38c2d96ef69",
+    "UserID": "66d13412-c9da-410f-8e10-53a38a9357a2",
     "Name": "Timon Pumbasson",
     "Email": "timon@pumba.com",
     "BorrowedMedia": []
   },
   {
     "$type": "member",
-    "UserID": "a7a4d05f-84d9-4511-a35a-989f8240b434",
+    "UserID": "7508c448-7937-41dd-820a-6878ee1b07d6",
     "Name": "Pickle McPickleson",
     "Email": "pickles@mail.com",
     "BorrowedMedia": []
