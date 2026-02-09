@@ -129,11 +129,11 @@ public static class MenuActions
     }
 
     /// <summary>
-    /// Helper method:
     /// Allows the use of add media with choices
     /// in the menu system
     /// </summary>
     /// <param name="library"></param>
+    /// <param name="actor"></param>
     public static void AddNewMediaMenu(Library library, User actor)
     {
         Console.Clear();
