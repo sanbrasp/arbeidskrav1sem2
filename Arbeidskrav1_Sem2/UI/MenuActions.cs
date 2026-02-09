@@ -32,23 +32,27 @@ public static class MenuActions
         int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
         User selectedUser = users[choice];
 
-        var media = library.MediaRegistry;
-        Console.WriteLine("== Available Media ==");
-        for (int i = 0; i < media.Count; i++)
+        var availableMedia = library.MediaRegistry
+            .Where(m => !m.IsBorrowed)
+            .ToList();
+        
+        Console.WriteLine("== Media Available To Borrow ==");
+        if (availableMedia.Count == 0)
         {
-            Console.WriteLine($"{i + 1}. {media[i].Title} ({media[i].GetType().Name})");
+            Console.WriteLine("No media available to borrow at this time.");
+            Pause();
+            return;
+        }
+        
+        for (int i = 0; i < availableMedia.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {availableMedia[i].Title} ({availableMedia[i].GetType().Name})");
         }
         int mediaChoice = InputHelpers.ReadInt("== Choose media: ==\n") - 1;
-        Media selectedMedia = media[mediaChoice];
+        Media selectedMedia = availableMedia[mediaChoice];
 
         string mediaId = selectedMedia.MediaID;
         string userId = selectedUser.UserID;
-        
-        // Console.WriteLine("Enter media ID: ");
-        // string? mediaId = Console.ReadLine() ?? "";
-        //
-        // Console.WriteLine("Enter userID: ");
-        // string? userId = Console.ReadLine() ?? "";
         
         library.BorrowMedia(mediaId, userId);
 
