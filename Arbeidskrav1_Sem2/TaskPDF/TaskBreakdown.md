@@ -20,7 +20,7 @@ Breaking down the task to find out exactly what it is asking for
 ## To do
 **Testing Phase**  
 * [ ] ~~All functions work as intended~~
-* [ ] Validation where needed
+* [ ] Validation where needed (inputs: name, email (must contain @))
 * [ ] Error handling
 * [ ] ~~Employee can add new media and new users (choose from menu)~~
 * [ ] ~~mediaId and userId - autogen and unique (using Guid)~~
