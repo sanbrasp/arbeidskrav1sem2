@@ -188,8 +188,8 @@ public class Library
         }
         // Find loanID:
         Loan? loan = _loanRegistry
-            .FirstOrDefault(l => l.User == user
-                                    && l.Media == media
+            .FirstOrDefault(l => l.User.UserID == user.UserID
+                                    && l.Media.MediaID == media.MediaID
                                     && l.ReturnDate == null);
         if (loan == null)
         {
@@ -259,7 +259,7 @@ public class Library
             Console.WriteLine("User not found.");
             return;
         }
-        Console.WriteLine($"=== User {user.Name}'s Loans ===");
+        Console.WriteLine($"=== User {user.Name}'s Loan History ===");
         // Check if user's BorrowedMedia.Count is empty.
         if (user.BorrowedMedia.Count == 0)
         {
@@ -284,12 +284,12 @@ public class Library
         {
             Console.WriteLine($"Title: {loan.Media.Title}\n" +
                               $"Loaned at: {loan.LoanDate:d}\n" +
-                              $"Due date: {loan.ExpectedReturnDate:d}");
+                              $"Due date: {loan.ExpectedReturnDate:d}\n");
 
             if (loan.ReturnDate != null)
             {
                 Console.WriteLine($"Status: Returned\n" +
-                                  $"Returned at: {loan.ReturnDate}");
+                                  $"Returned at: {loan.ReturnDate:d}");
                 continue;
             }
 
@@ -300,7 +300,7 @@ public class Library
                                   $"Today's date: {DateTime.Now:d}");
                 continue;
             }
-
+            // For active loans that are not overdue:
             int daysLeft = (loan.ExpectedReturnDate - DateTime.Now).Days;
             Console.WriteLine($"Status: Active\n" +
                               $"Days remaining: {daysLeft} days");
