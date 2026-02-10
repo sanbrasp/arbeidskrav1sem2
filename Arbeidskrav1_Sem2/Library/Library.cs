@@ -21,6 +21,31 @@ public class Library
         _mediaRegistry = Storage.Storage.LoadMedia();
         _userRegistry = Storage.Storage.LoadUsers();
         _loanRegistry = Storage.Storage.LoadLoans();
+        
+        // Fix references so the data loads correctly:
+        foreach (var loan in _loanRegistry)
+        {
+            var actualUser = _userRegistry
+                .FirstOrDefault(u => u.UserID == loan.User.UserID);
+            var actualMedia = _mediaRegistry
+                .FirstOrDefault(m => m.MediaID == loan.Media.MediaID);
+            // Re-link user reference if found:
+            if (actualUser is not null)
+            {
+                loan.User = actualUser;
+            }
+            // Re-link media reference, restore status, if found:
+            if (actualMedia is not null)
+            {
+                loan.Media = actualMedia;
+                actualMedia.MarkAsBorrowed();
+                
+                if (actualUser is not null && !actualUser.BorrowedMedia.Contains(actualMedia))
+                {
+                    actualUser.Borrow(actualMedia);
+                }
+            }
+        }
     }
     
     /// <summary>
@@ -110,9 +135,14 @@ public class Library
             Console.WriteLine("Employee cannot borrow more than 10 items.");
             return;
         }
+        // Create a Loan object:
+        Loan loan = new Loan(user, media);
+        
         // Borrow logic:
         media.MarkAsBorrowed();
         user.Borrow(media);
+        _loanRegistry.Add(loan);
+        
         // Save updated state for file I/O:
         Storage.Storage.SaveUsers(_userRegistry);
         Storage.Storage.SaveMedia(_mediaRegistry);
@@ -130,8 +160,6 @@ public class Library
     /// <param name="userid"></param>
     public void ReturnMedia(string mediaid, string userid)
     {
-        // mark media as returned
-        // update status for member's loan list
         // Find the user:
         User? user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
         if (user == null)
@@ -158,10 +186,22 @@ public class Library
             Console.WriteLine($"{user.Name} is not borrowing '{media.Title}'");
             return;
         }
+        // Find loanID:
+        Loan? loan = _loanRegistry
+            .FirstOrDefault(l => l.User == user
+                                    && l.Media == media
+                                    && l.ReturnDate == null);
+        if (loan == null)
+        {
+            Console.WriteLine("No active loan found for this media.");
+            return;
+        }
         
         // Return the media:
         media.MarkAsReturned();
         user.Return(media);
+        loan.SetReturnDate();
+        
         // Save updated state for file I/O:
         Storage.Storage.SaveUsers(_userRegistry);
         Storage.Storage.SaveMedia(_mediaRegistry);
@@ -211,23 +251,59 @@ public class Library
     public void ShowUserLoans(string userid)
     {
         Console.Clear();
-
-        // Show user's active loans with return date
+        
         // Find user:
         User? user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
         if (user == null)
         {
             Console.WriteLine("User not found.");
+            return;
         }
-        Console.WriteLine($"=== User's Borrowed Media ===");
-        if (user.BorrowedMedia.Count <= 0)
+        Console.WriteLine($"=== User {user.Name}'s Loans ===");
+        // Check if user's BorrowedMedia.Count is empty.
+        if (user.BorrowedMedia.Count == 0)
         {
             Console.WriteLine($"{user.Name} is currently not borrowing any media.");
         }
         
-        foreach (var m in user.BorrowedMedia)
+        // Find loan history for user:
+        var loans = _loanRegistry
+            .Where(l => l.User == user)
+            .OrderBy(l => l.ReturnDate != null)
+            .ThenByDescending(l => l.IsOverdue())
+            .ThenBy(l=> l.ExpectedReturnDate)
+            .ToList();
+
+        if (loans.Count == 0)
         {
-            Console.WriteLine($"Title: '{m.Title}'");
+            Console.WriteLine("User has no loan history.");
+            return;
+        }
+
+        foreach (var loan in loans)
+        {
+            Console.WriteLine($"Title: {loan.Media.Title}\n" +
+                              $"Loaned at: {loan.LoanDate:d}\n" +
+                              $"Due date: {loan.ExpectedReturnDate:d}");
+
+            if (loan.ReturnDate != null)
+            {
+                Console.WriteLine($"Status: Returned\n" +
+                                  $"Returned at: {loan.ReturnDate}");
+                continue;
+            }
+
+            if (loan.IsOverdue())
+            {
+                Console.WriteLine($"Status: Overdue\n" +
+                                  $"Due date: {loan.ExpectedReturnDate}\n" +
+                                  $"Today's date: {DateTime.Now:d}");
+                continue;
+            }
+
+            int daysLeft = (loan.ExpectedReturnDate - DateTime.Now).Days;
+            Console.WriteLine($"Status: Active\n" +
+                              $"Days remaining: {daysLeft} days");
         }
     }
     
