@@ -1,17 +1,22 @@
-﻿using Arbeidskrav1_Sem2.Users;
+﻿using System.Text.Json.Serialization;
+using Arbeidskrav1_Sem2.Users;
 
 namespace Arbeidskrav1_Sem2.LibraryAndMedia;
 
 public class Loan
 {
-    public string LoanId { get; } // Auto generated
-    
-    public Media Media { get; private set; }
-    public User User { get; private set; }
-    
+    [JsonInclude]
+    public string LoanId { get; private set; } // Auto generated
+    [JsonInclude]
+    public Media Media { get; internal set; }
+    [JsonInclude]
+    public User User { get; internal set; }
+    [JsonInclude]
     public DateTime LoanDate { get; }
+    [JsonInclude]
     public DateTime ExpectedReturnDate { get; }
-    public DateTime? ReturnDate { get; }
+    [JsonInclude]
+    public DateTime? ReturnDate { get; private set; }
     
     public Loan(User user, Media media)
     { 
@@ -35,5 +40,14 @@ public class Loan
         bool overdue = DateTime.Now > ExpectedReturnDate;
         
         return overdue;
+    }
+    
+    /// <summary>
+    /// Allows setting of the
+    /// propery ReturnDate
+    /// </summary>
+    public void SetReturnDate()
+    {
+        ReturnDate = DateTime.Now;
     }
 }

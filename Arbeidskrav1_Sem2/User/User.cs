@@ -9,10 +9,13 @@ namespace Arbeidskrav1_Sem2.Users;
 
 public abstract class User
 {
-    public string UserID { get; }
+    [JsonInclude]
+    public string UserID { get; private set; }
+    [JsonInclude]
     public string Name { get; private set; }
+    [JsonInclude]
     public string Email { get; private set; }
-
+    
     private readonly List<Media> _borrowedMedia = new();
     public IReadOnlyList<Media> BorrowedMedia => _borrowedMedia;
     

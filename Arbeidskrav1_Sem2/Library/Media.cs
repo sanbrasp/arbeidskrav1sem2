@@ -10,11 +10,17 @@ namespace Arbeidskrav1_Sem2.LibraryAndMedia;
 public abstract class Media
 {
     // Properties
-    public string MediaID { get; }
-    public string Title { get; }
-    public string Author { get; } // Added because media should have an author
-    public int YearPublished { get; }
+    [JsonInclude]
+    public string MediaID { get; private set; }
+    [JsonInclude]
+    public string Title { get; private set; }
+    [JsonInclude]
+    public string Author { get; private set; } // Added because media should have an author
+    [JsonInclude]
+    public int YearPublished { get; private set; }
+    [JsonInclude]
     public bool IsBorrowed { get; private set; }
+    [JsonInclude]
     public int LoanPeriodDays { get; protected init; }
     
     // Constructor
