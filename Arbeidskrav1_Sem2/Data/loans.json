@@ -1,0 +1,25 @@
+[
+  {
+    "LoanId": "b1c03dbc-1bea-4584-9542-3b775da1e5de",
+    "Media": {
+      "$type": "book",
+      "NumberOfPages": 666,
+      "MediaID": "262095bd-e4c7-44e4-9841-32b08403365c",
+      "Title": "The Sound of My Braincells Boiling - A C# Learning Journey",
+      "Author": "Sandra N BA",
+      "YearPublished": 2026,
+      "IsBorrowed": false,
+      "LoanPeriodDays": 14
+    },
+    "User": {
+      "$type": "member",
+      "UserID": "9769dab2-f297-49c6-bc41-d9c4ad4a12f7",
+      "Name": "Bob Bobbinson",
+      "Email": "bob@member.com",
+      "BorrowedMedia": []
+    },
+    "LoanDate": "2026-02-10T21:03:54.3802106+01:00",
+    "ExpectedReturnDate": "2026-02-24T21:03:54.3802106+01:00",
+    "ReturnDate": "2026-02-10T21:05:21.9839351+01:00"
+  }
+]

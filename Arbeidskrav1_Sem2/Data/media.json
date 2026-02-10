@@ -1,0 +1,12 @@
+[
+  {
+    "$type": "book",
+    "NumberOfPages": 666,
+    "MediaID": "262095bd-e4c7-44e4-9841-32b08403365c",
+    "Title": "The Sound of My Braincells Boiling - A C# Learning Journey",
+    "Author": "Sandra N BA",
+    "YearPublished": 2026,
+    "IsBorrowed": false,
+    "LoanPeriodDays": 14
+  }
+]
