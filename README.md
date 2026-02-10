@@ -883,6 +883,9 @@ This is not an enormous problem, but still something I thought I should mention 
   Things that interacts with users - Console.WriteLine, input validation, prompts, etc)
   (_However_, I am aware that I have left some stray WriteLines here and there in the backend core logic. I will work on 
   reducing this for future projects)
+- A lot of practice tinkering with validation rules to make them work how I intended
+- Learned how to sort a list by properties and use thenby, ascending, descending, and ToList.
+- Needed help finding out how to fix
 
 
 ---
