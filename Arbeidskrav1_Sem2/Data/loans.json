@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "LoanId": "67ae5146-e6d9-4495-a9a1-4f52420e3a2f",
+    "Media": {
+      "$type": "audiobook",
+      "Duration": 4.38,
+      "MediaID": "34206ca0-d391-412e-9988-f96e16802ff3",
+      "Title": "The Sound of My Braincells Dying - A C# Learning Journey Autobiography",
+      "Author": "Sandra N. B-AM",
+      "YearPublished": 2026,
+      "IsBorrowed": false,
+      "LoanPeriodDays": 7
+    },
+    "User": {
+      "$type": "member",
+      "UserID": "52b99b34-f635-462d-bbef-34de4e25ee9a",
+      "Name": "Bob Bobbinson",
+      "Email": "bob@bobbinson.com",
+      "BorrowedMedia": [],
+      "_borrowedMedia": []
+    },
+    "LoanDate": "2026-02-10T20:15:19.6685631+01:00",
+    "ExpectedReturnDate": "2026-02-17T20:15:19.6685631+01:00",
+    "ReturnDate": null
+  },
+  {
+    "LoanId": "d217a78b-9435-4b05-b127-433974efb8a0",
+    "Media": {
+      "$type": "audiobook",
+      "Duration": 4.38,
+      "MediaID": "2aacb965-4d62-4dfa-9e88-a560dd5e68e9",
+      "Title": "The Sound of My Braincells Dying - A C# Learning Journey Autobiography",
+      "Author": "Sandra N. B-A",
+      "YearPublished": 2026,
+      "IsBorrowed": false,
+      "LoanPeriodDays": 7
+    },
+    "User": {
+      "$type": "member",
+      "UserID": "58717554-9769-4570-a1aa-ffdefe6fc2f7",
+      "Name": "Bob Bobbinson",
+      "Email": "bob@bobbinson.com",
+      "BorrowedMedia": [],
+      "_borrowedMedia": []
+    },
+    "LoanDate": "2026-02-10T20:15:19.6724639+01:00",
+    "ExpectedReturnDate": "2026-02-17T20:15:19.6724639+01:00",
+    "ReturnDate": "2026-02-10T20:15:42.4894857+01:00"
+  }
+]
