@@ -885,7 +885,7 @@ This is not an enormous problem, but still something I thought I should mention 
   reducing this for future projects)
 - A lot of practice tinkering with validation rules to make them work how I intended
 - Learned how to sort a list by properties and use thenby, ascending, descending, and ToList.
-- Needed help finding out how to fix
+- 
 
 
 ---
