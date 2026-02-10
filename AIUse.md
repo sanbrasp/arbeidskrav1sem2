@@ -78,6 +78,50 @@ I will not include any fancy AI code that I don't understand (and all code is wr
 - Asked for advice about what exceptions to throw and when (list of suggestions further down)
 
 
+- Needed help figuring out why nothing was added to LoanRegistry. I had forgotten to actually add in my code.
+
+
+- Had a lot of help trying to figure out why the Json files had contents but my program refused to pull 
+  all of it in at runtime - It had much to do with Guid being replaced at every run (I did not need help to figure this out!).  
+  Therefore I also had help finding out how to make Guid be created only once - then load from file, replace temp Guid, 
+  and be able to see the data I am expecting (noticed this when testing "ReturnMedia" and no users had any media, 
+  when I knew for a fact that they did). Instances did not match because they were always refreshed, 
+  so none of my comparison checks could ever return true.  
+  This was quite a hefty lesson, and I spent enough time on it to consider just dropping the entire file I/O.  
+  However, I am stubborn, so I decided to stick with it.
+```csharp
+
+var actualUser  = _userRegistry.FirstOrDefault(u => u.UserID  == loan.User.UserID);
+    var actualMedia = _mediaRegistry.FirstOrDefault(m => m.MediaID == loan.Media.MediaID);
+
+    // Always rebind references for consistent history/printing
+    if (actualUser  is not null) loan.User  = actualUser;
+    if (actualMedia is not null) loan.Media = actualMedia;
+
+```
+Guid stabilization:
+```csharp
+// Examples:
+// User.cs
+[JsonInclude] public string UserID { get; private set; }
+
+// Media.cs
+[JsonInclude] public string MediaID { get; private set; }
+
+// Loan.cs
+[JsonInclude] public string LoanId { get; private set; }
+```
+Re-bound Loan.User and Loan.Media:
+```csharp
+// Examples:
+[JsonInclude] public User  User  { get; internal set; }
+[JsonInclude] public Media Media { get; internal set; }
+```
+  BorrowedMedia's encapsulation is kept in one piece, and rebuilds from  
+  active loans during startup.
+
+
+- 
 
 ---
 
