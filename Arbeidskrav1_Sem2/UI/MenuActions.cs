@@ -58,7 +58,7 @@ public static class MenuActions
         int mediaChoice = InputHelpers.ReadInt("== Choose media: ==\n") - 1;
         Media selectedMedia = availableMedia[mediaChoice];
 
-        string mediaId = selectedMedia.MediaID;
+        string mediaId = selectedMedia.MediaId;
         string userId = selectedUser.UserID;
         
         library.BorrowMedia(mediaId, userId);
@@ -128,7 +128,7 @@ public static class MenuActions
         int mediaChoice = InputHelpers.ReadMenuChoice("== Choose media to return: ==\n", 1, borrowedMedia.Count);
         Media selectedMedia = borrowedMedia[mediaChoice - 1];
 
-        string mediaId = selectedMedia.MediaID;
+        string mediaId = selectedMedia.MediaId;
         string userId = selectedUser.UserID;
         
         library.ReturnMedia(mediaId, userId);
