@@ -12,9 +12,9 @@ public class Loan
     [JsonInclude]
     public User User { get; internal set; }
     [JsonInclude]
-    public DateTime LoanDate { get; }
+    public DateTime LoanDate { get; private set; }
     [JsonInclude]
-    public DateTime ExpectedReturnDate { get; }
+    public DateTime ExpectedReturnDate { get; private set; }
     [JsonInclude]
     public DateTime? ReturnDate { get; private set; }
     
@@ -44,7 +44,7 @@ public class Loan
     
     /// <summary>
     /// Allows setting of the
-    /// propery ReturnDate
+    /// property ReturnDate
     /// </summary>
     public void SetReturnDate()
     {
