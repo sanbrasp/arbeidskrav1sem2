@@ -23,12 +23,12 @@ public class Library
         _loanRegistry = Storage.Storage.LoadLoans();
         
         // Fix references so the data loads correctly:
-        foreach (var loan in _loanRegistry)
+        foreach (var loan in _loanRegistry.Where((l => l.ReturnDate == null)))
         {
             var actualUser = _userRegistry
                 .FirstOrDefault(u => u.UserID == loan.User.UserID);
             var actualMedia = _mediaRegistry
-                .FirstOrDefault(m => m.MediaID == loan.Media.MediaID);
+                .FirstOrDefault(m => m.MediaId == loan.Media.MediaId);
             // Re-link user reference if found:
             if (actualUser is not null)
             {
@@ -112,7 +112,7 @@ public class Library
             return;
         }
         // Find the media:
-        Media? media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaId);
+        Media? media = _mediaRegistry.FirstOrDefault(m => m.MediaId == mediaId);
         if (media == null)
         {
             Console.WriteLine("Media not found.");
@@ -125,16 +125,12 @@ public class Library
             return;
         }
         // Borrowing rules:
-        if (user is Member && user.BorrowedMedia.Count >= 5)
+        if (!user.CanBorrowMedia())
         {
-            Console.WriteLine("Member cannot borrow more than 5 items.");
+            Console.WriteLine($"{user.Name} cannot borrow more items.");
             return;
         }
-        if (user is Employee && user.BorrowedMedia.Count >= 10)
-        {
-            Console.WriteLine("Employee cannot borrow more than 10 items.");
-            return;
-        }
+        
         // Create a Loan object:
         Loan loan = new Loan(user, media);
         
@@ -168,7 +164,7 @@ public class Library
             return;
         }
         // Find the media:
-        Media? media = _mediaRegistry.FirstOrDefault(m => m.MediaID == mediaid);
+        Media? media = _mediaRegistry.FirstOrDefault(m => m.MediaId == mediaid);
         if (media == null)
         {
             Console.WriteLine("Media not found.");
@@ -180,20 +176,14 @@ public class Library
             Console.WriteLine("Media is not currently borrowed.");
             return;
         }
-        // Check if user has the media in their borrowed list:
-        if (!user.BorrowedMedia.Contains(media))
-        {
-            Console.WriteLine($"{user.Name} is not borrowing '{media.Title}'");
-            return;
-        }
-        // Find loanID:
+        // Find active loan:
         Loan? loan = _loanRegistry
-            .FirstOrDefault(l => l.User.UserID == user.UserID
-                                    && l.Media.MediaID == media.MediaID
-                                    && l.ReturnDate == null);
+            .FirstOrDefault(l => l.User == user
+                                 && l.Media == media
+                                 && l.ReturnDate == null);
         if (loan == null)
         {
-            Console.WriteLine("No active loan found for this media.");
+            Console.WriteLine($"{user.Name} is not borrowing ''{media.Title}.");
             return;
         }
         
@@ -236,7 +226,7 @@ public class Library
                                   $"Title: '{m.Title}'\n" +
                                   $"Author: {m.Author}\n" +
                                   $"Type: {m.GetType().Name}\n" +
-                                  $"Media ID: {m.MediaID}\n" +
+                                  $"Media ID: {m.MediaId}\n" +
                                   $"Loan Days: {m.LoanPeriodDays}\n" +
                                   $"--------------------\n");
             }
@@ -268,7 +258,7 @@ public class Library
         
         // Find loan history for user:
         var loans = _loanRegistry
-            .Where(l => l.User == user)
+            .Where(l => l.User.UserID == user.UserID)
             .OrderBy(l => l.ReturnDate != null)
             .ThenByDescending(l => l.IsOverdue())
             .ThenBy(l=> l.ExpectedReturnDate)
