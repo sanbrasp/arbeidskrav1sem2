@@ -6,7 +6,38 @@
     "Title": "The Sound of My Braincells Boiling - A C# Learning Journey",
     "Author": "Sandra N BA",
     "YearPublished": 2026,
+    "IsBorrowed": true,
+    "LoanPeriodDays": 14
+  },
+  {
+    "$type": "book",
+    "NumberOfPages": 12,
+    "MediaID": "3f27d3ed-2b39-45a9-ab30-788f48c8636b",
+    "Title": "I Have Angry Little Ants in My Head",
+    "Author": "Sandra N BA",
+    "YearPublished": 500,
     "IsBorrowed": false,
     "LoanPeriodDays": 14
+  },
+  {
+    "$type": "book",
+    "NumberOfPages": 124,
+    "MediaID": "01d39f06-c5b3-4b6f-8e13-0674e519e0e6",
+    "Title": "Apples Are Overrated",
+    "Author": "Sandra N BA",
+    "YearPublished": 1880,
+    "IsBorrowed": false,
+    "LoanPeriodDays": 14
+  },
+  {
+    "$type": "journal",
+    "IssueNumber": 1,
+    "Month": 4,
+    "MediaID": "06ba638d-b3ef-4c7b-b382-8cb916f84b6f",
+    "Title": "THE Journal of Times and Squares and Money and Stuff",
+    "Author": "Various authors",
+    "YearPublished": 2012,
+    "IsBorrowed": false,
+    "LoanPeriodDays": 3
   }
 ]
