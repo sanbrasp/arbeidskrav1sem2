@@ -12,6 +12,6 @@ public class Employee : User
 
     public override bool CanBorrowMedia()
     {
-        return BorrowedMedia.Count >= 0 && BorrowedMedia.Count < 10;
+        return BorrowedMedia.Count is >= 0 and < 10;
     }
 }
