@@ -1,7 +1,6 @@
 # ARBEIDSKRAV 1
 Operational Backend Programming - C# and concepts (semester 2, 2026)
 
----
 
 **Author**:  
 Sandra N. Brattli-Aspvik
@@ -34,10 +33,13 @@ Sandra N. Brattli-Aspvik
         - [Member](#member)
         - [Employee](#employee)
       - [Input Helpers](#input-helpers)
+- [Design Decisions](#design-decisions)
 - [Reflections](#reflections)
 - [Summary](#summary)
 - [Sources](#sources)
 - [Resources / Tools](#resources--tools)
+- [Exceptions Cheat Sheet](#exception-cheat-sheet)
+- [License](#license)
 
 </details>
 
@@ -928,7 +930,21 @@ All helpers use while loops to avoid the user being kicked back to menu for inva
 ---
 
 ## Design Decisions
-(add this to table of contents...)
+ **GUID for IDs**  
+- They guarantee uniqueness
+- They simplify persistence
+- They avoid the need for counters and tracking of them
+- They satisfy the requirement for auto-generated unique IDs
+
+**LoanRegistry vs BorrowedMedia as source**  
+- BorrowedMedia is rebuilt from LoanHistory on startup
+- Prevents inconsistencies after restart
+
+**Separation of logic**  
+- Library handles system logic
+- MenuActions handles UI
+- Storage handles file I/O
+- InputHelpers handle input validation
 
 ---
 
@@ -941,30 +957,34 @@ All helpers use while loops to avoid the user being kicked back to menu for inva
 Generally I feel like it went surprisingly well.  
 I was worried I'd forget everything I've read and practiced, but it seems that two  
 things are true:  
-1. I'm haing an easier time learning C# than I did with learning Python, and  
-2. The weekly tasks for this semester are really good and well designed to teach us the subjects of the week
+1. I'm having an easier time learning C# than I did with learning Python, and  
+2. The weekly tasks for this semester are really good and well-designed to teach us the subjects of the week
 
 All in all I am pleased.  
 
 I wish I didn't have to ask AI for any help, but I experienced that during this 'Arbeidskrav' I had to ask it  
-for a lot less. The conceptual conversations > "how do I even set up this method??".
+for a lot less. The conceptual conversations > "how do I even set up this method??", and I have become much better  
+at really using it for its teaching abilities. Improved prompts.
 
 ---
 
 ### What went well?  
-The creation of the base classes and sub classes went very smoothly. I needed some help with Library and Loan  
+The creation of the base classes and subclasses went very smoothly. I needed some help with Library and Loan  
 simply because I wasn't familiar with how to reference objects and properly create lists.  
 I created most of the "skeleton" of this project before I really ran into any challenges.  
 
 I remembered a lot of what I have learned about concepts - encapsulation, fields, methods, abstraction, inheritance,  
 interfaces, polymorphism (although this I had to refresh). It felt like a lot of things were going very well.
 
+An additional bonus is the amount of learning I've been able to do during this assignment, which compliments  
+what I already knew very well. 
+
 ---
 
 ### What could've gone better?  
 I am still having some issues when it comes to breaking down the assignments properly.  
 Often I can find myself overwhelmed by the text, to which my response is often to just get started and read up as I go.  
-Fortunately, it seemed that my default workmode fits quite well with what the task instructed:  
+Fortunately, it seemed that my default work-mode fits quite well with what the task instructed:  
 - Split it up into parts  
 - Create the "skeleton" first  
 - Make sure everything works before adding features and menus
@@ -978,28 +998,38 @@ I will keep practicing how to break the assignments down into nice, bite-sized p
 * Some confusion with properties and constructors
 * Namespace collisions!
 * Encapsulation - forgetting about encapsulation and wondering why I'm not able to manipulate the data.
-* Creating helper functions in order to use my methods in the menu system
-* Implementing file I/O for saving states
+* Creating helper methods in order to use my methods in the menu system
+* Implementing file I/O for saving states (probably the most time-consuming challenge)
 * Syntax errors, missing ;s, and stray }s.
 * Language confusion!
+* Working too hard for too long and forgetting basics
+* Time limit
 
+
+**Details**
+
+* Referencing existing objects:  
 I was not sure how to reference existing objects from the Loan class, nor how to set up the lists in the Library class.
-However this was just a matter of seeing some examples and having the logic explained. 
+However, this was just a matter of seeing some examples and having the logic explained. 
 
+* Properties and constructors  
 As I have been spending most of my waking hours working on this assignment, I tend to see things that aren't there 
 and miss things that _are_. This led to some confusion about the fields and properties I had already created, so I ended
 up doing some things over until I decided to take a break and come back to it the next day, only to find that I had done
 things correctly from the beginning. This was a valuable refresher when it comes to fields and properties and how 
 they work together.
 
+* Namespace collision:
 I had some namespace collisions where the directory, namespace AND class had the same names. This led to some issue 
 when I tried to call a class and instead got an error about it being a namespace and therefore not usable.  
 This gave me the chance to learn how to properly rename namespaces without breaking the entire code.
 
+* Encapsulation amnesia:  
 Due to the same reason as the fields/properties confusion, I also forgot about my encapsulation a few times and 
 was left to wonder why I wasn't able to make the changes I was trying to do - encapsulation was correct, I just forgot
 that it was even there. Again, good lesson.
 
+* Helper methods for menu system:  
 I was very confused about how to wire my menu system to the various methods - at that point I only had the methods in the
 first main classes, like Library: I had to have a few conceptual conversations with AI to have this explained to me in 
 a way that I would be able to comprehend. I realized I had to do _something_ as I wouldn't be able to just send a method 
@@ -1007,13 +1037,16 @@ with parameters User user or userId right into the menu. It was absolutely a ver
 I finally connected the dots and saw how I could achieve what I wanted without breaking my encapsulation or changing anything
 in my classes.
 
+* I/O:  
 The implementation of file saving was a hard nut to crack, and I had to ask for quite a lot of help to understand it.  
 It was a thorough process of "Why is this not working?", to reading up on the whys and hows, to then implementing it, and 
 then testing, and getting different errors every time, leading me to loop back to "why is this not working?" again.  
 I had a lot of fun while learning how to do this.
 
+* Syntax:  
 Of course, I ran into some of the most common problems: the stray }s and missing ;s.
 
+* Language confusion:  
 And then it was the language confusion.  
 We learn terminology in English, and are told to code in English, but then we recieve assigments in Norwegian, using
 Norwegian terminology that only sometimes faintly resembles the actual terminology. This has led to several 
@@ -1026,6 +1059,18 @@ I realize that this is probably intentional, as we most likely will encounter th
 it is my personal opinion that we should be allowed to learn and get comfortable with the programming language first, 
 and when we are somewhat steady there we could graduate into "decode this Norwenglish assignment" territory.  
 This is not an enormous problem, but still something I thought I should mention as it did affect my workflow.
+
+* Workload:  
+I have run into several situations where I eventually have realized that I've had a full stop with basic things that I 
+really know - example: I had some trouble writing the input logic and implementing it where it 
+belonged. And when taking a break and coming back to it, had several facepalm-experiences. 
+
+* Time Limit:  
+I experienced tremendous time-stress during this assignment due to only having 2 weeks to complete it.  
+From last semester I was used to having 3 weeks per 'arbeidskrav' - and initially though we had 3 weeks 
+this semester as well. In addition to that, life in general has contributed to making the time-limit feel too short, 
+because a lot of unforseen things have happened during the span of these two weeks that usually aren't happening 
+very often.
 
 ---
 
@@ -1053,29 +1098,170 @@ This is not an enormous problem, but still something I thought I should mention 
   (_However_, I am aware that I have left some stray WriteLines here and there in the backend core logic. I will work on 
   reducing this for future projects)
 - A lot of practice tinkering with validation rules to make them work how I intended
-- Learned how to sort a list by properties and use thenby, ascending, descending, and ToList.
-- 
+- Practice in how to sort a list by properties and use thenby, ascending, descending, and ToList.
+- Usefulness of .ToList (i.e., to perform a count on items filtered from a list)
 
 
 ---
 
 ## Summary
 All in all I liked this assignment. I learned so much and was able to use what I had already learned while solving it.  
-Since I used to work at a library, I have tried to hold back on all the changes I'd like to add, so the only two off-spec
-changes I decided to keep are "All media HAS an author" and "ShowUsers()" as I think all media deserves to have an 
-author, and it's handy to be able to pull up the list of registered users both during testing but also in general (
+Since I used to work at a library, I have tried to hold back on all the changes I'd like to add. The only two off-spec
+changes I decided to keep are "All media HAS an author" and "ShowUsers()", as I think all media deserves to have an 
+author. It's also handy to be able to pull up the list of registered users both during testing but also in general (
 for instance if you need a user's Guid or look up their email address and such).
 
 I have worked tirelessly on this assignment, and all in all I am pleased with the outcome.
 
 ---
 
-## Sources
-Sources can be found in the document [AIUse.md](AIUse.md)
+[🏚️ Back to top](#table-of-contents)
 
 ---
 
-## Lisence
-MIT
+## Sources
+- Course lectures
+- Weekly tasks
+- Microsoft documentation (microsoft learn)
+- AI discussions
+
+**AI Provided Sources**  
+
+Sources for any assistance received (conceptual and otherwise) by AI:
+
+| Subject                                | Link to reading resources                                                                                         |
+|----------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| How to set auto generated ID           | https://learn.microsoft.com/en-us/dotnet/api/system.guid.newguid?view=net-10.0                                    |
+| Add to list in abstract class          | https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=net-10.0                      |
+| Keyword Assistance                     | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/protected                             |
+| Auto Properties                        | https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/auto-implemented-properties |
+| Init setters                           | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/init                      |
+| Access Modifiers                       | https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers            |
+| Constructors                           | https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/constructors                |
+| Inheritance                            | https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance                          |
+| Pattern Matching                       | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns                             |
+| Exceptions and Handling                | https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/                                          |
+| Immutable types and props              | https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/immutability                     |
+| IReadOnlyList<T> Interface             | https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1?view=net-10.0             |
+| JSON Serialization and Deserialization | https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview                         |
+| Polymorphism                           | https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism                         |
+| Polymorphism                           | https://www.geeksforgeeks.org/c-sharp/polymorphism-in-c-sharp/                                                    |
+| Polymorphism                           | https://www.w3schools.com/cs/cs_polymorphism.php                                                                  |
+| Abstract Classes                       | https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/abstract                              |
+| Abstract Classes                       | https://www.programiz.com/csharp-programming/abstract-class                                                       |
+| .NET Dependency Injection              | https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview                            |
+| CLI Menu in C#                         | https://engineerhammer.com/posts/csharp-cli-menu/                                                                 |
+| AppContext.BaseDirectory (working dir) | https://learn.microsoft.com/dotnet/api/system.appcontext.basedirectory                                            |
+| Path.Combine Method (safe paths)       | https://learn.microsoft.com/dotnet/api/system.io.path.combine                                                     |
+| Directory.CreateDirectory Method       | https://learn.microsoft.com/dotnet/api/system.io.directory.createdirectory                                        |
+| File.WriteAllText Method               | https://learn.microsoft.com/dotnet/api/system.io.file.writealltext                                                |
+| Best Practices for Exceptions          | https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions                        |
+
+---
+
+## Exception Cheat Sheet
+**AI-Provided Exception Overview**
+
+**My prompt for this:**  
+```text
+Is there anywhere I can find a list of the most common exceptions? 
+I don't know them by heart and often end up just using "throw new Exception("Some exception text here")"
+```
+
+**Copilot Reply:**
+
+_(...snipped off the irrelevant filler sentences...)_
+
+**Argument Exception**  
+When the caller passes a bad argument.
+
+| Exception                   | When to use                                        |
+|-----------------------------|----------------------------------------------------|
+| ArgumentException           | Generic "your argument is invalid"                 |
+| ArgumentNullException       | A required parameter was null                      |
+| ArgumentOutOfRangeException | Value is outside allowes range(e.g., negative age) |
+
+
+**Invalid Operation Exception**  
+When the object's state makes the operation invalid.
+
+| Exception                 | When to use                                                                    |
+|---------------------------|--------------------------------------------------------------------------------|
+| InvalidOperationException | Operation doesn't make sense (e.g., borrowing a book that is already borrowed) |
+
+
+**Null Reference Exception**
+
+| Exception              | When to use                    |
+|------------------------|--------------------------------|
+| NullReferenceException | You tried to use a null object |
+
+
+**Format and Parsing Exception**
+
+| Exception         | When to use                                                     |
+|-------------------|-----------------------------------------------------------------|
+| FormatException   | Input is the wrong format (e.g., "abc" when expecting a number) |
+| OverFlowException | Number too large or too small for the type                      |
+
+
+**Index Exception**
+
+| Exception                | When to use                |
+|--------------------------|----------------------------|
+| IndexOutOfRangeException | Index outside array bounds |
+| KeyNotFoundException     | Dictionary key missing     |
+
+
+**IO Exception**
+
+| Exception                   | When to use               |
+|-----------------------------|---------------------------|
+| IOException                 | General file/stream error |
+| FileNotFoundException       | File missing              |
+| DirectoryNotFoundException  | Directory missing         |
+| UnauthorizedAccessException | No permission             |
+
+
+**Not Implemented Exception**
+
+| Exception               | When to use                                         |
+|-------------------------|-----------------------------------------------------|
+| NotImplementedException | You haven’t written the method yet                  |
+| NotSupportedException   | The method exists but is intentionally unsupported  |
+
+
+**Suggestions for the library system**
+
+| Situation                   | Exception to throw                                             |
+|-----------------------------|----------------------------------------------------------------|
+| User not found              | ```KeyNotFoundException``` or ```InvalidOperationException```  |
+| Media not found             | ```KeyNotFoundException```                                     |
+| Media already borrowed      | ```InvalidOperationException```                                |
+| User reached borrow limit   | ```InvalidOperationException```                                |
+| Null input (email, ID, etc) | ```ArgumentNullException```                                    |
+| Empty or invalid ID         | ```ArgumentException```                                        |
+
+
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
+
+## Tools
+- .NET
+- JetBrains Rider
+- Git
+- JSON Serialization
+
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
+
+## License
+[MIT](#license)
 
 ---
