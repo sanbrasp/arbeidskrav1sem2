@@ -11,7 +11,7 @@ public abstract class Media
 {
     // Properties
     [JsonInclude]
-    public string MediaID { get; private set; }
+    public string MediaId { get; private set; }
     [JsonInclude]
     public string Title { get; private set; }
     [JsonInclude]
@@ -29,7 +29,7 @@ public abstract class Media
         Title = title;
         Author = author;
         YearPublished = yearpublished;
-        MediaID = Guid.NewGuid().ToString();
+        MediaId = Guid.NewGuid().ToString();
         IsBorrowed = false;
         LoanPeriodDays = 0;
     }
