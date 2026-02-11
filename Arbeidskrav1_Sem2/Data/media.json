@@ -2,7 +2,7 @@
   {
     "$type": "book",
     "NumberOfPages": 666,
-    "MediaID": "262095bd-e4c7-44e4-9841-32b08403365c",
+    "MediaId": "898385aa-4969-492a-b8a0-f500806caa3e",
     "Title": "The Sound of My Braincells Boiling - A C# Learning Journey",
     "Author": "Sandra N BA",
     "YearPublished": 2026,
@@ -12,7 +12,7 @@
   {
     "$type": "book",
     "NumberOfPages": 12,
-    "MediaID": "3f27d3ed-2b39-45a9-ab30-788f48c8636b",
+    "MediaId": "65c0bb6c-b391-4b01-8bca-51de688e8171",
     "Title": "I Have Angry Little Ants in My Head",
     "Author": "Sandra N BA",
     "YearPublished": 500,
@@ -22,7 +22,7 @@
   {
     "$type": "book",
     "NumberOfPages": 124,
-    "MediaID": "01d39f06-c5b3-4b6f-8e13-0674e519e0e6",
+    "MediaId": "18fd1121-5d05-41ce-ad58-5b5b109483cc",
     "Title": "Apples Are Overrated",
     "Author": "Sandra N BA",
     "YearPublished": 1880,
@@ -33,7 +33,7 @@
     "$type": "journal",
     "IssueNumber": 1,
     "Month": 4,
-    "MediaID": "06ba638d-b3ef-4c7b-b382-8cb916f84b6f",
+    "MediaId": "b30dc488-b355-44b2-911b-ff9abbf58326",
     "Title": "THE Journal of Times and Squares and Money and Stuff",
     "Author": "Various authors",
     "YearPublished": 2012,
