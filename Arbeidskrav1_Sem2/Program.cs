@@ -24,7 +24,7 @@ class Program
             Console.WriteLine("1. Show available media");
             Console.WriteLine("2. Loan media");
             Console.WriteLine("3. Return media");
-            Console.WriteLine("4. Show loans for user");
+            Console.WriteLine("4. Show user loan history");
             Console.WriteLine("5. Add new media (employees only)");
             Console.WriteLine("6. Register new user (employees only)");
             Console.WriteLine("7. Show all registered users");
