@@ -23,7 +23,7 @@ public class Library
         _loanRegistry = Storage.Storage.LoadLoans();
         
         // Fix references so the data loads correctly:
-        foreach (var loan in _loanRegistry.Where((l => l.ReturnDate == null)))
+        foreach (var loan in LoanRegistry.Where((l => l.ReturnDate == null)))
         {
             var actualUser = _userRegistry
                 .FirstOrDefault(u => u.UserID == loan.User.UserID);
@@ -178,8 +178,8 @@ public class Library
         }
         // Find active loan:
         Loan? loan = _loanRegistry
-            .FirstOrDefault(l => l.User == user
-                                 && l.Media == media
+            .FirstOrDefault(l => l.User.UserID == user.UserID
+                                 && l.Media.MediaId == media.MediaId
                                  && l.ReturnDate == null);
         if (loan == null)
         {
@@ -231,6 +231,7 @@ public class Library
                                   $"--------------------\n");
             }
         }
+        
         MenuActions.Pause();
     }
     
@@ -272,9 +273,10 @@ public class Library
 
         foreach (var loan in loans)
         {
+            Console.WriteLine();
             Console.WriteLine($"Title: {loan.Media.Title}\n" +
                               $"Loaned at: {loan.LoanDate:d}\n" +
-                              $"Due date: {loan.ExpectedReturnDate:d}\n");
+                              $"Due date: {loan.ExpectedReturnDate:d}");
 
             if (loan.ReturnDate != null)
             {
