@@ -13,6 +13,6 @@ public class Member : User
 
     public override bool CanBorrowMedia()
     {
-        return BorrowedMedia.Count >= 0 && BorrowedMedia.Count < 5;
+        return BorrowedMedia.Count is >= 0 and < 5;
     }
 }
