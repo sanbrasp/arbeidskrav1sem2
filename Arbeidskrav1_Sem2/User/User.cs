@@ -1,6 +1,5 @@
 ﻿using System.Text.Json.Serialization;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
-using Arbeidskrav1_Sem2.Users;
 
 namespace Arbeidskrav1_Sem2.Users;
 
@@ -10,7 +9,7 @@ namespace Arbeidskrav1_Sem2.Users;
 public abstract class User
 {
     [JsonInclude]
-    public string UserID { get; private set; }
+    public string UserId { get; private set; }
     [JsonInclude]
     public string Name { get; private set; }
     [JsonInclude]
@@ -21,7 +20,7 @@ public abstract class User
     
     protected User(string name, string email)
     {
-        UserID = Guid.NewGuid().ToString();
+        UserId = Guid.NewGuid().ToString();
         Name = name;
         Email = email;
     }
