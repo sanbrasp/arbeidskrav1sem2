@@ -32,6 +32,7 @@ Sandra N. Brattli-Aspvik
       - [User Sub Classes](#user-sub-classes)
         - [Member](#member)
         - [Employee](#employee)
+      - [Storage](#storage)
       - [Input Helpers](#input-helpers)
 - [Design Decisions](#design-decisions)
 - [Reflections](#reflections)
@@ -886,6 +887,47 @@ public class Employee : User
 
 ---
 
+## Storage
+Static utility class that handles file I/O to JSON
+
+| Property/Field                                    | About                                                          |
+|---------------------------------------------------|----------------------------------------------------------------|
+| private static readonly string ProjectRoot = .... | Root folder, resolved by walking up from the runtime directory |
+| private static readonly string DataFolder = ....  | Absolute path to the Data directory in the project             |
+| private static string _usersFile                  | Full path to users.json                                        |
+| private static string _mediaFile                  | Full path to media.json                                        |
+| private static string _loansFile                  | Full path to loans.json                                        |
+
+No constructor, static class not to be instantiated.
+
+
+**Methods**  
+- ```private static void EnsureDataFolder``` -- Ensures folder exists, if not, creates it
+- ```public static void SaveUser``` -- Saves data to the user file
+- ```public static void SaveMedia``` -- Saves data to media file
+- ```public static void SaveLoans``` -- Saves data to loans file
+- ```public static List<User> LoadUsers()``` -- Loads the user file after startup, new list if empty
+- ```public static List<Media> LoadMedia()``` -- Loads the media file, like with users above
+- ```public static List<Loan> LoadLoans()``` -- Loads the loan file after startup, like above
+
+```csharp
+public static class Storage
+{
+    private static readonly string ProjectRoot =
+        Directory.GetParent(AppContext.BaseDirectory)!.Parent!.Parent!.Parent!.FullName;
+    private static readonly string DataFolder = Path.Combine(ProjectRoot, "Data");
+    private static string _usersFile = Path.Combine(DataFolder, "users.json");
+    private static string _mediaFile = Path.Combine(DataFolder, "media.json");
+    private static string _loansFile = Path.Combine(DataFolder, "loans.json");
+}
+```
+
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
+
 [🏚️ Back to top](#table-of-contents)
 
 ---
@@ -938,7 +980,7 @@ All helpers use while loops to avoid the user being kicked back to menu for inva
 - They satisfy the requirement for auto-generated unique IDs
 
 **LoanRegistry vs BorrowedMedia as source**  
-- BorrowedMedia is rebuilt from LoanHistory on startup
+- BorrowedMedia is rebuilt from LoanHistory on startup, but LoanRegistry is truth source
 - Prevents inconsistencies after restart
 
 **Separation of logic**  
@@ -946,6 +988,14 @@ All helpers use while loops to avoid the user being kicked back to menu for inva
 - MenuActions handles UI
 - Storage handles file I/O
 - InputHelpers handle input validation
+
+**Public getters, private/internal setters**  
+- I have chosen auto-properties with private/internal setters instead of traditional private backing fields
+- I have read up on why this still preserves encapsulation  
+- Field is effectively private - controlled mutation, Json serialization likes it
+- From what information I have found, this is idiomatic and modern, and should not put sensitive data at risk
+  I added this info to show that I know how to use both methods: oldschool private backing fields,  
+  and the more modern auto-properties that I eventually decided to go with.
 
 ---
 
