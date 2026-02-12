@@ -56,5 +56,18 @@ public abstract class User
     public void Return(Media media)
     {
         _borrowedMedia.Remove(media);
+        BorrowedMediaIds.Remove(media.MediaId);
+    }
+
+    public void RestoreBorrowedMediaReferences(IEnumerable<Media> allMedia)
+    {
+        _borrowedMedia.Clear();
+
+        foreach (var id in BorrowedMediaIds)
+        {
+            var media = allMedia.FirstOrDefault(m => m.MediaId == id);
+            if (media != null)
+                _borrowedMedia.Add(media);
+        }
     }
 }
