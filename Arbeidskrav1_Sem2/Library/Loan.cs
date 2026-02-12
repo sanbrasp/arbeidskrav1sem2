@@ -24,7 +24,7 @@ public class Loan
 
     public Loan()
     {
-        // no body, just for constructor
+        // no body, used by Json Serializer
     }
     
     internal Loan(User user, Media media)
