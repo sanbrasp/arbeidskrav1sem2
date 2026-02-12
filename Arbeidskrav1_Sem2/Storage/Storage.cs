@@ -13,9 +13,9 @@ public static class Storage
     private static readonly string ProjectRoot =
         Directory.GetParent(AppContext.BaseDirectory)!.Parent!.Parent!.Parent!.FullName;
     private static readonly string DataFolder = Path.Combine(ProjectRoot, "Data");
-    private static string UsersFile = Path.Combine(DataFolder, "users.json");
-    private static string MediaFile = Path.Combine(DataFolder, "media.json");
-    private static string LoansFile = Path.Combine(DataFolder, "loans.json");
+    private static string _usersFile = Path.Combine(DataFolder, "users.json");
+    private static string _mediaFile = Path.Combine(DataFolder, "media.json");
+    private static string _loansFile = Path.Combine(DataFolder, "loans.json");
 
     /// <summary>
     /// Ensures that Data directory exists
@@ -40,7 +40,7 @@ public static class Storage
         var json = JsonSerializer.Serialize(
             users,
             new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(UsersFile, json);
+        File.WriteAllText(_usersFile, json);
     }
 
     /// <summary>
@@ -53,7 +53,7 @@ public static class Storage
         
         var json = JsonSerializer.Serialize(
             media, new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(MediaFile, json);
+        File.WriteAllText(_mediaFile, json);
     }
     
     /// <summary>
@@ -66,7 +66,7 @@ public static class Storage
         
         var json = JsonSerializer.Serialize(
             loans, new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(LoansFile, json);
+        File.WriteAllText(_loansFile, json);
     }
     
     // Loading methods
@@ -77,10 +77,10 @@ public static class Storage
     /// <returns></returns>
     public static List<User> LoadUsers()
     {
-        if (!File.Exists(UsersFile))
+        if (!File.Exists(_usersFile))
             return new List<User>();
         
-        string json = File.ReadAllText(UsersFile);
+        string json = File.ReadAllText(_usersFile);
         
         return JsonSerializer.Deserialize<List<User>>(json) 
             ?? new List<User>();
@@ -92,10 +92,10 @@ public static class Storage
     /// <returns></returns>
     public static List<Media> LoadMedia()
     {
-        if (!File.Exists(MediaFile))
+        if (!File.Exists(_mediaFile))
             return new List<Media>();
         
-        string json = File.ReadAllText(MediaFile);
+        string json = File.ReadAllText(_mediaFile);
         
         return JsonSerializer.Deserialize<List<Media>>(json)
             ?? new List<Media>();
@@ -107,10 +107,10 @@ public static class Storage
     /// <returns></returns>
     public static List<Loan> LoadLoans()
     {
-        if (!File.Exists(LoansFile))
+        if (!File.Exists(_loansFile))
             return new List<Loan>();
         
-        string json = File.ReadAllText(LoansFile);
+        string json = File.ReadAllText(_loansFile);
         return JsonSerializer.Deserialize<List<Loan>>(json)
             ?? new List<Loan>();
     }
