@@ -21,13 +21,13 @@ Breaking down the task to find out exactly what it is asking for
 **Testing Phase**  
 * [ ] ~~All functions work as intended~~
 * [ ] ~~Validation where needed (inputs: name, email (must contain @))~~
-* [ ] Error handling
+* [ ] ~~Error handling~~
 * [ ] ~~Employee can add new media and new users (choose from menu)~~
 * [ ] ~~mediaId and userId - autogen and unique (using Guid)~~
 * [ ] ~~Check if IDs are supposed to renew at every runtime (they are not)~~
-* [ ] Properly implement LoanHistory
+* [ ] ~~Properly implement LoanHistory~~
 * [ ] Clean up warnings
-* [ ] Clean up business logic and remove any prints and such that only belong in MenuActions
+* [ ] ~~Clean up business logic and remove any prints and such that only belong in MenuActions~~
 
 **Steps**  
 1. [ ] ~~Create the basic framework and classes, make sure they work.~~
