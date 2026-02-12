@@ -1,0 +1,12 @@
+[
+  {
+    "$type": "book",
+    "NumberOfPages": 789,
+    "MediaId": "7408bde8-e0ce-4c73-acfe-957dbd193b5b",
+    "Title": "Head First C# Fourth Edition",
+    "Author": "Andrew Stellman and Jennifer Greene",
+    "YearPublished": 2008,
+    "IsBorrowed": true,
+    "LoanPeriodDays": 14
+  }
+]
