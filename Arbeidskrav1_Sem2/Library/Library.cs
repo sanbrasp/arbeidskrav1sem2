@@ -29,6 +29,11 @@ public class Library
             loan.User = UserRegistry
                 .FirstOrDefault(u => u.UserId == loan.UserId)
             ?? throw new Exception($"User not found for loan: {loan.LoanId}");
+            
+            // Reconnect media reference:
+            loan.Media = MediaRegistry
+                .FirstOrDefault(m => m.MediaId == loan.MediaId)
+                ?? throw new Exception($"Media not found for loan: {loan.LoanId}");
         }
     }
     
