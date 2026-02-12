@@ -1090,6 +1090,11 @@ Fortunately, it seemed that my default work-mode fits quite well with what the t
 
 I will keep practicing how to break the assignments down into nice, bite-sized parts.
 
+I could also have simplified my own workload if I had used Actions in the menu and calling the existing methods there.  
+However I did not learn this until Thursday evening, mere hours before handing in this assignment.  
+I have spent so much time writing this, figuring things out, implementing, and debugging, to just leave 
+it out of the project in the end.
+
 ---
 
 ### Which challenges did you face?
@@ -1140,7 +1145,14 @@ in my classes.
 The implementation of file saving was a hard nut to crack, and I had to ask for quite a lot of help to understand it.  
 It was a thorough process of "Why is this not working?", to reading up on the whys and hows, to then implementing it, and 
 then testing, and getting different errors every time, leading me to loop back to "why is this not working?" again.  
-I had a lot of fun while learning how to do this.
+I had a lot of fun while learning how to do this.  
+This has been the most time-consuming part of the assignment, and I am not sure I'd choose to do things like this  
+again with such a short time-limit (at least not when learning by doing).  
+The methods and searches for media ids, user ids and loan ids had to be fixed several times, and I had to add 
+extra fields in order to be able to match loans to the correct media and users.  
+At the time of writing this, everything seems to work after several restarts and testing.  
+_AI_ has been utilized a lot during debugging - for finding errors and finding out how to fix them, 
+and why fix would work (learning lessons, no copied code that I don't understand)
 
 * Syntax:  
 Of course, I ran into some of the most common problems: the stray }s and missing ;s.
@@ -1211,6 +1223,15 @@ author. It's also handy to be able to pull up the list of registered users both 
 for instance if you need a user's Guid or look up their email address and such).
 
 I have worked tirelessly on this assignment, and all in all I am pleased with the outcome.
+
+However, as previously mentioned, I would probably have not tried to implement file I/O if I had known how time-consuming 
+the debugging and tinkering would be. That being said, it was a very valuable learning lesson that will surely help me 
+later down the road.
+
+I feel like I have probably done a bit of over-thinking about this assignment, which led it to be quite overwhelming at times, 
+and my stubbornness is what kept me from dropping the entire file I/O.  
+I realize I have complicated things that I could have solved in an easier way, but regardless of that I have learned a lot, 
+and am looking forward to feedback on this assignment.
 
 ---
 
