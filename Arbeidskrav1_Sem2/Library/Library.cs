@@ -26,7 +26,7 @@ public class Library
         foreach (var loan in LoanRegistry.Where((l => l.ReturnDate == null)))
         {
             var actualUser = _userRegistry
-                .FirstOrDefault(u => u.UserID == loan.User.UserID);
+                .FirstOrDefault(u => u.UserId == loan.User.UserId);
             var actualMedia = _mediaRegistry
                 .FirstOrDefault(m => m.MediaId == loan.Media.MediaId);
             // Re-link user reference if found:
@@ -93,7 +93,7 @@ public class Library
                           $"User type: {type}\n" +
                           $"Name: '{newUser.Name}'\n" +
                           $"Email: '{newUser.Email}'\n" +
-                          $"User ID: {newUser.UserID}");
+                          $"User ID: {newUser.UserId}");
     }
 
     /// <summary>
@@ -105,7 +105,7 @@ public class Library
     public void BorrowMedia(string mediaId, string userId)
     {
         // Find the user:
-        User? user = _userRegistry.FirstOrDefault(u => u.UserID == userId);
+        User? user = _userRegistry.FirstOrDefault(u => u.UserId == userId);
         if (user == null)
         {
             Console.WriteLine("User not found.");
@@ -157,7 +157,7 @@ public class Library
     public void ReturnMedia(string mediaid, string userid)
     {
         // Find the user:
-        User? user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
+        User? user = _userRegistry.FirstOrDefault(u => u.UserId == userid);
         if (user == null)
         {
             Console.WriteLine("User not found.");
@@ -178,7 +178,7 @@ public class Library
         }
         // Find active loan:
         Loan? loan = _loanRegistry
-            .FirstOrDefault(l => l.User.UserID == user.UserID
+            .FirstOrDefault(l => l.User.UserId == user.UserId
                                  && l.Media.MediaId == media.MediaId
                                  && l.ReturnDate == null);
         if (loan == null)
@@ -244,7 +244,7 @@ public class Library
         Console.Clear();
         
         // Find user:
-        User? user = _userRegistry.FirstOrDefault(u => u.UserID == userid);
+        User? user = _userRegistry.FirstOrDefault(u => u.UserId == userid);
         if (user == null)
         {
             Console.WriteLine("User not found.");
@@ -259,7 +259,7 @@ public class Library
         
         // Find loan history for user:
         var loans = _loanRegistry
-            .Where(l => l.User.UserID == user.UserID)
+            .Where(l => l.User.UserId == user.UserId)
             .OrderBy(l => l.ReturnDate != null)
             .ThenByDescending(l => l.IsOverdue())
             .ThenBy(l=> l.ExpectedReturnDate)
@@ -313,7 +313,7 @@ public class Library
             Console.WriteLine($"Name: {u.Name}\n" +
                               $"Email: ({u.Email})\n" +
                               $"User type: {u.GetType().Name}\n" +
-                              $"User ID: {u.UserID}\n" +
+                              $"User ID: {u.UserId}\n" +
                               $"\n" +
                               $"-----------------------\n");
         }
