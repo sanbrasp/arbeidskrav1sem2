@@ -23,7 +23,7 @@ public class Library
         _loanRegistry = Storage.Storage.LoadLoans();
         
         // Fix references so the data loads correctly:
-        foreach (var loan in LoanRegistry.Where((l => l.ReturnDate == null)))
+        foreach (var loan in LoanRegistry)
         {
             var actualUser = _userRegistry
                 .FirstOrDefault(u => u.UserId == loan.User.UserId);
