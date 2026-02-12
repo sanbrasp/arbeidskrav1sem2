@@ -1009,6 +1009,11 @@ private string _mediaId;
 public string MediaId => _mediaId;
 ```
 
+**Namespace Warning**  
+There are some namespace warnings for files in Library directory and User directory.  
+I have chosen to ignore these, as they came about after a namespace collision where I renamed  
+the files belonging to the affected namespace. 
+
 ---
 
 [🏚️ Back to top](#table-of-contents)
