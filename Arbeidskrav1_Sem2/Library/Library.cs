@@ -46,6 +46,10 @@ public class Library
                 }
             }
         }
+        foreach (var user in UserRegistry)
+        {
+            user.RestoreBorrowedMediaReferences(_mediaRegistry);
+        }
     }
     
     /// <summary>
