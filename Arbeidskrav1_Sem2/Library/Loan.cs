@@ -6,10 +6,12 @@ namespace Arbeidskrav1_Sem2.LibraryAndMedia;
 public class Loan
 {
     [JsonInclude]
+    public string UserId { get; private set; }
+    [JsonInclude]
     public string LoanId { get; private set; } // Auto generated
-    [JsonInclude]
+    [JsonIgnore]
     public Media Media { get; internal set; }
-    [JsonInclude]
+    [JsonIgnore]
     public User User { get; internal set; }
     [JsonInclude]
     public DateTime LoanDate { get; private set; }
