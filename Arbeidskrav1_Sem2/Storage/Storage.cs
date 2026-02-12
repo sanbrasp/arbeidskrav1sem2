@@ -13,9 +13,9 @@ public static class Storage
     private static readonly string ProjectRoot =
         Directory.GetParent(AppContext.BaseDirectory)!.Parent!.Parent!.Parent!.FullName;
     private static readonly string DataFolder = Path.Combine(ProjectRoot, "Data");
-    private static string _usersFile = Path.Combine(DataFolder, "users.json");
-    private static string _mediaFile = Path.Combine(DataFolder, "media.json");
-    private static string _loansFile = Path.Combine(DataFolder, "loans.json");
+    private static readonly string _usersFile = Path.Combine(DataFolder, "users.json");
+    private static readonly string _mediaFile = Path.Combine(DataFolder, "media.json");
+    private static readonly string _loansFile = Path.Combine(DataFolder, "loans.json");
 
     /// <summary>
     /// Ensures that Data directory exists
