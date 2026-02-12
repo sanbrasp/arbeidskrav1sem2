@@ -7,6 +7,10 @@ namespace Arbeidskrav1_Sem2.UI;
 
 public static class MenuActions
 {
+    /// <summary>
+    /// Adds a pause where the user has time to read the console
+    /// and press Enter to go back to menu.
+    /// </summary>
     public static void Pause()
     {
         Console.WriteLine("\nPress Enter to return to the menu");
