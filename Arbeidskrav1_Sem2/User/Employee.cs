@@ -1,6 +1,4 @@
-﻿using Arbeidskrav1_Sem2.LibraryAndMedia;
-
-namespace Arbeidskrav1_Sem2.Users;
+﻿namespace Arbeidskrav1_Sem2.Users;
 
 public class Employee : User
 {
