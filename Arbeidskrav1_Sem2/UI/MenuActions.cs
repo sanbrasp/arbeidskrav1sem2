@@ -59,7 +59,7 @@ public static class MenuActions
         Media selectedMedia = availableMedia[mediaChoice];
 
         string mediaId = selectedMedia.MediaId;
-        string userId = selectedUser.UserID;
+        string userId = selectedUser.UserId;
         
         library.BorrowMedia(mediaId, userId);
 
@@ -85,7 +85,7 @@ public static class MenuActions
         int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
         User selectedUser = users[choice];
         
-        string userId = selectedUser.UserID;
+        string userId = selectedUser.UserId;
         
         library.ShowUserLoans(userId);
         
@@ -129,7 +129,7 @@ public static class MenuActions
         Media selectedMedia = borrowedMedia[mediaChoice - 1];
 
         string mediaId = selectedMedia.MediaId;
-        string userId = selectedUser.UserID;
+        string userId = selectedUser.UserId;
         
         library.ReturnMedia(mediaId, userId);
         
