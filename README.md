@@ -197,10 +197,9 @@ Arbeidskrav1_Sem2/
 | ```public int LoanPeriodDays```  | public getter and protected init. Media has subclasses where the LoanPeriodDays vary. + JSON Include |
 
 * Auto-generated unique ID using Guid
-* Encapsulated properties => no backing fields, private setters
+* Encapsulated properties ⇒ no backing fields, private setters
 * Abstraction => ShowInfo()
 * Borrow/Return state
-* Subclasses that inherit from Media
 * Input validation handled by [InputHelpers.cs](Arbeidskrav1_Sem2/Helpers/InputHelpers.cs)
 
 
@@ -292,15 +291,17 @@ public override string ShowInfo()
 
 - Using System.Text.Json.Serialization for saving to file, and loading.
 
-| Property/Field                                    | Encapsulation                                                                               |
-|---------------------------------------------------|---------------------------------------------------------------------------------------------|
-| ```public string UserID```                        | public getter. Auto generated ID (Guid) like in Media class, private setter for JsonInclude |
-| ```public string Name```                          | public getter, private setter for JsonInclude                                               |
-| ```public string Email```                         | public getter, private setter for JsonInclude                                               |
-| ```private readonly List<Media> _borrowedMedia``` | Exposed with IReadOnlyList.                                                                 |
+| Property/Field                                                     | Encapsulation                                                                               |
+|--------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| ```public string UserID```                                         | public getter. Auto generated ID (Guid) like in Media class, private setter for JsonInclude |
+| ```public string Name```                                           | public getter, private setter for JsonInclude                                               |
+| ```public string Email```                                          | public getter, private setter for JsonInclude                                               |
+| ```public List<string> BorrowedMediaIds```                         | public getter, privvate setter for JsonInclude                                              |
+| ```private readonly List<Media> _borrowedMedia```                  | Exposed with IReadOnlyList. Ignored by JsonInclude                                          |
+| ```public IReadOnlyList<Media> BorrowedMedia => _borrowedMedia```  | public IReadOnlyList                                                                        |
 
 * Auto-generated ID using Guid
-* Encapsualted Name and Email
+* Encapsulation allows get but not random set
 * Private list exposed as IReadOnlyList
 * Abstraction: CanBorrowMedia()
 * Methods: Borrow() and Return()
@@ -319,6 +320,7 @@ UserID is auto generated.
 - ```public abstract bool CanBorrowMedia()```
 - ```public void Borrow(Media media)``` - adds media to _borrowedMedia.
 - ```public void Return(Media media)``` - removes media from _borrowedMedia.
+- ```public void RestoreBorrowedMediaReferences``` -- restores references during Json loading
 
 
 ```csharp
@@ -415,6 +417,7 @@ _mediaRegistry,
 _userRegistry,  
 _loanRegistry  
 Loads any existing data from JSON files  
+Reconnects references after loading data from JSON files, calls User.RestoreBorrowedMediaReferences  
 
 
 **Methods**
@@ -568,9 +571,11 @@ The system handles the above.
 
 | Property/Field                           | Encapsulation                                                                           |
 |------------------------------------------|-----------------------------------------------------------------------------------------|
+| ```public string UserId```               | public getter, private setter, added for Json ID references                             |
+| ```public string MediaId```              | public getter, private setter, added for Json ID references                             |
 | ```public string LoanId```               | public getter, private setter for JsonInclude                                           |
-| ```public Media media```                 | public getter, internal setter to allow reference repair after Json Load                |
-| ```public User user```                   | reference to User objects, internal setter to allow reference repair after Json Load    |
+| ```public Media media```                 | public getter, internal setter, JsonIgnore                                              |
+| ```public User user```                   | reference to User objects, internal setter, JsonIgnore                                  |
 | ```public DateTime LoanDate```           | public get, private set for JsonInclude                                                 |
 | ```public DateTime ExpectedReturnDate``` | public get, private set for JsonInclude                                                 |
 | ```public DateTime? ReturnDate```        | public get, ? because there might not be a return date yet, private set for JsonInclude |
@@ -586,7 +591,16 @@ The system handles the above.
 Persistence with JSON.
 
 
-**Constructor**:  
+**Constructor**:
+
+```csharp
+public Loan()
+{
+    // no body, used by Json
+}
+```
+
+**Constructor**
 
 Paramteres: User user, Media media    
 Initializes  
