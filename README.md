@@ -992,12 +992,22 @@ All helpers use while loops to avoid the user being kicked back to menu for inva
 - InputHelpers handle input validation
 
 **Public getters, private/internal setters**  
-- I have chosen auto-properties with private/internal setters instead of traditional private backing fields
-- I have read up on why this still preserves encapsulation  
-- Field is effectively private - controlled mutation, Json serialization likes it
-- From what information I have found, this is idiomatic and modern, and should not put sensitive data at risk
-  I added this info to show that I know how to use both methods: oldschool private backing fields,  
-  and the more modern auto-properties that I eventually decided to go with.
+I chose auto-properties with private/internal setters instead of traditional private backing fields.  
+This was intentional based on several factors:  
+- Read up on how encapsulation is still preserved: private/internal setters prevent mutation while allowing 
+  controlled updates where allowed and during JSON deserialization.
+- Field is effectively private - only getter is exposed publicly, mutation is restricted by private/internal setter
+- I have read that this is idiomatic and modern, and should not put sensitive data at risk
+- Better compatibility with JSON serialization: System.Text.Json works naturally with auto-properties and private/internal
+  setters. Simplifies persistance and less error-prone.
+
+I am familiar with traditional backing fields, but chose auto-properties here because there is less boilerplate.  
+The assignment's encapsulation requirements should be met.
+```csharp
+// Example:
+private string _mediaId;
+public string MediaId => _mediaId;
+```
 
 ---
 
