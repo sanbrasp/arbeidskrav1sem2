@@ -31,7 +31,8 @@ Primarily AI was used to:
 - Generate quizzes to test my understanding and learning after every new feature implementation
 
 AI was not used to write this assignment.  
-It was used like a source for information, much like a book, a forum, a study group or a tutor.
+It was used like a source for information, much like a book, a forum, a study group or a tutor.  
+I always attempted to solve any issues myself before turning to AI.
 
 The goal was learning - not code-copying.
 
@@ -69,7 +70,12 @@ I provided my own code after attempting to solve problems myself.
 During assistance I asked for explanations for everything that was unclear to me.  
 AI did not write the code in the final result - however, some is reused (manually typed) after reviewing, getting a
 learning lesson out of it, understanding it, and implementing it.  
-This helped me understand what I had to fix, why, and how.
+This helped me understand what I had to fix, why, and how.  
+
+I would not have been able to solve the JSON file I/O issues without AI assistance, so it must be well 
+documented that AI was used actively during the debugging and fixing process.  
+Regardless of that, all code is written manually, and any bugfixes or suggestions have been explained and understood 
+before implementation.
 
 ---
 
