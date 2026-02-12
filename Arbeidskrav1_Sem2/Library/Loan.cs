@@ -21,8 +21,13 @@ public class Loan
     public DateTime ExpectedReturnDate { get; private set; }
     [JsonInclude]
     public DateTime? ReturnDate { get; private set; }
+
+    public Loan()
+    {
+        // no body, just for constructor
+    }
     
-    public Loan(User user, Media media)
+    internal Loan(User user, Media media)
     { 
         LoanId = Guid.NewGuid().ToString();
         this.User = user;
