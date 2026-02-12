@@ -25,26 +25,10 @@ public class Library
         // Fix references so the data loads correctly:
         foreach (var loan in LoanRegistry)
         {
-            var actualUser = _userRegistry
-                .FirstOrDefault(u => u.UserId == loan.User.UserId);
-            var actualMedia = _mediaRegistry
-                .FirstOrDefault(m => m.MediaId == loan.Media.MediaId);
-            // Re-link user reference if found:
-            if (actualUser is not null)
-            {
-                loan.User = actualUser;
-            }
-            // Re-link media reference, restore status, if found:
-            if (actualMedia is not null)
-            {
-                loan.Media = actualMedia;
-                actualMedia.MarkAsBorrowed();
-                
-                if (actualUser is not null && !actualUser.BorrowedMedia.Contains(actualMedia))
-                {
-                    actualUser.Borrow(actualMedia);
-                }
-            }
+            // Reconnect user reference:
+            loan.User = UserRegistry
+                .FirstOrDefault(u => u.UserId == loan.UserId)
+            ?? throw new Exception($"User not found for loan: {loan.LoanId}");
         }
     }
     
