@@ -34,6 +34,17 @@ public class Library
             loan.Media = MediaRegistry
                 .FirstOrDefault(m => m.MediaId == loan.MediaId)
                 ?? throw new Exception($"Media not found for loan: {loan.LoanId}");
+            
+            // Restore borrow status for active loans:
+            if (loan.ReturnDate == null)
+            {
+                loan.Media.MarkAsBorrowed();
+
+                if (!loan.User.BorrowedMedia.Contains(loan.Media))
+                {
+                    loan.User.Borrow(loan.Media);
+                }
+            }
         }
     }
     
