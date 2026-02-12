@@ -14,10 +14,10 @@ public abstract class User
     public string Name { get; private set; }
     [JsonInclude]
     public string Email { get; private set; }
-    [JsonInclude]
+    [JsonInclude] // Stored in JSON: Only IDs of borrowed media:
     public List<string> BorrowedMediaIds { get; private set; } = new();
     
-    [JsonIgnore]
+    [JsonIgnore] // Runtime-only actual Media references
     private readonly List<Media> _borrowedMedia = new();
     [JsonIgnore]
     public IReadOnlyList<Media> BorrowedMedia => _borrowedMedia;
@@ -42,7 +42,10 @@ public abstract class User
     /// </summary>
     public void Borrow(Media media)
     {
-        _borrowedMedia.Add(media);
+        if (!_borrowedMedia.Contains(media))
+            _borrowedMedia.Add(media);
+        if (!BorrowedMediaIds.Contains(media.MediaId))
+            BorrowedMediaIds.Add(media.MediaId);
     }
 
     /// <summary>
