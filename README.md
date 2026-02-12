@@ -894,9 +894,11 @@ Static utility class that handles file I/O to JSON
 |---------------------------------------------------|----------------------------------------------------------------|
 | private static readonly string ProjectRoot = .... | Root folder, resolved by walking up from the runtime directory |
 | private static readonly string DataFolder = ....  | Absolute path to the Data directory in the project             |
-| private static string _usersFile                  | Full path to users.json                                        |
-| private static string _mediaFile                  | Full path to media.json                                        |
-| private static string _loansFile                  | Full path to loans.json                                        |
+| private static readonly string _usersFile         | Full path to users.json                                        |
+| private static readonly string _mediaFile         | Full path to media.json                                        |
+| private static readonly string _loansFile         | Full path to loans.json                                        |
+
+Readonly as these should not be changed for this specific project.
 
 No constructor, static class not to be instantiated.
 
@@ -916,9 +918,9 @@ public static class Storage
     private static readonly string ProjectRoot =
         Directory.GetParent(AppContext.BaseDirectory)!.Parent!.Parent!.Parent!.FullName;
     private static readonly string DataFolder = Path.Combine(ProjectRoot, "Data");
-    private static string _usersFile = Path.Combine(DataFolder, "users.json");
-    private static string _mediaFile = Path.Combine(DataFolder, "media.json");
-    private static string _loansFile = Path.Combine(DataFolder, "loans.json");
+    private static readonly string _usersFile = Path.Combine(DataFolder, "users.json");
+    private static readonly string _mediaFile = Path.Combine(DataFolder, "media.json");
+    private static readonly string _loansFile = Path.Combine(DataFolder, "loans.json");
 }
 ```
 
