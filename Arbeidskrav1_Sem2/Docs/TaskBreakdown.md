@@ -18,7 +18,6 @@ Breaking down the task to find out exactly what it is asking for
 ---
 
 ## To do
-**Testing Phase**  
 * [ ] ~~All functions work as intended~~
 * [ ] ~~Validation where needed (inputs: name, email (must contain @))~~
 * [ ] ~~Error handling~~
@@ -26,14 +25,27 @@ Breaking down the task to find out exactly what it is asking for
 * [ ] ~~mediaId and userId - autogen and unique (using Guid)~~
 * [ ] ~~Check if IDs are supposed to renew at every runtime (they are not)~~
 * [ ] ~~Properly implement LoanHistory~~
-* [ ] Clean up warnings
 * [ ] ~~Clean up business logic and remove any prints and such that only belong in MenuActions~~
+* [ ] ~~Check if Guid is ok to use~~
+* [ ] ~~Make Loan create loan object when loaning out media~~
+* [ ] ~~Actually save data to LoanRegistry~~
+* [ ] ~~ReturnDate must update! Must also log~~
+* [ ] ~~DueDate not shown in UserLoans~~
+* [ ] ~~Doesn't check IsOverdue anywhere, fix!~~
+* [ ] ~~BorrowMedia should use CanBorrowMedia!~~
+* [ ] ~~ShowAvailableMedia isn't using ShowInfo - fix!~~
+* [ ] ~~ShowUserLoans is not using Loan objects. Fix.~~
+* [ ] ~~ShowUserLoans is missing duedate~~
+* [ ] ~~ReturnMedia is not acting like it is supposed to - does not update returndate and LoanHistory~~
+* [ ] ~~LoanHistory file I/O - always empty because nothing is ever added, FIX!~~
+* [ ] ~~Make LoanRegistry work properly with json loading!~~
 
 **Steps**  
 1. [ ] ~~Create the basic framework and classes, make sure they work.~~
 2. [ ] ~~Implement more functionality (while loop - exit, counters)~~
 3. [ ] ~~Add features (menu system)~~
-4. [ ] Add final touches (remove unused directives, refine prints, etc)
-5. [ ] Finalize documentation (Readme, AIUse)
-5. [ ] Final check
+4. [ ] ~~Add final touches (remove unused directives, refine prints, etc)~~
+5. [ ] ~~Clean up warnings: some have been left ignored~~
+6. [ ] Finalize documentation (Readme, AIUse)
+7. [ ] Final check
 
