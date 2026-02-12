@@ -14,8 +14,10 @@ public abstract class User
     public string Name { get; private set; }
     [JsonInclude]
     public string Email { get; private set; }
-    
     [JsonInclude]
+    public List<string> BorrowedMediaIds { get; private set; } = new();
+    
+    [JsonIgnore]
     private readonly List<Media> _borrowedMedia = new();
     [JsonIgnore]
     public IReadOnlyList<Media> BorrowedMedia => _borrowedMedia;
