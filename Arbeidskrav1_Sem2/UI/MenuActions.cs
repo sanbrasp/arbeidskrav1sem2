@@ -247,7 +247,6 @@ public static class MenuActions
         Console.WriteLine("== Are you a Member or an Employee? ==");
         Console.WriteLine("1. Member");
         Console.WriteLine("2. Employee");
-        Console.Write("Choice: ");
         int actorChoice = InputHelpers.ReadMenuChoice("Choice: ", 1, 2);
         
         // If the actor is Member, do not allow to progress
