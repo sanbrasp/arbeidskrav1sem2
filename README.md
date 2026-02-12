@@ -65,12 +65,13 @@ The system allows the following:
 # Acknowledgements
 AI has been used as a learning tool during this project.  
 It is documented in a separate file found here: [AIUse.md](AIUse.md)  
+_(markdown links in this document may not work if you are using Rider_)  
 Used mostly for conceptual conversations, explanations of concepts, but also for  
-help with some of the code (setup, how to, resources, crash courses).  
+help with some of the code (setup, how to, resources, debugging, crash courses).  
 
 While AI has been used, it has been used responsibly, and when asking for help during challenging  
 parts of the assignment, the AI has been instructed to explain any suggestions to a degree where the  
-author of this project has understood why and how.  
+author of this project has understood "why" and "how".  
 It has also been asked to produce 10-15 question quizzes after every new feature implemented to make sure  
 learning had happened and stuck around.  
 
