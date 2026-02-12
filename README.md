@@ -34,6 +34,7 @@ Sandra N. Brattli-Aspvik
         - [Employee](#employee)
       - [Storage](#storage)
       - [Input Helpers](#input-helpers)
+      - [Enums](#enum)
 - [Design Decisions](#design-decisions)
 - [Reflections](#reflections)
 - [Summary](#summary)
@@ -981,6 +982,27 @@ All helpers use while loops to avoid the user being kicked back to menu for inva
         }
     }
 ```
+
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
+
+## Enum
+I chose to use an enum for UserType during this assignment.
+
+```csharp
+namespace Arbeidskrav1_Sem2.Enums;
+
+public enum UserType
+{
+    Member,
+    Employee
+}
+```
+
+It is fairly self-explanatory, so I don't have much info to add.
 
 ---
 
