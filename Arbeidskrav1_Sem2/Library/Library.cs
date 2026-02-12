@@ -32,8 +32,8 @@ public class Library
             
             // Reconnect media reference:
             loan.Media = MediaRegistry
-                .FirstOrDefault(m => m.MediaId == loan.MediaId)
-                ?? throw new Exception($"Media not found for loan: {loan.LoanId}");
+                 .FirstOrDefault(m => m.MediaId == loan.MediaId)
+             ?? throw new Exception($"Media not found for loan: {loan.LoanId}");
             
             // Restore borrow status for active loans:
             if (loan.ReturnDate == null)
