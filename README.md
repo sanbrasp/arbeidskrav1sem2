@@ -1228,10 +1228,10 @@ However, as previously mentioned, I would probably have not tried to implement f
 the debugging and tinkering would be. That being said, it was a very valuable learning lesson that will surely help me 
 later down the road.
 
-I feel like I have probably done a bit of over-thinking about this assignment, which led it to be quite overwhelming at times, 
+I fear that I have probably done a bit of over-thinking about this assignment, which led it to be quite overwhelming at times, 
 and my stubbornness is what kept me from dropping the entire file I/O.  
 I realize I have complicated things that I could have solved in an easier way, but regardless of that I have learned a lot, 
-and am looking forward to feedback on this assignment.
+and I am looking forward to feedback on this assignment.
 
 ---
 
