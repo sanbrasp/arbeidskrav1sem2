@@ -15,7 +15,9 @@ public abstract class User
     [JsonInclude]
     public string Email { get; private set; }
     
+    [JsonInclude]
     private readonly List<Media> _borrowedMedia = new();
+    [JsonIgnore]
     public IReadOnlyList<Media> BorrowedMedia => _borrowedMedia;
     
     protected User(string name, string email)
