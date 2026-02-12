@@ -1,6 +1,4 @@
-﻿using Arbeidskrav1_Sem2.Enums;
-using Arbeidskrav1_Sem2.Users;
-using Arbeidskrav1_Sem2.Helpers;
+﻿using Arbeidskrav1_Sem2.Users;
 using Arbeidskrav1_Sem2.UI;
 using Arbeidskrav1_Sem2.LibraryAndMedia;
 using System.Globalization;
