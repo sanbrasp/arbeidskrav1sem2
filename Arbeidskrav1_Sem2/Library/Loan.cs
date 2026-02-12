@@ -8,6 +8,8 @@ public class Loan
     [JsonInclude]
     public string UserId { get; private set; }
     [JsonInclude]
+    public string MediaId { get; private set; }
+    [JsonInclude]
     public string LoanId { get; private set; } // Auto generated
     [JsonIgnore]
     public Media Media { get; internal set; }
@@ -25,6 +27,8 @@ public class Loan
         LoanId = Guid.NewGuid().ToString();
         this.User = user;
         this.Media = media;
+        UserId = user.UserId;
+        MediaId = media.MediaId;
         LoanDate = DateTime.Now;
         ExpectedReturnDate = LoanDate.AddDays(media.LoanPeriodDays);
     }
