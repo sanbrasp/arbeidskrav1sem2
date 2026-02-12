@@ -1,0 +1,22 @@
+[
+  {
+    "$type": "book",
+    "NumberOfPages": 789,
+    "MediaId": "4a2a64ea-cc7b-4c93-b6bb-ea476fb3dc9e",
+    "Title": "Head First C# - 4th Edition",
+    "Author": "Andrew Stellman, Jennifer Greene",
+    "YearPublished": 2024,
+    "IsBorrowed": false,
+    "LoanPeriodDays": 14
+  },
+  {
+    "$type": "book",
+    "NumberOfPages": 864,
+    "MediaId": "7e658557-b10d-4819-ac42-a7ed5b04c64d",
+    "Title": "C# 10.0 All-in-One For Dummies",
+    "Author": "John Paul Mueller",
+    "YearPublished": 2022,
+    "IsBorrowed": false,
+    "LoanPeriodDays": 14
+  }
+]

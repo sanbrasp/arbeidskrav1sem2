@@ -1,0 +1,9 @@
+[
+  {
+    "$type": "member",
+    "UserId": "043d26f0-b482-4bb9-af91-fa5f82caeeda",
+    "Name": "Bob Bobbinson",
+    "Email": "bob@member.com",
+    "BorrowedMediaIds": []
+  }
+]

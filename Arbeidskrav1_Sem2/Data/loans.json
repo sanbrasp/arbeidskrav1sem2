@@ -1,0 +1,26 @@
+[
+  {
+    "UserId": "043d26f0-b482-4bb9-af91-fa5f82caeeda",
+    "MediaId": "4a2a64ea-cc7b-4c93-b6bb-ea476fb3dc9e",
+    "LoanId": "ae5d11c5-f770-4467-8bb0-305bfacc27c9",
+    "LoanDate": "2026-02-12T22:32:46.7308527+01:00",
+    "ExpectedReturnDate": "2026-02-26T22:32:46.7308527+01:00",
+    "ReturnDate": "2026-02-12T22:33:11.3592005+01:00"
+  },
+  {
+    "UserId": "043d26f0-b482-4bb9-af91-fa5f82caeeda",
+    "MediaId": "4a2a64ea-cc7b-4c93-b6bb-ea476fb3dc9e",
+    "LoanId": "778efd9e-cde3-4d51-8995-e478fc2b084b",
+    "LoanDate": "2026-02-12T22:34:44.3979613+01:00",
+    "ExpectedReturnDate": "2026-02-26T22:34:44.3979613+01:00",
+    "ReturnDate": "2026-02-12T22:35:10.2270969+01:00"
+  },
+  {
+    "UserId": "043d26f0-b482-4bb9-af91-fa5f82caeeda",
+    "MediaId": "7e658557-b10d-4819-ac42-a7ed5b04c64d",
+    "LoanId": "873a9c34-c7da-4642-b155-cccfe1a0eb80",
+    "LoanDate": "2026-02-12T22:34:48.4993985+01:00",
+    "ExpectedReturnDate": "2026-02-26T22:34:48.4993985+01:00",
+    "ReturnDate": "2026-02-12T22:35:32.4243081+01:00"
+  }
+]
