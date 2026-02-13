@@ -1041,11 +1041,11 @@ public static class MenuActions
 
 **Example: BorrowMediaMenu**  
 Parameters:  
-Library library (Created in Program.cs before the menu)
+- Library library (Created in Program.cs before the menu)
 ```csharp
 public static void BorrowMediaMenu(Library library)
 ```
-Loops through UserRegistry to find all registered users. They are displayed with this:
+- Loops through UserRegistry to find all registered users. They are displayed with this:
 ```csharp
 var users = library.UserRegistry;
 for (int i = 0; i < users.Count; i++)
@@ -1053,14 +1053,14 @@ for (int i = 0; i < users.Count; i++)
             Console.WriteLine($"{i + 1}. {users[i].Name} ({users[i].GetType().Name})");
         }
 ```
-The program then reads the choice input from the user:
+- The program then reads the choice input from the user:
 ```csharp
 int choice = InputHelpers.ReadMenuChoice("== Choose user: ==\n", 1, users.Count);
 ```
-The choice is validated by the helper method ReadMenuChoice.
+- The choice is validated by the helper method ReadMenuChoice.
 
-It then finds all available media, where !IsBorrowed using .ToList so we can do a Count.  
-Validates if availableMedia.Count == 0
+- It then finds all available media, where !IsBorrowed using .ToList so we can do a Count.  
+- Validates if availableMedia.Count == 0
 ```csharp
 Console.WriteLine("== Media Available To Borrow ==");
         if (availableMedia.Count == 0)
@@ -1069,14 +1069,21 @@ Console.WriteLine("== Media Available To Borrow ==");
             Pause();
             return;
 ```
-It then loops through the available media and prints title and type.
+- It then loops through the available media and prints title and type.
 ```csharp
 for (int i = 0; i < availableMedia.Count; i++)
         {
             Console.WriteLine($"{i + 1}. {availableMedia[i].Title} ({availableMedia[i].GetType().Name})");
         }
 ```
-A variable is created for mediaChoice, and 
+- A variable is created for mediaChoice, and validated with helper method ReadMenuChoice.
+
+- Creates a string for ```mediaId``` and ```userId``` to satisfy Library.BorrowMedia's parameter requirements.  
+
+Calls library.BorrowMedia(mediaId, userId) using the object "library".
+
+Trying to use helper methods where useful, however I might have forgotten to use them in some places during  
+the writing of this assignment.
 
 ---
 
