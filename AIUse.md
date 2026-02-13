@@ -29,6 +29,7 @@ Primarily AI was used to:
 - Get help breaking down complex problems
 - Reality check (get feedback) on my code
 - Generate quizzes to test my understanding and learning after every new feature implementation
+- Language suggestions: academic phrasing, alternative phrasing, translations of assignment texts.
 
 AI was not used to write this assignment.  
 It was used like a source for information, much like a book, a forum, a study group or a tutor.  
