@@ -1,3 +1,9 @@
+# My first changelog
+I just wanted to see what it was about - these are just ALL of my commits in one file.  
+At a later point when I get used to working with changelogs I will make sure they look better.
+
+## Changelog (Commits)
+
 - Added note about language suggestion from AI: phrasing, translations, etc
 - Finished README.md??
 - Finished README.md
