@@ -11,11 +11,25 @@ public class Library
     private readonly List<User> _userRegistry;
     private readonly List<Loan> _loanRegistry;
 
+    /// <summary>
+    /// Gets the list of all media registered in the library.
+    /// </summary>
     public IReadOnlyList<Media> MediaRegistry => _mediaRegistry;
+    /// <summary>
+    /// Gets the list of all users registered in the library.
+    /// </summary>
     public IReadOnlyList<User> UserRegistry => _userRegistry;
+    /// <summary>
+    /// Gets the list of all loan records in the library.
+    /// </summary>
     public IReadOnlyList<Loan> LoanRegistry => _loanRegistry;
 
     // Added constructor for implementation of file I/O:
+    /// <summary>
+    /// Initializes the library by loading users, media and loans from JSON files
+    /// and restoring all object references.
+    /// </summary>
+    /// <exception cref="Exception"></exception>
     public Library()
     {
         _mediaRegistry = Storage.Storage.LoadMedia();
