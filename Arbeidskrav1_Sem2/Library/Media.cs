@@ -9,17 +9,35 @@ namespace Arbeidskrav1_Sem2.LibraryAndMedia;
 
 public abstract class Media
 {
-    // Properties
+    /// <summary>
+    /// Unique identifier for media item.
+    /// </summary>
     [JsonInclude]
     public string MediaId { get; private set; }
+    /// <summary>
+    /// Title of the media.
+    /// </summary>
     [JsonInclude]
     public string Title { get; private set; }
+    /// <summary>
+    /// Author or creator of the media.
+    /// </summary>
     [JsonInclude]
     public string Author { get; private set; } // Added because media should have an author
+    /// <summary>
+    /// The year the media was published (i.e., 1999).
+    /// </summary>
     [JsonInclude]
     public int YearPublished { get; private set; }
+    /// <summary>
+    /// Indicates whether media is curently borrowed.
+    /// </summary>
     [JsonInclude]
     public bool IsBorrowed { get; private set; }
+    /// <summary>
+    /// Number of days the media is available to be
+    /// borrowed. Set by subclasses.
+    /// </summary>
     [JsonInclude]
     public int LoanPeriodDays { get; protected init; }
     
