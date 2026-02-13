@@ -4,7 +4,7 @@ public static class InputHelpers
 {
     /// <summary>
     /// Reads and TryParses positive
-    /// int inputs
+    /// int inputs.
     /// </summary>
     /// <param name="prompt"></param>
     /// <returns></returns>
