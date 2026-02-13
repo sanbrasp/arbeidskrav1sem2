@@ -35,6 +35,7 @@ Sandra N. Brattli-Aspvik
       - [Storage](#storage)
       - [Input Helpers](#input-helpers)
       - [Enums](#enum)
+      - [MenuActions](#menu-actions)
 - [Design Decisions](#design-decisions)
 - [Reflections](#reflections)
 - [Summary](#summary)
@@ -1003,6 +1004,66 @@ public enum UserType
 ```
 
 It is fairly self-explanatory, so I don't have much info to add.
+
+---
+
+[🏚️ Back to top](#table-of-contents)
+
+---
+
+## Menu Actions
+The system that handles menu actions.
+
+```csharp
+/// <summary>
+/// Static class holding methods for
+/// menu actions.
+/// </summary>
+public static class MenuActions
+```
+
+**Methods**  
+- ```public static void Pause()``` - Adds a pause after execution, allowing user to read before pressing enter to go back
+- ```public static void BorrowMediaMenu``` - Handles implementation of backend logic for use in menu
+- ```public static void ShowUserLoansMenu``` - Handles implementation of backend logic for use in menu
+- ```public static void ReturnMediaMenu``` - Handles implementation of backend logic for use in menu
+- ```public static void AddNewMediaMenu``` - Handles implementation of backend logic for use in menu
+- ```private static (string title, string author, int yearpublished) GetCommonFields()``` - Helper tuple to get common
+  fields for all media types, reducing typing
+- ```AddNewUserMenu``` - Handles implementation of backend logic for use in menu
+
+**Extra helpers using GetCommonMediaFields and creating Media objects**    
+- ```private static Book CreateBook()``` - Creates a new Book
+- ```private static AudioBook CreateAudioBook()``` - Creates a new AudioBook
+- ```private static EBook CreateEBook()``` - Creates a new EBook
+- ```private static Journal CreateJournal()``` - Creates a new Journal
+
+
+**Example: BorrowMediaMenu**  
+Parameters:  
+Library library (Created in Program.cs before the menu)
+```csharp
+public static void BorrowMediaMenu(Library library)
+```
+Loops through UserRegistry to find all registered users. They are displayed with this:
+```csharp
+var users = library.UserRegistry;
+for (int i = 0; i < users.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {users[i].Name} ({users[i].GetType().Name})");
+        }
+```
+The program then reads the choice input from the user:
+```csharp
+int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
+
+        if (choice < 0 || choice >= users.Count)
+        {
+            Console.WriteLine("Invalid choice. Try again.");
+            return;
+        }
+```
+
 
 ---
 
