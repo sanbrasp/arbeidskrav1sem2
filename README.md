@@ -1085,6 +1085,29 @@ Calls library.BorrowMedia(mediaId, userId) using the object "library".
 Trying to use helper methods where useful, however I might have forgotten to use them in some places during  
 the writing of this assignment.
 
+
+**Exmaple: CreateBook()**  
+```csharp
+private static Book CreateBook()
+    {
+        // Collects metadata required by all media types:
+        var (title, author, yearpublished) = GetCommonMediaFields();
+        
+        // Prompts the user for number of pages (property unique to Book class)
+        // Uses InputHelpers.ReadInt to validate page input:
+        int pages = InputHelpers.ReadInt("Enter number of pages: ");
+        
+        // Constructs and returns an initialized Book object:
+        return new Book(title, author, pages, yearpublished);
+    }
+```
+
+* Object creation is intentionally isolated
+* UI gathers data and input, domain model does not
+* Reusability because common fields are handled in a shared helper
+* Handles subclass specific properties (Like number of pages for Book)
+
+
 ---
 
 [🏚️ Back to top](#table-of-contents)
