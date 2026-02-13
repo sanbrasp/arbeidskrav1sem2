@@ -39,12 +39,6 @@ public static class MenuActions
         }
 
         int choice = InputHelpers.ReadMenuChoice("== Choose user: ==\n", 1, users.Count);
-
-        // if (choice < 0 || choice >= users.Count)
-        // {
-        //     Console.WriteLine("Invalid choice. Try again.");
-        //     return;
-        // }
         
         User selectedUser = users[choice - 1];
 
@@ -64,8 +58,9 @@ public static class MenuActions
         {
             Console.WriteLine($"{i + 1}. {availableMedia[i].Title} ({availableMedia[i].GetType().Name})");
         }
-        int mediaChoice = InputHelpers.ReadInt("== Choose media: ==\n") - 1;
-        Media selectedMedia = availableMedia[mediaChoice];
+        
+        int mediaChoice = InputHelpers.ReadMenuChoice("== Choose media: ==\n", 1, availableMedia.Count);
+        Media selectedMedia = availableMedia[mediaChoice -1];
 
         string mediaId = selectedMedia.MediaId;
         string userId = selectedUser.UserId;
