@@ -39,6 +39,7 @@ Breaking down the task to find out exactly what it is asking for
 * [ ] ~~ReturnMedia is not acting like it is supposed to - does not update returndate and LoanHistory~~
 * [ ] ~~LoanHistory file I/O - always empty because nothing is ever added, FIX!~~
 * [ ] ~~Make LoanRegistry work properly with json loading!~~
+* [ ] ~~Add ALL the XMLs~~
 
 **Steps**  
 1. [ ] ~~Create the basic framework and classes, make sure they work.~~
@@ -46,6 +47,6 @@ Breaking down the task to find out exactly what it is asking for
 3. [ ] ~~Add features (menu system)~~
 4. [ ] ~~Add final touches (remove unused directives, refine prints, etc)~~
 5. [ ] ~~Clean up warnings: some have been left ignored~~
-6. [ ] Finalize documentation (Readme, AIUse)
-7. [ ] Final check
+6. [ ] ~~Finalize documentation (Readme, AIUse)~~
+7. [ ] ~~Final check. Everything seems to work perfectly!~~
 
