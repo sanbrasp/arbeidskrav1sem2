@@ -30,9 +30,9 @@ public static class Storage
     // Saving methods
 
     /// <summary>
-    /// Save data to UserFile
+    /// Saves all registered users to users.json file
     /// </summary>
-    /// <param name="users"></param>
+    /// <param name="users">List of users to serialize</param>
     public static void SaveUsers(IReadOnlyList<User> users)
     {
         EnsureDataFolder();
@@ -44,9 +44,9 @@ public static class Storage
     }
 
     /// <summary>
-    /// Save data to MediaFile
+    /// Saves all registered media to media.json file
     /// </summary>
-    /// <param name="media"></param>
+    /// <param name="media">List of media to serialize</param>
     public static void SaveMedia(IReadOnlyList<Media> media)
     {
         EnsureDataFolder();
@@ -57,9 +57,9 @@ public static class Storage
     }
     
     /// <summary>
-    /// Save data to LoansFile
+    /// Save all registered loans to loans.json file
     /// </summary>
-    /// <param name="loans"></param>
+    /// <param name="loans">List of loan records to serialize</param>
     public static void SaveLoans(IReadOnlyList<Loan> loans)
     {
         EnsureDataFolder();
@@ -69,7 +69,10 @@ public static class Storage
         File.WriteAllText(_loansFile, json);
     }
     
+    
+    //=====================
     // Loading methods
+    //=====================
 
     /// <summary>
     /// Load UserFile
