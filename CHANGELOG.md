@@ -1,0 +1,278 @@
+- Added note about language suggestion from AI: phrasing, translations, etc
+- Finished README.md??
+- Finished README.md
+- Updated README.md
+- Added helper method for menu choice and validation in BorrowMediaMenu as well.
+- Updated readme with the missing MenuActions class!! How could I forget??
+- Added XML to class.
+- Removed json test files.
+- Finished TaskBreakdown.md
+- Finished UserType.cs4
+- Finished InputHelpers.cs
+- Finished AudioBook.cs
+- Finished Book.cs
+- Finished EBook.cs
+- Finished Journal.cs
+- Finished Library.cs
+- Finished Loan.cs
+- Finished Media.cs
+- Finished Storage.cs
+- Finished MenuActions.cs
+- Finished Employee.cs
+- Finsihed Member.cs
+- Finished User.cs
+- Finished TaskBreakdown.md
+- Fixed comment
+- Finished AIUse.md
+- Edited README.md
+- Updated README.md
+- Updated README.md
+- udpated README.md
+- removed unused directives
+- changed comment
+- possibly functional json
+- new jsons.....
+- removed broken jsons......
+- added bodyless public constructor for JSON serialization
+- hopefully healthy jsons
+- removed broken jsons - again!
+- Added foreach to constructor to restore user's borrowedmedia list after restart.
+- Added method to restore borrowed media
+- Added comments. Changed logic for User.Borrow().
+- Added list of borrowedmedia to jsoninclude, ignore the rest of the lists
+- Test jsons.
+- Changed to JsonInclude for List, and JsonIgnore for IReadOnlyList.
+- Removed broken jsons
+- Removed dupe choice comment
+- Rider is being stupid and telling me I have unpaired ""s
+- Restore media to user's borrowedmedia list.
+- Added logic to reconnect media reference.
+- Changing logic: reconnect user reference.
+- Added field for MediaId and added UserId and MediaId to constructor
+- changed find logic for restoring references, removed where clause
+- identical
+- udpated readme, removed namespace warning because I fixed it
+- Identical, commit to be sure
+- Contents are identical but still showed up in changes so i will commit
+- Ignore reference to real objects, JsonIgnore, added UserId because the logic fails after restart and mismatches ids
+- Added notes about namespace warning
+- Updated README.md. Getting close to the finish-line!
+- Updated readme with readonly added to Storage class field/prop info.
+- Set to readonly as no need to be changed.
+- Updating readme with info about Storage class. Added info about decision to go with auto-properties instead of traditional private backing fields
+- Name change because private
+- Removed unused directives
+- Naming convention change
+- Naming convention change
+- Edited readme to reflect that file links might not work with rider
+- Marked off some finished points
+- Fixed naming from UserID to UserId
+- Updated AIUse.md - needs proof-reading
+- Updated README.md - needs proof-reading
+- Added private setters to properties because for some reason I forgot
+- Updated README.md quite a lot - fixed changes
+- Changed menu option to show that we are getting user's loan HISTORY and not just user's current loans.
+- Not really a change, just used the public IReadOnlyList propery instead.
+- Possibly functional jsons that load the correct data and such??
+- Crossed off some things! YAY!
+- Name changes caused by renaming MediaID to MediaId
+- Changed method logic to look better (Alt Enter, intellij)
+- Used ALT Enter to make the method logic look nicer (IntelliJ)
+- Changed name MediaID to MediaId to follow naming conventions.
+- Possibly finally fixed logic flaw that led me to think loan history was not loaded - changed search logic to base on userID instead of object references in Show User Loans (change this to Loan history!)!! Changed search logic for finding loans with returndate == null.
+- More sad json errors sigh...
+- Added more helpers. Added validation to helpers. Rewritten some for the assignment.
+- Changed Month from string to int because it made more sense to me to choose between 1 and 12 for months.
+- Added more logic - using helpers that handle validation and loops until input is valid, ++
+- Removed bad json files
+- Updated README.md
+- Updated AIUse.md
+- Json files with guids that are actually correct
+- Fixed find logic for loanID in ReturnMedia.
+- Added more to my to do list
+- Updated README.md - NOT finished
+- Json files that actually work
+- Fixed references to the existing data in the Json files to have them load properly to be used after restarting the program. Fixed mistake where I forgot to actually add anything to _loanRegistry so it was always empty. Fixed logic for ReturnMedia so it looks up the history and not the user's list. Added missing returns. Fixed ShowUserLoans so that it looks up and checks userids and mediaids to connect them - also added sorting to the list.
+- Added JsonInclude in order to be able to properly load the correct data from the Json files.
+- Fixed project structure
+- Renamed a directory, added a link to README.md in the project root
+- Added info for easy access to the README.md
+- edited
+- Added license
+- Removed unused directive
+- Fixed the stupid XML doc that didn't understand it belonged to the function underneath it...
+- Updated README.md. Fixed Table of Contents indentation.
+- Added license since the project will be made public once graded
+- Updated json during loans and returns.
+- Fixed the logic in MenuActions.BorrowMediaMenu so that only the available media shows up during the process.
+- Removed unnecessary comments
+- Removed unused interfaces
+- Updated README.md with project structure
+- Added one more thing that needs to be done.
+- Tested that empty user cannot be added.
+- Removed empty user, should not have been possible, should not be possible now.
+- Added more sources
+- Updated README.md
+- Updated with more things that needs to be done
+- Lined through the things I've completed, moved things around a bit
+- Edited README.md about the various classes - tried to streamline the info
+- Updated AIUse.md - list of sources, also a list of suggested exception throws
+- Updated README.md
+- Fixed logic in CanBorrowMedia for Employee.
+- Updated README.md, added more info about the various tasks. Not finished.
+- Added more info about the media being borrowed in Library BorrowMedia. Removed some lines of unused code.
+- Fixed properties - removed private setters where properties will never change after initialization
+- Fixed properties - removed private setters where properties will never change after initialization
+- Fixed logic in CanBorrowMedia as it would allow for negative values and wrong states before. Now it enforces the rules and matches the backend BorrowMedia from Library.cs
+- Better formatting and added loan days to ShowAvailableMedia.
+- Added a pause in ReturnMediaMenu so the user has time to read the message
+- Updated jsons - the ids seem to be auto generated every time the program runs
+- Set InputHelpers to static because it is not meant to be instantiated
+- Task confused me. Added a private field to be exposed - realized I didn't have to
+- Progress
+- Removed unused UserHelpers.cs
+- Updates json files from testing.
+- Employees can use addnew - members cannot
+- added new using UI after moving MenuActions out of Helpers directory.
+- Removed unused enum MediaType.cs
+- Updated filename for TaskSpecific--- to MenuActions
+- Added usertype validation to AddNewMediaMenu (reused the logic from AddNewUserMenu) Also added Console.Clear at the start of every method where it should be
+- Edited text to be more explanatory. Updated user list.
+- Added validation to AddNewUserMenu + a menu to choose which user(type) is performing the action and which user(type) we are trying to create.
+- Added a comment to show where the helper helpers are - nothing else below that line
+- json files for local data storage (users, media, loan records)
+- Config
+- Updated README.md
+- Added input helper for reading required strings and validating
+- Adjusted to allow saving to file
+- Tidied, fixed ReturnMediaMenu so it actually shows which media the user is currently borrowing if any.
+- Class for handling local data saving using Json
+- Added JsonDerivedType for file IO
+- x'ed out point for testing of functions - they all work to my knowledge
+- Edited TaskBreakdown.md
+- Updated AIUse.md further
+- Removed Pause() method from Library class as not needed twice because they are present in Helpers.
+- Delete - commented out as not in use.
+- Fixed helpers for Borrow, Return and show Loans per user.
+- Delete - commented out, not in use
+- Also added a Trim() to the normalized decimal separator in method ReadDouble.
+- Added normalized decimal separator to helper method ReadDouble. It now accepts both . and , separators.
+- Rewrote AddNewMediaMenu and added a guard for invalid choice. Removed if statement as it was no longer needed.
+- Edited input helper text as doubles need to be written like 2,2 and not 2.2
+- Updated AIUse.md
+- Implemented InputHelpers in the TaskSpecificHelpers methods.
+- Added InputHelpers.cs from another project to avoid all the TryParse typing.
+- Simple menu system.
+- Updated AIUse.md
+- Edited README.md
+- Added Pause() to all methods that needs it.
+- Edits TaskInEnglish.md
+- Added helpers using to Library.cs.
+- Added an enum for MediaType but ended up not using it.
+- Created a heap of helpers for the menu system.
+- edited TaskInEnglish.md
+- Flipped the parameters so you input user first in method AddNewMedia().
+- Fixed logic in IsOverdue() method.
+- More testing
+- Removed existing code to test class Loan and new functions.
+- Updated AIUse.md
+- Updated README.md
+- Naming change.
+- Fixed names. Still need to implement better error handling!
+- Changed name from LoanRecord to Loan. Fixed properties with some help from AI (references). Changed method name from IsLate to IsOverdue and added a variable which is returned. Also changed from if statement to ternary.
+- Tested new methods.
+- Added method Return to allow user to remove items from borrowedmedia list.
+- Added more info to steps.
+- Refined XML docs.
+- Created ReturnMedia method with validation.
+- Added some todos so I don't forget!
+- Updated README.md
+- Updated TaskBreakdown.md
+- Updated README.md
+- Testing classes and methods.
+- Renamed method and tidied up a bit for readability. Added more methods.
+- Added enum for user types to handle creation of new users.
+- Updated TaskBreakdown.md
+- Update README.md
+- Added info to AIUse.md. Check this.
+- Added summaries and created method BorrowMedia. With summary. AI helped with logic because mine was barf.
+- Added methods to allow manipulation of IsBorrowed.
+- Added method to allow for changing _borrowedMedia. Also Summary.
+- Testing updated classes and methods.
+- Moved method to Library class.
+- Added new methods - method moved from Employee and IMediaRegistrar.
+- Commented out for now, possibly not needed because method is moved to Library class.
+- Updated readme section about challenges...
+- Fixed namespace collisions for both class categories!
+- Cleaned up the lists. Modified encapsulation and added readonly list properties.
+- Cleaned up constructor, moved : base to new line for readability.
+- Cleaned up constructor (removed author and title because redundant), moved : base to new line for readability.
+- Cleaned up - tidied constructor. Moved : base to new line for better readability.
+- Tidied up - cleaned up constructor and had a lesson in constructors and inheritance because my brain is turned off atm
+- Updated AI use with assistance directly leading to code changes.
+- Added XML Doc to interface method.
+- Finished. No touchie!
+- Cleaned up - no need for body in constructor
+- Cleaned up - no need for body in constructor
+- Corrected class Member - removed body of constructor as not needed.
+- Added summary to abstract method.
+- Edited class User to be up to task spec as I misunderstood the task. List init propery, not in constructor, removed unneeded summary for constructor.
+- a
+- Added the task in English.
+- Task 1 finished - might need changes as I progress.
+- Rearranged a bit for testing.
+- Possibly temporary interface while I figure out how to solve this.
+- Updated README.md with task notes
+- Updated lists so they actually stored the right objects
+- Moved using above namespace
+- Absolutely useless LoanRecords class that doesn't work at all at this point
+- Library class - not very functional at this point
+- Adjusted some categories in the README.md
+- Cleaned up further - less reading but still precice.
+- Refined, and added a column for resources so it looks more tidy
+- Updated return string to include which user added what media and removed the list count at the end.
+- Updated AI assistance notes
+- Tested method after changing from void to string.
+- Changed method to return string and added name of employee for more useful info.
+- Changed method to return a string for a more readable result.
+- Testing that Employee object is allowed to use AddMedia() and that object Member is not allowed to use the method.
+- Created Employee class and implemented IMediaRegistrar so it is allowed to use method AddMedia().
+- Added an interface to enforce which user group is allowed to use method AddMedia().
+- Testing the classes and methods.
+- Updated AIUse.md - not much info yet.
+- Two last classes for Media parent class.
+- Added "days" to the return string for better readability.
+- Fixed constructors so that ShowInfo actually shows the info the user needs.
+- Replaced repetitive switch statements with switch.
+- Testing initialization and methods.
+- Sub classes for User and Media.
+- Abstract base classes working prototypes set up - not finished.
+- Task 1 finished - might need changes as I progress.
+- Rearranged a bit for testing.
+- Possibly temporary interface while I figure out how to solve this.
+- Updated README.md with task notes
+- Updated lists so they actually stored the right objects
+- Moved using above namespace
+- Absolutely useless LoanRecords class that doesn't work at all at this point
+- Library class - not very functional at this point
+- Adjusted some categories in the README.md
+- Cleaned up further - less reading but still precice.
+- Refined, and added a column for resources so it looks more tidy
+- Updated return string to include which user added what media and removed the list count at the end.
+- Updated AI assistance notes
+- Tested method after changing from void to string.
+- Changed method to return string and added name of employee for more useful info.
+- Changed method to return a string for a more readable result.
+- Testing that Employee object is allowed to use AddMedia() and that object Member is not allowed to use the method.
+- Created Employee class and implemented IMediaRegistrar so it is allowed to use method AddMedia().
+- Added an interface to enforce which user group is allowed to use method AddMedia().
+- Testing the classes and methods.
+- Updated AIUse.md - not much info yet.
+- Two last classes for Media parent class.
+- Added "days" to the return string for better readability.
+- Fixed constructors so that ShowInfo actually shows the info the user needs.
+- Replaced repetitive switch statements with switch.
+- Testing initialization and methods.
+- Sub classes for User and Media.
+- Abstract base classes working prototypes set up - not finished.
+- Initial commit
