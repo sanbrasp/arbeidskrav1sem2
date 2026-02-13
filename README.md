@@ -1055,15 +1055,28 @@ for (int i = 0; i < users.Count; i++)
 ```
 The program then reads the choice input from the user:
 ```csharp
-int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
+int choice = InputHelpers.ReadMenuChoice("== Choose user: ==\n", 1, users.Count);
+```
+The choice is validated by the helper method ReadMenuChoice.
 
-        if (choice < 0 || choice >= users.Count)
+It then finds all available media, where !IsBorrowed using .ToList so we can do a Count.  
+Validates if availableMedia.Count == 0
+```csharp
+Console.WriteLine("== Media Available To Borrow ==");
+        if (availableMedia.Count == 0)
         {
-            Console.WriteLine("Invalid choice. Try again.");
+            Console.WriteLine("No media available to borrow at this time.");
+            Pause();
             return;
+```
+It then loops through the available media and prints title and type.
+```csharp
+for (int i = 0; i < availableMedia.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {availableMedia[i].Title} ({availableMedia[i].GetType().Name})");
         }
 ```
-
+A variable is created for mediaChoice, and 
 
 ---
 
