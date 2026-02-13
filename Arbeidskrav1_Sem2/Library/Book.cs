@@ -2,8 +2,18 @@
 
 public class Book : Media
 {
+    /// <summary>
+    /// Number of pages for a Book object.
+    /// </summary>
     public int NumberOfPages { get; }
     
+    /// <summary>
+    /// Initializes title, author, number of pages and year published for Book object.
+    /// </summary>
+    /// <param name="title"></param>
+    /// <param name="author"></param>
+    /// <param name="numberofpages"></param>
+    /// <param name="yearpublished"></param>
     public Book(string title, string author, int numberofpages, int yearpublished) 
         : base(title, author, yearpublished)
     {
@@ -11,6 +21,10 @@ public class Book : Media
         LoanPeriodDays = 14;
     }
 
+    /// <summary>
+    /// Shows information about the media.
+    /// </summary>
+    /// <returns></returns>
     public override string ShowInfo()
     {
         return $"Title: {Title}\n" +
