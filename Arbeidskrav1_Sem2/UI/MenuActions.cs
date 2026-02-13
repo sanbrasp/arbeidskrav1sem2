@@ -5,6 +5,10 @@ using Arbeidskrav1_Sem2.Helpers;
 
 namespace Arbeidskrav1_Sem2.UI;
 
+/// <summary>
+/// Static class holding methods for
+/// handling menu actions.
+/// </summary>
 public static class MenuActions
 {
     /// <summary>
@@ -33,15 +37,16 @@ public static class MenuActions
         {
             Console.WriteLine($"{i + 1}. {users[i].Name} ({users[i].GetType().Name})");
         }
-        int choice = InputHelpers.ReadInt("== Choose user: ==\n") - 1;
 
-        if (choice < 0 || choice >= users.Count)
-        {
-            Console.WriteLine("Invalid choice. Try again.");
-            return;
-        }
+        int choice = InputHelpers.ReadMenuChoice("== Choose user: ==\n", 1, users.Count);
+
+        // if (choice < 0 || choice >= users.Count)
+        // {
+        //     Console.WriteLine("Invalid choice. Try again.");
+        //     return;
+        // }
         
-        User selectedUser = users[choice];
+        User selectedUser = users[choice - 1];
 
         var availableMedia = library.MediaRegistry
             .Where(m => !m.IsBorrowed)
